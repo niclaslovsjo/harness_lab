@@ -135,3 +135,90 @@ def test_original_template_unchanged():
 
 # sha256 of revenue_per_customer(1000).tables at commit 1f3f7ff (iterations 00-01).
 ORIGINAL_DIGEST = "10eea5d779cd88912fe7d60a9c83aba744288a7fc4dfb626e85664dcf0b27365"
+
+
+# --- Iteration 02b ------------------------------------------------------------------------
+# sha256 of revenue_from_items tables for seeds 1101-1104 and 1201-1204 at commit 4719261,
+# before the generator was shared with its twin. A1 must not change.
+ITEMS_DIGEST = "99a64b3747c8b3bc0dcbbd8d00aa824dbc888454697739badfa4a87dfae34d5f"
+
+
+def test_revenue_from_items_unchanged():
+    import hashlib
+    import json
+    tables = [make_task("revenue_from_items", s).tables for s in (1101, 1102, 1103, 1104, 1201, 1202, 1203, 1204)]
+    assert hashlib.sha256(json.dumps(tables, sort_keys=True).encode()).hexdigest() == ITEMS_DIGEST
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_lineno_twin_has_identical_data(seed):
+    a, b = make_task("revenue_from_items", seed), make_task("revenue_from_items_lineno", seed)
+    assert a.question == b.question
+    for name in a.tables:
+        assert a.tables[name][1] == b.tables[name][1]          # identical rows
+    assert a.tables["order_items"][0][0] == ("id", "INTEGER")
+    assert b.tables["order_items"][0][0] == ("line_no", "INTEGER")
+    assert a.tables["order_items"][0][1:] == b.tables["order_items"][0][1:]
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_revenue_from_items_lineno(seed):
+    t = make_task("revenue_from_items_lineno", seed)
+    assert graded_correct(t, t.reference_sql)
+    # The strategy harness's wrong join from iteration 02 is now an error (loud).
+    env = Environment(t)
+    e = env.step("execute_sql", "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) "
+                                "FROM customers JOIN order_items ON customers.id = order_items.id GROUP BY customers.id")
+    assert not e.ok and "no such column" in e.observation
+    # Other wrong joins that still run (silent) are graded wrong.
+    for key in ("line_no", "order_id"):
+        assert not graded_correct(t, "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) "
+                                     f"FROM customers JOIN order_items ON customers.id = order_items.{key} "
+                                     "GROUP BY customers.id")
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_revenue_in_eur(seed):
+    t = make_task("revenue_in_eur", seed)
+    rate = dict(table(t, "exchange_rates"))
+    expected = {}
+    for _, cid, amount, cur in table(t, "orders"):
+        expected[cid] = expected.get(cid, 0) + amount * rate[cur]
+    assert len(expected) == len(table(t, "customers"))
+    assert tables_match(rows(t, t.reference_sql), list(expected.items()))
+    assert graded_correct(t, t.reference_sql)
+    # Same answer with rounding to cents (rates are exact, so this must still pass).
+    assert graded_correct(t, "SELECT o.customer_id, ROUND(SUM(o.amount * r.rate_to_eur), 2) FROM orders o "
+                             "JOIN exchange_rates r ON o.currency = r.currency GROUP BY o.customer_id")
+    # Wrong: no conversion; dividing by the rate.
+    assert not graded_correct(t, "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id")
+    assert not graded_correct(t, "SELECT o.customer_id, SUM(o.amount / r.rate_to_eur) FROM orders o "
+                                 "JOIN exchange_rates r ON o.currency = r.currency GROUP BY o.customer_id")
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_shipped_revenue(seed):
+    t = make_task("shipped_revenue", seed)
+    status = dict(table(t, "order_statuses"))
+    shipped = next(i for i, n in status.items() if n == "shipped")
+    assert shipped != 1
+    expected = {}
+    for _, cid, amount, st in table(t, "orders"):
+        if st == shipped:
+            expected[cid] = expected.get(cid, 0) + amount
+    assert len(expected) == len(table(t, "customers"))
+    assert tables_match(rows(t, t.reference_sql), list(expected.items()))
+    assert graded_correct(t, t.reference_sql)
+    assert graded_correct(t, f"SELECT customer_id, SUM(amount) FROM orders WHERE status_id = {shipped} GROUP BY customer_id")
+    # Wrong: no filter; guessing status id 1; guessing a status name column on orders (error).
+    assert not graded_correct(t, "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id")
+    assert not graded_correct(t, "SELECT customer_id, SUM(amount) FROM orders WHERE status_id = 1 GROUP BY customer_id")
+    env = Environment(t)
+    assert not env.step("execute_sql", "SELECT customer_id, SUM(amount) FROM orders WHERE status = 'shipped' GROUP BY customer_id").ok
+
+
+@pytest.mark.parametrize("template", ["revenue_from_items_lineno", "revenue_in_eur", "shipped_revenue"])
+def test_02b_deterministic_and_seed_dependent(template):
+    a, b, c = make_task(template, 1201), make_task(template, 1201), make_task(template, 1202)
+    assert a.tables == b.tables and a.question == b.question
+    assert a.tables != c.tables

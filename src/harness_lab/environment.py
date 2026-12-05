@@ -224,8 +224,11 @@ def revenue_including_inactive(seed: int) -> Task:
         "LEFT JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id")
 
 
-def revenue_from_items(seed: int) -> Task:
-    """T5. Three tables, computed amount: revenue = SUM(quantity * unit_price)."""
+def _items_task(seed: int, template: str, item_key: str) -> Task:
+    """Three tables, computed amount: revenue = SUM(quantity * unit_price).
+
+    `item_key` is the name of order_items' first column. Changing it does not
+    change the random draws, so twins share their data exactly."""
     rng = random.Random(seed)
     for _ in range(MAX_TRIES):
         customers = _customers(rng, rng.randint(4, 6))
@@ -241,18 +244,107 @@ def revenue_from_items(seed: int) -> Task:
     else:
         raise RuntimeError("generator failed")
     return Task(
-        task_id=f"revenue_from_items-{seed}", template="revenue_from_items", seed=seed,
+        task_id=f"{template}-{seed}", template=template, seed=seed,
         question="Calculate total revenue per customer, where revenue is quantity times unit price, "
                  "summed over all order items. Return customer_id and total revenue.",
         tables={
             "customers": (CUSTOMERS_SCHEMA, customers),
             "orders": ([("id", "INTEGER"), ("customer_id", "INTEGER")], orders),
-            "order_items": ([("id", "INTEGER"), ("order_id", "INTEGER"), ("quantity", "INTEGER"),
+            "order_items": ([(item_key, "INTEGER"), ("order_id", "INTEGER"), ("quantity", "INTEGER"),
                              ("unit_price", "INTEGER")], items),
         },
         reference_sql="SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) "
                       "FROM orders JOIN order_items ON orders.id = order_items.order_id "
                       "GROUP BY orders.customer_id")
+
+
+def revenue_from_items(seed: int) -> Task:
+    """T5 / A1. Three tables; order_items has an `id` column."""
+    return _items_task(seed, "revenue_from_items", "id")
+
+
+def revenue_from_items_lineno(seed: int) -> Task:
+    """A2 (iteration 02b). Twin of revenue_from_items: identical data, but the first
+    column of order_items is `line_no`, so a join on `order_items.id` is an error."""
+    return _items_task(seed, "revenue_from_items_lineno", "line_no")
+
+
+# Simplified, exactly representable rates (not real exchange rates).
+EXCHANGE_RATES = [("EUR", 1.0), ("USD", 0.5), ("GBP", 2.0), ("SEK", 0.25)]
+
+
+def revenue_in_eur(seed: int) -> Task:
+    """B1 (iteration 02b). Currency conversion via an exchange_rates table.
+
+    Silent trap: SUM(amount) runs and ignores currencies. Every customer has
+    orders, and at least two customers have orders in a non-EUR currency."""
+    rng = random.Random(seed)
+    currencies = [c for c, _ in EXCHANGE_RATES]
+    for _ in range(MAX_TRIES):
+        customers = _customers(rng, rng.randint(4, 6))
+        cids = [c[0] for c in customers]
+        orders = [(oid, rng.choice(cids), rng.randint(1, 40) * 5, rng.choice(currencies))
+                  for oid in range(1, rng.randint(10, 16) + 1)]
+        non_eur = {cid for _, cid, _, cur in orders if cur != "EUR"}
+        if len({o[1] for o in orders}) == len(customers) and len(non_eur) >= 2:
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return Task(
+        task_id=f"revenue_in_eur-{seed}", template="revenue_in_eur", seed=seed,
+        question="Calculate total revenue per customer in EUR, converting each order with the "
+                 "exchange rates in the database. Return customer_id and total revenue in EUR.",
+        tables={
+            "customers": (CUSTOMERS_SCHEMA, customers),
+            "orders": ([("id", "INTEGER"), ("customer_id", "INTEGER"), ("amount", "INTEGER"),
+                        ("currency", "TEXT")], orders),
+            "exchange_rates": ([("currency", "TEXT"), ("rate_to_eur", "REAL")], list(EXCHANGE_RATES)),
+        },
+        reference_sql="SELECT orders.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) "
+                      "FROM orders JOIN exchange_rates ON orders.currency = exchange_rates.currency "
+                      "GROUP BY orders.customer_id")
+
+
+STATUS_NAMES = ["pending", "shipped", "cancelled", "returned"]
+
+
+def shipped_revenue(seed: int) -> Task:
+    """B2 (iteration 02b). Status filter via an order_statuses lookup table.
+
+    Silent traps: no filter at all, or guessing a status id. The ids are shuffled
+    per seed and 'shipped' never has id 1. Every customer has a shipped order, and
+    at least two customers have orders that are not shipped."""
+    rng = random.Random(seed)
+    for _ in range(MAX_TRIES):
+        ids = rng.sample(range(1, len(STATUS_NAMES) + 1), len(STATUS_NAMES))
+        statuses = sorted(zip(ids, STATUS_NAMES))
+        shipped = dict((n, i) for i, n in statuses)["shipped"]
+        if shipped == 1:
+            continue
+        customers = _customers(rng, rng.randint(4, 6))
+        cids = [c[0] for c in customers]
+        orders = [(oid, rng.choice(cids), rng.randint(1, 40) * 5,
+                   shipped if rng.random() < 0.5 else rng.choice(ids))
+                  for oid in range(1, rng.randint(12, 18) + 1)]
+        with_shipped = {cid for _, cid, _, st in orders if st == shipped}
+        with_other = {cid for _, cid, _, st in orders if st != shipped}
+        if len(with_shipped) == len(customers) and len(with_other) >= 2:
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return Task(
+        task_id=f"shipped_revenue-{seed}", template="shipped_revenue", seed=seed,
+        question="Calculate total revenue per customer from orders that have been shipped. "
+                 "Return customer_id and total revenue.",
+        tables={
+            "customers": (CUSTOMERS_SCHEMA, customers),
+            "orders": ([("id", "INTEGER"), ("customer_id", "INTEGER"), ("amount", "INTEGER"),
+                        ("status_id", "INTEGER")], orders),
+            "order_statuses": ([("id", "INTEGER"), ("name", "TEXT")], statuses),
+        },
+        reference_sql="SELECT orders.customer_id, SUM(orders.amount) FROM orders "
+                      "JOIN order_statuses ON orders.status_id = order_statuses.id "
+                      "WHERE order_statuses.name = 'shipped' GROUP BY orders.customer_id")
 
 
 TEMPLATES = {
@@ -262,6 +354,9 @@ TEMPLATES = {
     "top_customers": top_customers,
     "revenue_including_inactive": revenue_including_inactive,
     "revenue_from_items": revenue_from_items,
+    "revenue_from_items_lineno": revenue_from_items_lineno,
+    "revenue_in_eur": revenue_in_eur,
+    "shipped_revenue": shipped_revenue,
 }
 
 
