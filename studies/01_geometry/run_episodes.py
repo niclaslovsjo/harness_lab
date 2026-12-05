@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from harness_lab.environment import make_task
+from harness_lab.heldout import HELDOUT_TEMPLATES, TEST_SEEDS
 from harness_lab.evaluation import run_episode
 from harness_lab.harness import load_harnesses
 from harness_lab.model import LocalModel, ModelConfig
@@ -23,6 +24,19 @@ from harness_lab.provenance import code_version
 
 HERE = Path(__file__).parent
 HARNESS_DIR = HERE / "configs" / "harnesses"
+FREEZE_FILE = HERE / "FROZEN.md"
+
+
+def check_test_split_allowed(seeds: list[int]) -> None:
+    """The held-out test split may only run after the protocol freeze (P1):
+    FROZEN.md must exist and the code version must be a clean commit."""
+    if not FREEZE_FILE.exists():
+        sys.exit("The test split is locked: the protocol is not frozen (no FROZEN.md).")
+    cv = code_version()
+    if cv.get("dirty", True):
+        sys.exit("The test split requires a clean working tree (src/ and configs/ committed).")
+    if not all(s in TEST_SEEDS for s in seeds):
+        sys.exit(f"Test seeds must lie in {TEST_SEEDS.start}-{TEST_SEEDS.stop - 1}.")
 
 
 def failure_type(ep: dict) -> str:
@@ -63,12 +77,22 @@ def main():
     ap.add_argument("--task-seeds", type=int, nargs="+", required=True)
     ap.add_argument("--harnesses", nargs="+", default=["all"])
     ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--split", choices=["dev", "test"], default="dev",
+                    help="dev: development templates (default); test: held-out templates, "
+                         "only after the protocol freeze")
     ap.add_argument("--harness-dir", type=Path, default=HARNESS_DIR,
                     help="directory of harness YAML files (default: the eight study harnesses)")
     args = ap.parse_args()
 
-    if min(args.task_seeds) < 1000 or max(args.task_seeds) >= 9000:
-        sys.exit("Only development task seeds (1000-8999) may be used before the protocol is frozen.")
+    if args.split == "test":
+        check_test_split_allowed(args.task_seeds)
+        if args.template not in HELDOUT_TEMPLATES:
+            sys.exit(f"unknown held-out template {args.template!r}")
+        make = HELDOUT_TEMPLATES[args.template]
+    else:
+        if min(args.task_seeds) < 1000 or max(args.task_seeds) >= 9000:
+            sys.exit("Only development task seeds (1000-8999) may be used with --split dev.")
+        make = lambda seed: make_task(args.template, seed)  # noqa: E731
     harnesses = load_harnesses(args.harness_dir, None if args.harnesses == ["all"] else args.harnesses)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -77,7 +101,7 @@ def main():
     mcfg = ModelConfig.from_json(HERE / "configs" / "model.json")
     (out / "config.json").write_text(json.dumps(
         {"model": mcfg.__dict__, "harnesses": [h.provenance() for h in harnesses], "code": code_version(),
-         "template": args.template, "task_seeds": args.task_seeds, "reps": args.reps,
+         "split": args.split, "template": args.template, "task_seeds": args.task_seeds, "reps": args.reps,
          "argv": sys.argv}, indent=2))
 
     model = LocalModel(mcfg)
@@ -86,7 +110,7 @@ def main():
     with open(out / "episodes.jsonl", "w") as f:
         for h in harnesses:
             for ts in args.task_seeds:
-                task = make_task(args.template, ts)
+                task = make(ts)
                 for rep in range(args.reps):
                     ep = run_episode(model, h, task, seed=rep)
                     ep["failure_type"] = failure_type(ep)

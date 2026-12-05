@@ -70,20 +70,58 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 **Why.** The fingerprint measures $p(\text{action} \mid \text{rendered history})$. A check step changes what happens after a submission, not what the model reads at any probe, so two harnesses differing only in a check step would have fingerprint distance 0 by construction. A prompt-level reminder is visible to the probes and costs no extra model calls (P5). The limitation that policy fingerprints cannot see control flow is recorded as a question for later in the iteration 04 file.
 
+### P8. The probe bank is frozen
+
+*Decided 2026-12-05, after iteration 04, before any fingerprint of panel v2 was measured.*
+
+**Decision.** The probe bank is `src/harness_lab/probe_bank.py` as committed with this entry: 24 probes on development templates (seed 1501), 5 kinds (information discovery 5, multi-step memory 5, error recovery 5, correct result just computed 4, silent mistake just computed 5). 12 of them are argument probes with three SQL candidates each: correct, loud (produces an error) and silent (runs, wrong result). `tests/test_probe_bank.py` checks that every history and candidate is what its label says.
+
+**Why these kinds.** The README lists discovery, memory, success, ambiguity and error recovery. "Silent mistake" was added because every observed full-memory failure was a silent mistake (iterations 02–02b), and the F factor targets it. The probes were written from these categories and from the development transcripts, without measuring any fingerprint.
+
+**Known limitation.** P01 has an empty history, so memory cannot affect it: it renders identically for harnesses that differ only in M.
+
+### P9. Analysis plan (proposed final; becomes binding when FROZEN.md is committed)
+
+*Written 2026-12-05.*
+
+| Item | Decision | Reason |
+|---|---|---|
+| Panel | Study panel v2, `configs/harnesses/H000`–`H111` (iteration 04) | |
+| Test tasks | The 12 held-out templates (P6), seeds 9001–9004, 1 episode each: 8 × 12 × 4 = **384 episodes** | README pilot size; seeds instead of repetitions (P3), since repeated episodes on one instance are near-identical |
+| $d_Y^2$ estimator | Split half: seeds 9001–9002 vs. 9003–9004, per template | README section 7; different instances are independent |
+| Calibration (O-C) | The iteration 04 episodes: 6 development templates × 2 seeds (halves: 1401 vs. 1402) | They exist for exactly this panel, cost nothing, and are disjoint from the test templates. They were *selected* for discriminating harnesses, which favours the structural baselines B2/B2+/B4: a conservative choice for the hypothesis. |
+| B2 | Non-negative weights on the three $\lvert\delta_k\rvert$, fitted to calibration split-half $d_Y^2$, shrinkage towards the common weight with $\lambda = 1$ | README section 7 |
+| B2+ (O-A) | $\delta^\top G \delta$ with $G$ the Gram matrix of calibration effect profiles. **Secondary**, not primary | Progress report 3.4. Kept secondary because it was introduced after the README's primary comparison was fixed. |
+| B3 | Cosine distance of TF-IDF vectors (word unigrams + bigrams) of the canonical JSON of each harness specification | Needs no further model; fixed before seeing data |
+| B4 | Plug-in $d_Y$ on the calibration outcomes | README: few-shot evaluation |
+| Primary | Spearman(M3, test $d_Y^2$) − Spearman(B2, test $d_Y^2$), 95 % percentile CI from 2000 bootstrap resamples of the 12 templates (seed 0) | README section 7 |
+| Secondary | M1, M2 ablations; B1, B2+, B3, B4 correlations; M3 − B4 with the same bootstrap; compute per method | README section 7 |
+
+**Reading the primary result (fixed in advance).**
+
+| Primary contrast | Reading |
+|---|---|
+| > 0, CI excludes 0 | Within this panel and these templates, the behavioral representation predicts outcome distances better than the learned structural baseline. Pilot-level evidence, not a general claim. |
+| CI includes 0 | Inconclusive at this size. |
+| < 0, CI excludes 0 | Within this panel, the structural baseline predicts better: evidence against the hypothesis at pilot level. |
+| Undefined (a constant distance vector) | Reported as undefined, not as zero. |
+
+**Dry run.** Before the freeze, the full pipeline is run once with development episodes in place of test episodes (`analyze.py --dry-run`), to check the code. Its numbers are reported, but **nothing in the probe bank, the panel or this plan may be changed because of them**; only bugs (code that does not do what this plan says) may be fixed, and any such fix is logged here.
+
 ---
 
 ## Open (to be decided before the freeze)
 
-### O-A. A stronger structural baseline
+### O-A. A stronger structural baseline — *proposed in P9 (B2+ as secondary)*
 
 The progress report (section 3.4) shows that additive factor effects give non-additive outcome distances when effect profiles are not orthogonal, through cross terms that depend on the signs of factor differences. B2 (one scalar weight per factor) cannot represent these. A natural stronger baseline estimates the Gram matrix of factor effect profiles on calibration tasks and uses $d^2 = \delta^\top G \delta$. Decide whether to add it as B2+, and whether B2 or B2+ is the primary comparison.
 
 ### O-B. Test template design — *decided 2026-12-05, see P6*
 
-### O-C. Calibration tasks
+### O-C. Calibration tasks — *proposed in P9 (iteration 04 episodes)*
 
 Which tasks are used to fit B2/B2+ and construct the few-shot baseline B4: a separate group of held-out templates (cleanest), or development templates (cheaper, but they were selected for being informative).
 
-### O-D. Replicates and the split-half estimator
+### O-D. Replicates and the split-half estimator — *proposed in P9 (4 seeds, split by seed)*
 
 With near-deterministic behavior, the split-half estimator of $d_Y^2$ (README section 7) reduces to the plug-in estimate. Decide the number of replicates (P3) and how uncertainty is reported.

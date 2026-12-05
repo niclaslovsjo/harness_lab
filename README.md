@@ -318,6 +318,8 @@ harness_lab/
 │   ├── harness.py               # Interpreter: turns a harness YAML into model input
 │   ├── model.py                 # MLX inference: action logits, candidate scoring, generation
 │   ├── probes.py                # History replay and fingerprints
+│   ├── probe_bank.py            # The frozen bank of 24 probes (protocol decision P8)
+│   ├── geometry.py              # Distances, baselines B1-B4 and the primary analysis (numpy only)
 │   ├── evaluation.py            # Full episodes with the two-stage protocol
 │   └── provenance.py            # Records the code version behind every result
 ├── studies/01_geometry/
@@ -331,7 +333,9 @@ harness_lab/
 │   ├── progress_report.md       # In-depth report: results, tests, reasoning and theory so far
 │   ├── iterations/              # Lab notebook: questions, predictions, results
 │   ├── milestone.py             # First milestone: one probe, two harnesses
-│   ├── run_episodes.py          # Full episodes over harnesses x tasks x repetitions
+│   ├── run_episodes.py          # Full episodes; --split test is locked until FROZEN.md exists
+│   ├── measure_fingerprints.py  # Probe bank x study panel -> tool and SQL-candidate distributions
+│   ├── analyze.py               # Behavioral vs. outcome distances; --dry-run on development data
 │   └── results/                 # Raw measurements, one folder per run
 ├── AGENTS.md                    # Working rules for contributors and AI agents
 ├── scripts/ollama_chat.py       # Small utility for chatting with a model served by Ollama
@@ -340,7 +344,7 @@ harness_lab/
 
 **Harnesses are data.** Each harness is fully defined by one YAML file together with the interpreter version (git commit). The files mark the three fields that vary in Study 01; tests check that all other fields are identical across the eight harnesses and that the rendered prompts match a stored golden snapshot character for character. Every result records the YAML hash and the code commit.
 
-Task templates: `revenue_per_customer` (used in iterations 00–01) and five harder candidates evaluated in [iteration 02](studies/01_geometry/iterations/02_harder_tasks.md), of which only `revenue_from_items` was usable, plus three more evaluated in [iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md), of which `shipped_revenue` was usable. Twelve held-out test templates (`heldout.py`, [design rule](studies/01_geometry/heldout_templates.md)) are implemented and unit-tested but have never been run by any harness; they are reserved for the final test. Not yet implemented: the probe bank, calibration baselines (B1-B4) and the analysis (`analyze.py`). Pin dependencies, checkpoint, prompts, seeds and data splits. Save raw action logits, SQL candidate texts and token-level log probabilities, token counts, event histories, results and run configuration so the analysis can be repeated without rerunning inference.
+Task templates: `revenue_per_customer` (used in iterations 00–01) and five harder candidates evaluated in [iteration 02](studies/01_geometry/iterations/02_harder_tasks.md), of which only `revenue_from_items` was usable, plus three more evaluated in [iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md), of which `shipped_revenue` was usable. Twelve held-out test templates (`heldout.py`, [design rule](studies/01_geometry/heldout_templates.md)) are implemented and unit-tested but have never been run by any harness; they are reserved for the final test. The probe bank, the baselines B1–B4 (plus B2+) and the analysis are implemented and tested; the protocol is not yet frozen and no held-out test episode has been run. Pin dependencies, checkpoint, prompts, seeds and data splits. Save raw action logits, SQL candidate texts and token-level log probabilities, token counts, event histories, results and run configuration so the analysis can be repeated without rerunning inference.
 
 ### Running it
 
