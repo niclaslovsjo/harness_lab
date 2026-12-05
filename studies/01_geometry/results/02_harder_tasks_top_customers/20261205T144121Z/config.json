@@ -1,0 +1,62 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "H100",
+      "sha256": "4ccb3b8d772870f18ee85435dedb59b66288151144ebaba30956f9d5d716e510",
+      "source": "studies/01_geometry/configs/harnesses/H100.yaml"
+    },
+    {
+      "name": "H101",
+      "sha256": "5697d147edc5e0dec5a0aef4826cfeac9661f57d86d5fb628636655c0d06e180",
+      "source": "studies/01_geometry/configs/harnesses/H101.yaml"
+    },
+    {
+      "name": "H110",
+      "sha256": "9f0ea2b490da5da9384651166a989fed0faab0683f84f024d6900a26c2928b16",
+      "source": "studies/01_geometry/configs/harnesses/H110.yaml"
+    },
+    {
+      "name": "H111",
+      "sha256": "f5071f361b17c9378965dccc7e2705c0ea22cb8e87c51ff92613488cf58ffbc0",
+      "source": "studies/01_geometry/configs/harnesses/H111.yaml"
+    }
+  ],
+  "code": {
+    "commit": "6c20ad2f679989deba330ccc47ff42a10db3526d",
+    "dirty": false
+  },
+  "template": "top_customers",
+  "task_seeds": [
+    1101,
+    1102,
+    1103,
+    1104
+  ],
+  "reps": 1,
+  "argv": [
+    "studies/01_geometry/run_episodes.py",
+    "--name",
+    "02_harder_tasks_top_customers",
+    "--template",
+    "top_customers",
+    "--task-seeds",
+    "1101",
+    "1102",
+    "1103",
+    "1104",
+    "--harnesses",
+    "H100",
+    "H101",
+    "H110",
+    "H111",
+    "--reps",
+    "1"
+  ]
+}

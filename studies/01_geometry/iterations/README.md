@@ -31,4 +31,5 @@ The rule is simple: **we decide what the answers mean before we see them.**
 | 00 | Does the measurement pipeline work at all? | Done (documented afterwards) |
 | 00b | Do harnesses defined as YAML files produce exactly the same text as before? | Done: identical |
 | 01 | Is the task appropriately difficult, and does short memory make it impossible? | Done: short memory 0/16, full memory 16/16 → harder tasks next, then memory window |
-| 02 | Which harder task templates make full-memory harnesses succeed sometimes, and do the harnesses then differ? | **Running** |
+| 02 | Which harder task templates make full-memory harnesses succeed sometimes, and do the harnesses then differ? | Done: 4 of 5 templates too easy (16/16); `revenue_from_items` usable (8/16), split exactly by instructions → design more templates (02b) |
+| 02b | More templates built around schema discovery | Not yet planned |

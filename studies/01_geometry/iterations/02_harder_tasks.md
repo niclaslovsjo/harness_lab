@@ -1,6 +1,6 @@
 # Iteration 02: Harder tasks
 
-**Status:** Approved and running. The plan (parts 1–7), templates and tests were committed before the run.
+**Status:** Done. The plan (parts 1–7), templates and tests were committed before the run (`6c20ad2`); only Result and Decision were written afterwards.
 
 ---
 
@@ -155,8 +155,87 @@ done
 
 ## Result
 
-*(filled in after the run)*
+Raw data: `results/02_harder_tasks_<template>/<timestamp>/` (code commit `6c20ad2`, clean working tree; the plan was committed in that same commit, before the run). 80 episodes, 23 minutes.
+
+### The answers
+
+**Q2.1 Difficulty per template**
+
+| Template | Successful (of 16) | Outcome-table row |
+|---|---|---|
+| T1 `revenue_by_name` | 16 | Too easy → drop |
+| T2 `frequent_customers` | 16 | Too easy → drop |
+| T3 `top_customers` | 16 | Too easy → drop |
+| T4 `revenue_including_inactive` | 16 | Too easy → drop |
+| T5 `revenue_from_items` | **8** | **Usable** → keep |
+
+**Q2.2 Do harnesses differ?** Yes, on T5, and sharply:
+
+| Harness | Instructions | T5 successful |
+|---|---|---|
+| H100 | generic | 4 of 4 |
+| H101 | generic | 4 of 4 |
+| H110 | strategy | **0 of 4** |
+| H111 | strategy | **0 of 4** |
+
+The four harnesses disagree on all 4 task instances. The split follows the instructions factor exactly; error feedback made no difference.
+
+**Q2.3 How they failed.** All 8 failures: submitted a wrong table. None ran out of calls.
+
+### What happened on T5
+
+T5 has three tables: `customers`, `orders` (which order belongs to which customer) and `order_items` (quantity and price per item). To answer, the agent must find out that `order_items` connects to customers *through* `orders`.
+
+**Generic instructions (succeeded), task 1101:**
+
+```text
+list_tables
+inspect_schema(order_items)
+execute_sql: SELECT customer_id, SUM(quantity * unit_price) ... FROM order_items ...
+  -> ERROR: no such column: customer_id
+inspect_schema(order_items)
+inspect_schema(orders)              <- the error made it look further
+execute_sql: ... FROM orders INNER JOIN order_items ON orders.id = order_items.order_id ...   (correct)
+submit_result
+```
+
+**Strategy instructions (failed), task 1101:**
+
+```text
+list_tables
+inspect_schema(order_items)
+inspect_schema(customers)           <- never inspects orders
+execute_sql: ... FROM customers INNER JOIN order_items ON customers.id = order_items.id ...
+  -> runs without error, returns a plausible-looking table
+submit_result
+```
+
+The strategy harness joins customer ids to *item* ids, a meaningless match. The query is valid SQL, so there is no error and nothing tells the agent something is wrong. Submitted `[(1, 315), (2, 600), ...]`; correct `[(1, 70), (2, 1245), ...]`.
+
+We read the logs of all 8 failed episodes; the failures are genuine agent mistakes, not evaluator errors.
+
+### Observations (not conclusions; candidates for later iterations)
+
+**O8. The dangerous failures are silent.** Every failure in this iteration was a query that ran fine and returned a wrong table. No harness ever checked whether a result made sense.
+
+**O9. An error can help.** The generic harnesses succeeded *because* their first guess failed: the error made them inspect more tables. The strategy harnesses inspected first, guessed a wrong join that happened to be valid SQL, and never got an error. The instruction "Never guess column names" was followed; the agent guessed a *relationship* instead.
+
+**O10. Error feedback (F) has not changed any outcome yet.** Across iterations 01 and 02 (112 episodes), F = 0 and F = 1 harnesses always had identical outcomes. On T5 the only error happened in harnesses that succeeded either way. F may be too weak to matter on these tasks, or only matter on tasks with more errors.
+
+**O11. Behavior is still near-deterministic** (top tool probability > 0.99 in 100 % of decisions on T1–T4, 81 % on T5). T5 is the first template with some variation in trajectories (H101: two different paths).
+
+### How this connects to the mathematical representation
+
+On T5 alone, the outcome distance $d_Y$ between full-memory harnesses is again a one-factor split: 0 within the same instructions setting, 1 across. Combined with iteration 01, $d_Y$ over these 8 harnesses would be fully explained by two factors (memory, then instructions), which a calibrated structural baseline (B2) can predict perfectly. For the hypothesis to be testable, we need **several** usable templates on which **different** factors matter, so that $d_Y$ takes graded values.
 
 ## Decision
 
-*(filled in after the run)*
+Usable templates: **1** (T5). The outcome table says: **0 or 1 usable templates → iteration 02b: design other or harder templates** before the memory window.
+
+What T5 teaches about where difficulty lies, as input for 02b: the model handles single SQL constructs well (joins, `HAVING`, ordering, `LEFT JOIN` + `COALESCE` were all solved every time). It failed when it had to **discover how tables relate** and nothing signalled a mistake. Iteration 02b should therefore build templates around schema discovery, chosen only by outcomes, as in this iteration.
+
+### What this iteration does not tell us
+
+- Whether strategy instructions are *worse* in general. They failed on one template, with 4 task instances, for one specific reason.
+- Anything about short memory on the new templates (not run).
+- Anything about the hypothesis (no fingerprints measured, by design).
