@@ -1,41 +1,41 @@
-# Iteration 00: Fungerar mätkedjan?
+# Iteration 00: Does the measurement pipeline work?
 
-**Status:** Klar.
-**Ärlighetsnotis:** Den här iterationen kördes *innan* vi införde arbetssättet. Frågorna nedan är README:ns första delmål, men utfallstabellen skrevs i efterhand. Den räknas därför som ett tekniskt test, inte som evidens för något.
+**Status:** Done.
+**Honesty note:** This iteration was run *before* we adopted the iterative process. The questions below are the README's first milestone, but the outcome table was written afterwards. It therefore counts as a technical test, not as evidence for anything.
 
-## Frågor
+## Questions
 
-- **F0.1** Kan vi läsa ut en giltig sannolikhetsfördelning över de fyra verktygen direkt ur modellens logits?
-- **F0.2** Kan vi poängsätta samma tre SQL-kandidater under två olika harnesses?
-- **F0.3** Kan en hel körning genomföras och rättas automatiskt?
+- **Q0.1** Can we read a valid probability distribution over the four tools directly from the model's logits?
+- **Q0.2** Can we score the same three SQL candidates under two different harnesses?
+- **Q0.3** Can a full episode be run and graded automatically?
 
 ## Experiment
 
 `uv run python studies/01_geometry/milestone.py --episodes 2`
 
-En utvecklingsuppgift (`revenue_per_customer-1000`), harnesses `H000` och `H111`, en probe:
-`list_tables → inspect_schema(orders) → execute_sql(... SUM(revenue) ...) → FEL: no such column: revenue`.
+One development task (`revenue_per_customer-1000`), harnesses `H000` and `H111`, one probe:
+`list_tables → inspect_schema(orders) → execute_sql(... SUM(revenue) ...) → ERROR: no such column: revenue`.
 
-## Resultat
+## Result
 
-Rådata: `results/milestone/20261205T133640Z/`
+Raw data: `results/milestone/20261205T133640Z/`
 
-| Fråga | Svar | Belägg |
+| Question | Answer | Evidence |
 |---|---|---|
-| F0.1 | **Ja** | Koderna `1`–`4` är var sin token (id 16–19) i det faktiska sammanhanget. 100 % av modellens totala sannolikhet ligger på dem. |
-| F0.2 | **Ja** | Logsannolikheter för alla tre kandidater under båda harnesses, inklusive slutmarkören `<|im_end|>`. |
-| F0.3 | **Ja** | 4 körningar genomförda och rättade. |
+| Q0.1 | **Yes** | The codes `1`–`4` are each a single token (ids 16–19) in the actual context. 100 % of the model's total probability mass falls on them. |
+| Q0.2 | **Yes** | Log probabilities for all three candidates under both harnesses, including the end marker `<|im_end|>`. |
+| Q0.3 | **Yes** | 4 episodes run and graded. |
 
-## Observationer (inte slutsatser, blir frågor framåt)
+## Observations (not conclusions; they become questions later)
 
-| Observation | Siffror | Varför det kan spela roll |
+| Observation | Numbers | Why it may matter |
 |---|---|---|
-| **O1. Verktygsvalet är mättat.** | H000: inspect_schema 100 %. H111: execute_sql 100 %. | Om nästan alla probes ger 0 %/100 % blir avståndet i praktiken bara 0 eller 1, och fingeravtrycket tappar upplösning. |
-| **O2. Kort minne fastnar i en loop.** | H000: 0 av 2 lyckade, båda slut på de 12 anropen, växlar list_tables ↔ inspect_schema. H111: 2 av 2 lyckade på 5 steg. | Om M0 alltid misslyckas delar minnet ensamt upp harnesses i två grupper, och geometrin blir trivial (README avsnitt 8 varnar för just detta). |
-| **O3. SQL-kandidaterna är nästan mättade efter normalisering,** men de råa logsannolikheterna skiljer sig. | Rätt kandidat: p = 0,999 vs 1,000. Rå logp: −2,7 vs −0,0. | Den normaliserade fördelningen kan bli för grov. Den längdnormaliserade känslighetsanalysen kan behövas. |
-| **O4. Minneskonflikt med Ollama.** | Krasch av slut på grafikminne när Ollama hade 8B inladdad. | Praktiskt: kör aldrig Ollama samtidigt. |
+| **O1. Tool choice is saturated.** | H000: inspect_schema 100 %. H111: execute_sql 100 %. | If almost every probe gives 0 % / 100 %, the distance is effectively just 0 or 1, and the fingerprint loses resolution. |
+| **O2. Short memory gets stuck in a loop.** | H000: 0 of 2 successful, both ran out of the 12 calls, alternating list_tables ↔ inspect_schema. H111: 2 of 2 successful in 5 steps. | If M0 always fails, memory alone splits the harnesses into two groups and the geometry becomes trivial (README section 8 warns about exactly this). |
+| **O3. SQL candidates are nearly saturated after normalization,** but the raw log probabilities differ. | Correct candidate: p = 0.999 vs 1.000. Raw logp: −2.7 vs −0.0. | The normalized distribution may be too coarse. The length-normalized sensitivity analysis may be needed. |
+| **O4. Memory conflict with Ollama.** | Out-of-GPU-memory crash while Ollama had an 8B model loaded. | Practical: never run Ollama at the same time. |
 
-## Vad vi inte kan säga
+## What we cannot conclude
 
-- Ingenting om harnesses i allmänhet: **en** uppgift, **en** probe, **två** körningar per harness.
-- O2 kan bero på den här uppgiften eller på slumpen. Därför blir det fråga i iteration 01.
+- Anything about harnesses in general: **one** task, **one** probe, **two** episodes per harness.
+- O2 may be due to this task or to chance. That is why it becomes a question in iteration 01.

@@ -42,14 +42,14 @@ def chat(messages, tools=None, think=False):
 
 # --- Tool-calling demo -------------------------------------------------------
 def get_weather(city):
-    return {"city": city, "temp_c": 3, "conditions": "mulet"}  # fake data
+    return {"city": city, "temp_c": 3, "conditions": "overcast"}  # fake data
 
 
 TOOLS = [{
     "type": "function",
     "function": {
         "name": "get_weather",
-        "description": "Hämta aktuellt väder för en stad.",
+        "description": "Get the current weather for a city.",
         "parameters": {
             "type": "object",
             "properties": {"city": {"type": "string"}},
@@ -60,16 +60,16 @@ TOOLS = [{
 
 
 def tools_demo(think):
-    messages = [{"role": "user", "content": "Hur är vädret i Göteborg?"}]
+    messages = [{"role": "user", "content": "What is the weather like in Gothenburg?"}]
     msg = chat(messages, TOOLS, think)
     calls = msg.get("tool_calls") or []
     if not calls:
-        print("Modellen anropade inget verktyg:", msg.get("content"))
+        print("The model did not call a tool:", msg.get("content"))
         return
     messages.append(msg)
     for call in calls:
         args = json.loads(call["function"]["arguments"])
-        print(f"-> Modellen anropar {call['function']['name']}({args})")
+        print(f"-> The model calls {call['function']['name']}({args})")
         result = get_weather(**args)
         messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result)})
     print(chat(messages, TOOLS, think)["content"].strip())
@@ -87,7 +87,7 @@ def main():
         print(chat([{"role": "user", "content": " ".join(args)}], think=think)["content"].strip())
     else:
         history = []
-        print(f"Chattar med {MODEL}. Avsluta med Ctrl-D.")
+        print(f"Chatting with {MODEL}. Exit with Ctrl-D.")
         while True:
             try:
                 q = input("\n> ")

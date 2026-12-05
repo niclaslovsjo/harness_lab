@@ -1,32 +1,34 @@
-# Iterationer: så arbetar vi
+# Iterations: how we work
 
-Studien byggs upp i små steg. Varje steg är en **iteration** med en egen fil (`NN_namn.md`).
-Regeln är enkel: **vi bestämmer vad svaren betyder innan vi ser dem.**
+The study is built up in small steps. Each step is an **iteration** with its own file (`NN_name.md`).
+The rule is simple: **we decide what the answers mean before we see them.**
 
-## Arbetsgång
+## Process
 
-1. **Fråga.** En eller ett par frågor, formulerade så att de går att besvara med ja/nej eller ett tal.
-2. **Varför.** Vilken del av studien (README-avsnitt) frågan låser upp.
-3. **Utfallstabell.** *Före körning:* varje möjligt utfall → vad det betyder → vad vi gör då.
-   Gränsvärden skrivs ut som siffror, inte som "om det ser bra ut".
-4. **Experiment.** Det minsta som besvarar frågan. Exakt kommando, exakt vad som mäts.
-5. **Godkännande.** Planen granskas innan den körs. Efter körning ändras inte planen, bara resultatdelen fylls i.
-6. **Resultat.** Siffror och var rådatan ligger.
-7. **Beslut.** Vilken rad i utfallstabellen som inträffade, och vad vi därför gör.
-8. **Vad vi inte kan säga.** Gränserna för slutsatsen (t.ex. litet n, en enda uppgiftsmall).
+1. **Concepts.** Explain every term the iteration relies on, from scratch, with a concrete example (preferably the exact text the model sees). Assume no prior knowledge.
+2. **Why.** Which part of the study (README section) the iteration unlocks, in plain language.
+3. **Question.** One or a few questions, phrased so they can be answered with yes/no or a number.
+4. **Outcome table.** *Before running:* each possible outcome → what it means → what we do next.
+   Thresholds are written as numbers, never as "if it looks good".
+5. **Experiment.** The smallest thing that answers the question. Exact command, exact measurement.
+6. **Approval.** The plan is reviewed before it runs. After running, the plan is not changed; only the result sections are filled in.
+7. **Result.** Numbers, and where the raw data is.
+8. **Decision.** Which row of the outcome table occurred, and what we therefore do.
+9. **What we cannot conclude.** The limits of the conclusion (e.g. small n, a single task template).
 
-## Grundregler
+## Ground rules
 
-- **En ändring i taget.** Ändrar vi två saker samtidigt vet vi inte vilken som gjorde skillnaden.
-- **Observationer är inte slutsatser.** Något vi råkar se blir en ny fråga i nästa iteration, inte ett resultat.
-- **Utvecklingsdata bara.** Allt i dessa iterationer körs på utvecklingsuppgifter (seed ≥ 1000). Kalibrerings- och testuppgifter rörs inte förrän protokollet är fryst.
-- **Rådata sparas alltid** i `results/`, så att analyser kan göras om utan att köra modellen igen.
-- **Negativa svar är svar.** "Nej" är lika användbart som "ja" om vi bestämt i förväg vad det betyder.
+- **One change at a time.** If we change two things at once, we cannot tell which one made the difference.
+- **Observations are not conclusions.** Something we happen to notice becomes a question in a later iteration, not a result.
+- **Development data only.** Everything in these iterations runs on development tasks (seed ≥ 1000). Calibration and test tasks are not touched until the protocol is frozen.
+- **Raw data is always saved** in `results/`, so analyses can be redone without rerunning the model.
+- **Negative answers are answers.** "No" is as useful as "yes" if we decided in advance what it means.
 
-## Översikt
+## Overview
 
-| # | Fråga i korthet | Status |
+| # | Question in brief | Status |
 |---|---|---|
-| 00 | Fungerar mätkedjan över huvud taget? | Klar (dokumenterad i efterhand) |
-| 00b | Ger harnesses som YAML-filer exakt samma text som förut? | Klar: identiskt |
-| 01 | Är uppgiften lagom svår, och gör kort minne den omöjlig? | **Förslag, väntar på godkännande** |
+| 00 | Does the measurement pipeline work at all? | Done (documented afterwards) |
+| 00b | Do harnesses defined as YAML files produce exactly the same text as before? | Done: identical |
+| 01 | Is the task appropriately difficult, and does short memory make it impossible? | Done: short memory 0/16, full memory 16/16 → harder tasks next, then memory window |
+| 02 | Harder tasks | Not yet planned |
