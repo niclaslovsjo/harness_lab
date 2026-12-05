@@ -361,6 +361,11 @@ TEMPLATES = {
 
 
 def make_task(template: str, seed: int) -> Task:
+    """Development templates only. Held-out test templates (harness_lab.heldout)
+    are deliberately not reachable from here (protocol decision P1)."""
+    if template not in TEMPLATES:
+        raise KeyError(f"unknown development template {template!r} "
+                       "(held-out test templates cannot be run before the protocol is frozen)")
     return TEMPLATES[template](seed)
 
 

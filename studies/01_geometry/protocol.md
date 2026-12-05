@@ -16,7 +16,7 @@ This file records experimental decisions that constrain the rest of the study: w
 
 **Rules.**
 1. Test templates are **designed and committed before iteration 03 is run**, so that later calibration results cannot shape them.
-2. They are designed from a written list of task structures (section "Open: test template design"), not by trying them out. **No harness is run on a test template before the protocol is frozen.**
+2. They are designed from a written list of task structures ([heldout_templates.md](heldout_templates.md)), not by trying them out. **No harness is run on a test template before the protocol is frozen.**
 3. **No test template is excluded because of its results**, including when every harness succeeds or every harness fails. The only valid reason to exclude one is a defect in the template itself (wrong reference query, grading error), detected by unit tests without running any harness, and reported.
 4. Development templates (the nine used in iterations 00–02b and any added during calibration) are never used as test templates.
 
@@ -54,6 +54,14 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 **Decision.** If the iteration 04 verification step uses additional model calls, they are counted in every compute comparison (README section 7), and the protocol must specify how the verification decision appears in the probes (for example as its own decision point).
 
+### P6. Twelve held-out test templates
+
+*Decided 2026-12-05, before iteration 03.*
+
+**Decision.** Twelve templates, one per task structure, mostly in new domains, listed with their design rule in [heldout_templates.md](heldout_templates.md) and implemented in `src/harness_lab/heldout.py` (test seeds 9001–9999). They are verified by unit tests only (reference query against an independent Python computation, typical wrong queries graded wrong; `tests/test_heldout.py`). They are not registered in `environment.TEMPLATES`, so the episode runner cannot reach them, and `run_episodes.py` refuses seeds ≥ 9000.
+
+**Why twelve.** The README pilot plans 12 tasks, and iteration 02b showed that seeds rarely add independent outcome information, so the number of effectively distinct test tasks is the number of templates.
+
 ---
 
 ## Open (to be decided before the freeze)
@@ -62,9 +70,7 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 The progress report (section 3.4) shows that additive factor effects give non-additive outcome distances when effect profiles are not orthogonal, through cross terms that depend on the signs of factor differences. B2 (one scalar weight per factor) cannot represent these. A natural stronger baseline estimates the Gram matrix of factor effect profiles on calibration tasks and uses $d^2 = \delta^\top G \delta$. Decide whether to add it as B2+, and whether B2 or B2+ is the primary comparison.
 
-### O-B. Test template design
-
-Number of test templates, and the list of task structures they are drawn from. The list must cover structures in proportion to a written rule, including easy ones, not only the "relationship discovery" structures that discriminated harnesses in development.
+### O-B. Test template design — *decided 2026-12-05, see P6*
 
 ### O-C. Calibration tasks
 

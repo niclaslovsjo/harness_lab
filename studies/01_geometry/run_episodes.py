@@ -64,8 +64,8 @@ def main():
     ap.add_argument("--reps", type=int, default=1)
     args = ap.parse_args()
 
-    if min(args.task_seeds) < 1000:
-        sys.exit("Only development task seeds (>= 1000) may be used before the protocol is frozen.")
+    if min(args.task_seeds) < 1000 or max(args.task_seeds) >= 9000:
+        sys.exit("Only development task seeds (1000-8999) may be used before the protocol is frozen.")
     harnesses = load_harnesses(HARNESS_DIR, None if args.harnesses == ["all"] else args.harnesses)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
