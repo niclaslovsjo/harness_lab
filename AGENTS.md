@@ -59,6 +59,8 @@ Explain things simply. Assume the reader does not know the jargon (harness, prob
 ## 5. Data and evaluation rules
 
 - Development tasks only (seed ≥ 1000) until the protocol is frozen. Calibration and test splits are not touched.
+- **Held-out test templates are never run** (no episodes, no probes) before the protocol is frozen, and never excluded because of their results. See `studies/01_geometry/protocol.md` (P1).
+- Protocol decisions (and their reversal) are logged with a date and a reason in `studies/01_geometry/protocol.md`.
 - Raw results are saved under `studies/*/results/<run name>/<timestamp>/` and committed together with the iteration file that uses them.
 - Every run records the model config, harness YAML hashes and the code commit (`provenance.py`). **Do not modify `src/` or `configs/` while a run is in progress**, or the recorded code version will not match what ran.
 - Delete only incomplete runs (crashed, no `usage.json`/`summary.txt`), and say so in the commit message.

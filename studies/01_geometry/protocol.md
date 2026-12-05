@@ -1,0 +1,75 @@
+# Study 01 protocol decisions
+
+This file records experimental decisions that constrain the rest of the study: what has been decided, when, why, and what remains open. The README describes the protocol; this file is the log of decisions that refine or change it. Decisions here are only reversed by a new, dated entry that says why.
+
+---
+
+## Decided
+
+### P1. The final test set consists of entire held-out task templates
+
+*Decided 2026-12-05, after iteration 02b, following an external review.*
+
+**Decision.** The final test of the hypothesis uses **task templates that are never run during development**, not just new seeds of development templates.
+
+**Why.** During development we select tasks and harness factors *because* they produce informative outcome variation (iterations 01–03). That is legitimate for calibrating the instrument, but a test on new seeds of the same templates would only show that the geometry generalizes to new numbers in already-selected problem structures. It would not show generalization to new kinds of tasks, and it would leave open that we had, step by step, built an environment tailored to confirm the hypothesis. Iteration 02b also showed that seeds of a template almost never change outcomes (42 of 44 harness × template cells were all-or-nothing), so new seeds add little independent evidence anyway.
+
+**Rules.**
+1. Test templates are **designed and committed before iteration 03 is run**, so that later calibration results cannot shape them.
+2. They are designed from a written list of task structures (section "Open: test template design"), not by trying them out. **No harness is run on a test template before the protocol is frozen.**
+3. **No test template is excluded because of its results**, including when every harness succeeds or every harness fails. The only valid reason to exclude one is a defect in the template itself (wrong reference query, grading error), detected by unit tests without running any harness, and reported.
+4. Development templates (the nine used in iterations 00–02b and any added during calibration) are never used as test templates.
+
+### P2. Sampling temperature stays at 1.0
+
+*Decided 2026-12-05.*
+
+**Decision.** We do not raise the temperature to create variation.
+
+**Why.** The study measures the policy of a harness as it is. Raising the temperature to make distributions less extreme would change the policy we are trying to characterize. A near-deterministic policy gives a discrete behavioral space (see progress report, section 8.1). A discrete space is still a mathematical space, and still useful.
+
+### P3. Spend compute on distinct task structures, not identical repetitions
+
+*Decided 2026-12-05.*
+
+**Decision.** Prefer more task templates over more seeds or repetitions. Keep a small number of replicates (at least 2 per harness and test task) to monitor variation in tool choice and SQL generation.
+
+**Why.** Identical repetitions have so far reproduced identical transcripts. New problem structures are what produce new information. The exact numbers are set when the protocol is frozen.
+
+### P4. At most two more calibration iterations, then freeze
+
+*Decided 2026-12-05.*
+
+**Decision.** Calibration ends after:
+- **Iteration 03:** a bounded memory window (making the memory factor "worse, but not hopeless").
+- **Iteration 04:** replacing the error-feedback factor with a verification step before submission.
+
+After iteration 04 the protocol is frozen and the first geometry experiment is run (probe bank, fingerprints, distance matrices, predictive test on the held-out templates). **If iteration 03 or 04 does not meet its criteria, we freeze anyway** with the best available design and report the limitation, rather than adding further calibration iterations.
+
+**Why.** The SQL agent is a research instrument, not the goal. The goal is to find out whether a behavioral geometry predicts outcome differences. Each further calibration iteration also adds degrees of freedom in which the environment could drift towards confirming the hypothesis (P1).
+
+### P5. Cost of a verification mechanism is part of the measured compute
+
+*Decided 2026-12-05.*
+
+**Decision.** If the iteration 04 verification step uses additional model calls, they are counted in every compute comparison (README section 7), and the protocol must specify how the verification decision appears in the probes (for example as its own decision point).
+
+---
+
+## Open (to be decided before the freeze)
+
+### O-A. A stronger structural baseline
+
+The progress report (section 3.4) shows that additive factor effects give non-additive outcome distances when effect profiles are not orthogonal, through cross terms that depend on the signs of factor differences. B2 (one scalar weight per factor) cannot represent these. A natural stronger baseline estimates the Gram matrix of factor effect profiles on calibration tasks and uses $d^2 = \delta^\top G \delta$. Decide whether to add it as B2+, and whether B2 or B2+ is the primary comparison.
+
+### O-B. Test template design
+
+Number of test templates, and the list of task structures they are drawn from. The list must cover structures in proportion to a written rule, including easy ones, not only the "relationship discovery" structures that discriminated harnesses in development.
+
+### O-C. Calibration tasks
+
+Which tasks are used to fit B2/B2+ and construct the few-shot baseline B4: a separate group of held-out templates (cleanest), or development templates (cheaper, but they were selected for being informative).
+
+### O-D. Replicates and the split-half estimator
+
+With near-deterministic behavior, the split-half estimator of $d_Y^2$ (README section 7) reduces to the plug-in estimate. Decide the number of replicates (P3) and how uncertainty is reported.

@@ -1,6 +1,6 @@
 # Study 01 progress report: results, tests, reasoning and theory so far
 
-*Status as of 2026-12-05, after iteration 02b (commit `5f88331`). This document is self-contained: it can be read without the conversation or the code. Iteration files in [`iterations/`](iterations/) hold the full pre-registered plans and raw-data pointers; this report connects them.*
+*Status as of 2026-12-05, after iteration 02b (commit `5f88331`); section 3.4 corrected after an external review. This document is self-contained: it can be read without the conversation or the code. Iteration files in [`iterations/`](iterations/) hold the full pre-registered plans and raw-data pointers; this report connects them.*
 
 ---
 
@@ -129,7 +129,17 @@ This requirement was not explicit in the README; it emerged from the iterations 
 
 **If outcomes are determined by a single binary factor, the test is uninformative.** Suppose every harness with setting $x = 1$ solves every task and every harness with $x = 0$ solves none. Then $d_Y(H_i, H_j) = 1$ if $x_i \neq x_j$ and $0$ otherwise. Any distance that is larger for pairs differing in $x$ achieves the maximal possible rank correlation, and B2 (which can put all weight on $x$) does exactly that. The fingerprint cannot beat B2, and it cannot lose to it either. The hypothesis is neither supported nor refuted.
 
-More generally, B2 is a weighted sum of per-factor differences. It can represent any outcome geometry that is *additive across factors*. The fingerprint can only show added value when outcomes depend on harnesses in ways that are **not** a weighted sum of factor differences: interactions between factors, and **crossing effects** (setting A better on some tasks, setting B better on others), so that outcome distances form patterns rather than a single ranking.
+More generally, B2 is a weighted sum of per-factor differences, $d_{B2}^2 = \sum_k w_k\,|\delta_k|$ with $\delta_k = x_{ik} - x_{jk} \in \{-1, 0, 1\}$. **An earlier version of this report claimed that B2 can represent any outcome geometry that is additive across factors. That is wrong** (pointed out in an external review). Suppose the success profiles over tasks are exactly additive, $q_i = \mu + \sum_k x_{ik} v_k$, where $v_k \in \mathbb{R}^T$ is factor $k$'s *effect profile* (how much it changes success on each task). Then
+
+$$
+T \cdot d_Y^2(H_i, H_j) = \Big\| \sum_k \delta_k v_k \Big\|^2 = \sum_k \delta_k^2 \|v_k\|^2 \;+\; 2 \sum_{k<l} \delta_k \delta_l \,\langle v_k, v_l \rangle .
+$$
+
+B2 captures the first sum. The second, the **cross terms**, depends on the *signs* of the differences: a pair that differs in two factors in the same direction (e.g. `H000` vs. `H110`) and a pair that differs in the same two factors in opposite directions (`H010` vs. `H100`) get the same B2 distance, but their squared outcome distances differ by $4\langle v_M, v_I\rangle / T$. Example with two tasks: $v_M = (1, 1)$, $v_I = (0, 1)$ gives $\|v_M + v_I\|^2 = 5$ but $\|v_M - v_I\|^2 = 1$. So additive effects give a non-additive distance whenever the effect profiles are **not orthogonal**. (In addition, success probabilities are bounded by 0 and 1, which breaks additivity on its own.)
+
+This strengthens the case for a geometric representation: a harness modification is better described by an **effect vector** than by a scalar weight, and distances depend on how such vectors are oriented relative to each other. It also suggests a stronger structural baseline than B2: estimate the Gram matrix $G_{kl} = \langle v_k, v_l\rangle$ on calibration tasks and use $d^2 = \delta^\top G \delta$. Whether to add this baseline is an open protocol decision (see [protocol.md](protocol.md)).
+
+The fingerprint can therefore show added value when outcomes depend on harnesses in ways that a scalar weight per factor cannot represent: **non-orthogonal effect profiles**, **interactions** between factors (e.g. an instruction whose effect depends on the memory setting), and **crossing effects** (setting A better on some tasks, setting B on others). A single crossing effect is not sufficient; what matters is how the effect profiles of different factors relate to each other.
 
 **Requirements on the task pool and harness panel**, therefore:
 
@@ -392,7 +402,7 @@ Using the two usable templates and the full-memory harnesses (successes of 4 per
 | H110 – H111 | F | 0.000 |
 | H100 – H110 | I | 0.884 |
 
-So far $d_Y$ is a function of the instruction setting alone among full-memory harnesses, plus a hard split by memory. In the language of section 3.4, the outcome geometry is still additive in the factors, so B2 would match any fingerprint. What has changed since iteration 01 is that the instruction factor's effect is now a **pattern** across tasks rather than a ranking. Once more factors produce patterns, interactions between them can make the geometry non-additive, and that is where a fingerprint could add value.
+So far $d_Y$ is a function of the instruction setting alone among full-memory harnesses, plus a hard split by memory. In the language of section 3.4, with only one factor changing outcomes among these harnesses there are no cross terms, so B2 would match any fingerprint. What has changed since iteration 01 is that the instruction factor's effect is now a **pattern** across tasks rather than a ranking. Once more than one factor changes outcomes, the orientation of their effect profiles relative to each other (cross terms) and interactions between factors determine the geometry, and that is where a fingerprint could add value.
 
 ### 8.3 Behavior is richer than outcome, which cuts both ways
 
@@ -418,12 +428,17 @@ Iterations 01 and 02 show behavioral differences without outcome differences (se
 
 ## 10. Plan ahead
 
-1. **Iteration 03: memory window** ([plan](iterations/03_memory_window.md), awaiting approval). Window sizes 1–4 × both instruction settings on `revenue_per_customer`, `revenue_from_items` and `shipped_revenue` (96 episodes). Pre-registered choice: the smallest window with 5–13 of 24 successes, i.e. clearly better than nothing and clearly worse than full memory (17 of 24). Includes a check that the new window header text alone does not change behavior.
-2. **Redesign the F factor.** The evidence points to a factor that acts on *silent* mistakes: for example a check step before submission (the harness asks the model whether the result answers the question, given the schema it has seen), or a structured summary of the discovered schema. Chosen by outcome spread only.
-3. **Determinism.** Decide between accepting Hamming geometry with more probes and templates, or a softer policy (action temperature), and what that means for repetitions and the split-half estimator.
-4. **More templates around relationship discovery**: bridge tables, codes in lookup tables, misleading key names, so that $d_Y$ has more than two effective tasks.
-5. **Probe bank** (24 probes, from controlled histories and development trajectories), frozen before any test data is touched.
-6. **Pilot**, sized from the variability observed in development.
+*Revised after an external review; the binding decisions are logged in [protocol.md](protocol.md).*
+
+The SQL agent is an instrument, not the goal. Calibration is therefore capped (protocol decision P4): **at most two more calibration iterations, then freeze and measure the geometry**, even if calibration is imperfect.
+
+1. **Design and commit the held-out test templates** (P1), before iteration 03 runs. Entire templates, drawn from a written list of task structures, never run during development, never excluded because of results.
+2. **Iteration 03: memory window** ([plan](iterations/03_memory_window.md)). Window sizes 1–4 on development templates; adopt the smallest size with 5–13 of 24 successes.
+3. **Iteration 04: replace error feedback with a verification step before submission.** Every full-memory failure so far was a silent mistake, which error feedback cannot act on. Extra model calls count towards compute (P5), and the verification decision must be representable in the probes.
+4. **Freeze the protocol**, including the open decisions in protocol.md: a stronger structural baseline using the Gram matrix of effect profiles (O-A), test template list (O-B), calibration tasks (O-C), replicates (O-D).
+5. **First geometry experiment:** probe bank, fingerprints, distance matrices, predictive test on the held-out templates.
+
+Temperature stays at 1.0 (P2): a near-deterministic policy gives a discrete behavioral space, which is still a valid space to study. Compute goes to distinct task structures rather than identical repetitions (P3).
 
 ---
 

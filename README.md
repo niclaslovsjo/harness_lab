@@ -66,7 +66,7 @@ The environment exposes four tools:
 | `execute_sql(query)` | Run a read-only query; return a bounded result or error. |
 | `submit_result()` | Submit the most recent successful query result and terminate. |
 
-Tasks cover simple filters, aggregations, joins and rankings. Database schemas, values and task instances are generated from seeded templates. A reference query produces the hidden ground truth. Tests include different database instances and selected held-out task templates.
+Tasks cover simple filters, aggregations, joins and rankings. Database schemas, values and task instances are generated from seeded templates. A reference query produces the hidden ground truth. The final test uses entire held-out task templates that are never run during development and never excluded because of their results ([protocol decision P1](studies/01_geometry/protocol.md)).
 
 The evaluator compares result tables deterministically, using predefined column mappings, row multiplicity, ordering requirements and numeric tolerances. The agent never receives correctness feedback during a run. Invalid actions, missing submissions and budget exhaustion count as failures. No LLM judge is involved.
 
@@ -228,7 +228,7 @@ PCA or multidimensional scaling may be used for illustration. All quantitative a
 
 ## 7. Independent validation
 
-Probe histories and evaluation tasks must not overlap. Development tasks are used to verify model competence, tune task difficulty and construct the probe bank. A separate calibration/validation task set is used to fit structural weights, construct the few-shot baseline and select any analysis settings. The final test set remains untouched until those settings are frozen. Pilot evaluation tasks are development data for the eventual confirmatory study; they must not be reused as confirmatory holdout tasks.
+Probe histories and evaluation tasks must not overlap. Development tasks are used to verify model competence, tune task difficulty and construct the probe bank. A separate calibration/validation task set is used to fit structural weights, construct the few-shot baseline and select any analysis settings. The final test set remains untouched until those settings are frozen. It consists of entire task templates, designed and committed before the last calibration iterations, never run during development, and never filtered by results ([protocol.md](studies/01_geometry/protocol.md), P1). Pilot evaluation tasks are development data for the eventual confirmatory study; they must not be reused as confirmatory holdout tasks.
 
 For every harness $H_i$ and held-out task $t$, estimate its success probability $q_i(t)$ using repeated, seeded executions. The target distance is:
 
@@ -321,6 +321,7 @@ harness_lab/
 │   ├── configs/
 │   │   ├── model.json           # Pinned checkpoint and decoding settings
 │   │   └── harnesses/H000-H111.yaml   # Complete definition of each harness
+│   ├── protocol.md              # Logged protocol decisions (decided and open)
 │   ├── progress_report.md       # In-depth report: results, tests, reasoning and theory so far
 │   ├── iterations/              # Lab notebook: questions, predictions, results
 │   ├── milestone.py             # First milestone: one probe, two harnesses
@@ -369,4 +370,4 @@ These are background reading, not a verified novelty claim. A formal literature 
 
 ---
 
-**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). Of five harder templates, four were also solved every time; one (`revenue_from_items`, three tables) split the full-memory harnesses exactly by their instructions ([iteration 02](studies/01_geometry/iterations/02_harder_tasks.md)). On `shipped_revenue` the effect reverses: strategy instructions win, giving the first crossing effect between harnesses. Error feedback has not changed a single outcome in 176 episodes ([iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md)). **Next:** a bounded memory window on the two usable templates, then a redesign of the error-feedback factor, then the eight-harness pilot, one iteration at a time. Establish the geometry before attempting to train the system.
+**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). Of five harder templates, four were also solved every time; one (`revenue_from_items`, three tables) split the full-memory harnesses exactly by their instructions ([iteration 02](studies/01_geometry/iterations/02_harder_tasks.md)). On `shipped_revenue` the effect reverses: strategy instructions win, giving the first crossing effect between harnesses. Error feedback has not changed a single outcome in 176 episodes ([iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md)). **Next** (at most two more calibration iterations, [protocol decision P4](studies/01_geometry/protocol.md)): design and commit the held-out test templates; a bounded memory window (iteration 03); replace error feedback with a verification step before submission (iteration 04); then freeze the protocol and run the first geometry experiment. Establish the geometry before attempting to train the system.
