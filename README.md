@@ -311,7 +311,7 @@ harness_lab/
 ├── README.md
 ├── pyproject.toml               # Python 3.12, managed with uv
 ├── src/harness_lab/
-│   ├── environment.py           # SQLite database, tools, task templates, evaluator
+│   ├── environment.py           # SQLite database, tools, six task templates, evaluator
 │   ├── harness.py               # Interpreter: turns a harness YAML into model input
 │   ├── model.py                 # MLX inference: action logits, candidate scoring, generation
 │   ├── probes.py                # History replay and fingerprints
@@ -332,7 +332,7 @@ harness_lab/
 
 **Harnesses are data.** Each harness is fully defined by one YAML file together with the interpreter version (git commit). The files mark the three fields that vary in Study 01; tests check that all other fields are identical across the eight harnesses and that the rendered prompts match a stored golden snapshot character for character. Every result records the YAML hash and the code commit.
 
-Not yet implemented: the probe bank, additional task templates, calibration baselines (B1-B4) and the analysis (`analyze.py`). Pin dependencies, checkpoint, prompts, seeds and data splits. Save raw action logits, SQL candidate texts and token-level log probabilities, token counts, event histories, results and run configuration so the analysis can be repeated without rerunning inference.
+Task templates: `revenue_per_customer` (used in iterations 00–01) and five harder candidates being evaluated in [iteration 02](studies/01_geometry/iterations/02_harder_tasks.md). Not yet implemented: the probe bank, calibration baselines (B1-B4) and the analysis (`analyze.py`). Pin dependencies, checkpoint, prompts, seeds and data splits. Save raw action logits, SQL candidate texts and token-level log probabilities, token counts, event histories, results and run configuration so the analysis can be repeated without rerunning inference.
 
 ### Running it
 

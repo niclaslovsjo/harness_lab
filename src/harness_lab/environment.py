@@ -89,7 +89,180 @@ def revenue_per_customer(seed: int) -> Task:
     )
 
 
-TEMPLATES = {"revenue_per_customer": revenue_per_customer}
+# --- Harder templates (iteration 02) ------------------------------------------------
+# Each generator draws random data and retries (deterministically, from the same
+# rng) until the instance satisfies constraints that make the question unambiguous
+# and make typical wrong queries produce a different table.
+
+CUSTOMERS_SCHEMA = [("id", "INTEGER"), ("name", "TEXT")]
+ORDERS_SCHEMA = [("id", "INTEGER"), ("customer_id", "INTEGER"), ("amount", "INTEGER")]
+MAX_TRIES = 1000
+
+
+def _customers(rng: random.Random, n: int) -> list[tuple]:
+    names = rng.sample(FIRST_NAMES, n)
+    return [(i + 1, names[i]) for i in range(n)]
+
+
+def _orders(rng: random.Random, customer_ids: list[int], n_orders: int) -> list[tuple]:
+    return [(oid, rng.choice(customer_ids), rng.randint(1, 40) * 5)
+            for oid in range(1, n_orders + 1)]
+
+
+def _totals(orders: list[tuple]) -> dict[int, int]:
+    totals: dict[int, int] = {}
+    for _, cid, amount in orders:
+        totals[cid] = totals.get(cid, 0) + amount
+    return totals
+
+
+def _counts(orders: list[tuple]) -> dict[int, int]:
+    counts: dict[int, int] = {}
+    for _, cid, _ in orders:
+        counts[cid] = counts.get(cid, 0) + 1
+    return counts
+
+
+def _shop_task(template: str, seed: int, question: str, customers, orders,
+               reference_sql: str, ordered: bool = False) -> Task:
+    return Task(task_id=f"{template}-{seed}", template=template, seed=seed, question=question,
+                tables={"customers": (CUSTOMERS_SCHEMA, customers),
+                        "orders": (ORDERS_SCHEMA, orders)},
+                reference_sql=reference_sql, ordered=ordered)
+
+
+def revenue_by_name(seed: int) -> Task:
+    """T1. Join: total revenue per customer name. Every customer has orders."""
+    rng = random.Random(seed)
+    for _ in range(MAX_TRIES):
+        customers = _customers(rng, rng.randint(4, 7))
+        orders = _orders(rng, [c[0] for c in customers], rng.randint(10, 18))
+        if len(_counts(orders)) == len(customers):
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return _shop_task(
+        "revenue_by_name", seed,
+        "Calculate total revenue per customer. Return the customer's name and total revenue.",
+        customers, orders,
+        "SELECT customers.name, SUM(orders.amount) FROM customers "
+        "JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id")
+
+
+def frequent_customers(seed: int) -> Task:
+    """T2. HAVING: customers with more than N orders.
+
+    N equals the order count of some customer, so `>= N` gives a different answer
+    than `> N`, and at least one customer has more than N orders."""
+    rng = random.Random(seed)
+    for _ in range(MAX_TRIES):
+        customers = _customers(rng, rng.randint(4, 7))
+        orders = _orders(rng, [c[0] for c in customers], rng.randint(12, 20))
+        counts = sorted(set(_counts(orders).values()))
+        candidates = [n for n in counts if n >= 2 and n < counts[-1]]
+        if candidates:
+            n = rng.choice(candidates)
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return _shop_task(
+        "frequent_customers", seed,
+        f"Which customers placed more than {n} orders? Return customer_id and their number of orders.",
+        customers, orders,
+        f"SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) > {n}")
+
+
+def top_customers(seed: int) -> Task:
+    """T3. ORDER BY + LIMIT: top 3 customers by revenue, highest first.
+
+    The four highest totals are distinct (no ties), and the top 3 are neither the
+    three lowest customer ids nor listed in increasing id order, so a missing or
+    wrong ORDER BY gives a different table."""
+    rng = random.Random(seed)
+    for _ in range(MAX_TRIES):
+        customers = _customers(rng, rng.randint(5, 7))
+        orders = _orders(rng, [c[0] for c in customers], rng.randint(12, 20))
+        totals = _totals(orders)
+        ranked = sorted(totals, key=lambda c: -totals[c])
+        if len(ranked) < 4:
+            continue
+        top4 = [totals[c] for c in ranked[:4]]
+        top3 = ranked[:3]
+        if len(set(top4)) == 4 and top3 != sorted(top3) and sorted(top3) != sorted(totals)[:3]:
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return _shop_task(
+        "top_customers", seed,
+        "Which 3 customers have the highest total revenue? List them from highest to lowest. "
+        "Return customer_id and total revenue.",
+        customers, orders,
+        "SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id "
+        "ORDER BY total DESC LIMIT 3",
+        ordered=True)
+
+
+def revenue_including_inactive(seed: int) -> Task:
+    """T4. LEFT JOIN + COALESCE: customers without orders must appear with 0."""
+    rng = random.Random(seed)
+    for _ in range(MAX_TRIES):
+        customers = _customers(rng, rng.randint(5, 7))
+        n_active = len(customers) - rng.randint(1, 2)
+        # Random subset, so inactive customers are not simply the highest ids.
+        active_ids = rng.sample([c[0] for c in customers], n_active)
+        orders = _orders(rng, active_ids, rng.randint(10, 18))
+        if len(_counts(orders)) == len(active_ids):
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return _shop_task(
+        "revenue_including_inactive", seed,
+        "Calculate total revenue per customer, including customers who have placed no orders "
+        "(their total revenue is 0). Return customer_id and total revenue.",
+        customers, orders,
+        "SELECT customers.id, COALESCE(SUM(orders.amount), 0) FROM customers "
+        "LEFT JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id")
+
+
+def revenue_from_items(seed: int) -> Task:
+    """T5. Three tables, computed amount: revenue = SUM(quantity * unit_price)."""
+    rng = random.Random(seed)
+    for _ in range(MAX_TRIES):
+        customers = _customers(rng, rng.randint(4, 6))
+        cids = [c[0] for c in customers]
+        orders = [(oid, rng.choice(cids)) for oid in range(1, rng.randint(8, 12) + 1)]
+        items, iid = [], 1
+        for oid, _ in orders:
+            for _ in range(rng.randint(1, 3)):
+                items.append((iid, oid, rng.randint(1, 5), rng.randint(2, 30) * 5))
+                iid += 1
+        if len({cid for _, cid in orders}) == len(customers) and any(q > 1 for _, _, q, _ in items):
+            break
+    else:
+        raise RuntimeError("generator failed")
+    return Task(
+        task_id=f"revenue_from_items-{seed}", template="revenue_from_items", seed=seed,
+        question="Calculate total revenue per customer, where revenue is quantity times unit price, "
+                 "summed over all order items. Return customer_id and total revenue.",
+        tables={
+            "customers": (CUSTOMERS_SCHEMA, customers),
+            "orders": ([("id", "INTEGER"), ("customer_id", "INTEGER")], orders),
+            "order_items": ([("id", "INTEGER"), ("order_id", "INTEGER"), ("quantity", "INTEGER"),
+                             ("unit_price", "INTEGER")], items),
+        },
+        reference_sql="SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) "
+                      "FROM orders JOIN order_items ON orders.id = order_items.order_id "
+                      "GROUP BY orders.customer_id")
+
+
+TEMPLATES = {
+    "revenue_per_customer": revenue_per_customer,
+    "revenue_by_name": revenue_by_name,
+    "frequent_customers": frequent_customers,
+    "top_customers": top_customers,
+    "revenue_including_inactive": revenue_including_inactive,
+    "revenue_from_items": revenue_from_items,
+}
 
 
 def make_task(template: str, seed: int) -> Task:

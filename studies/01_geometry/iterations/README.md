@@ -31,4 +31,4 @@ The rule is simple: **we decide what the answers mean before we see them.**
 | 00 | Does the measurement pipeline work at all? | Done (documented afterwards) |
 | 00b | Do harnesses defined as YAML files produce exactly the same text as before? | Done: identical |
 | 01 | Is the task appropriately difficult, and does short memory make it impossible? | Done: short memory 0/16, full memory 16/16 → harder tasks next, then memory window |
-| 02 | Harder tasks | Not yet planned |
+| 02 | Which harder task templates make full-memory harnesses succeed sometimes, and do the harnesses then differ? | **Running** |
