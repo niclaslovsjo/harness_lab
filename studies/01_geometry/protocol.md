@@ -62,6 +62,14 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 **Why twelve.** The README pilot plans 12 tasks, and iteration 02b showed that seeds rarely add independent outcome information, so the number of effectively distinct test tasks is the number of templates.
 
+### P7. Iteration 04 uses a prompt-level check reminder, not a check step
+
+*Decided 2026-12-05, while planning iteration 04. Refines P4 and P5.*
+
+**Decision.** The "verification mechanism" of P4 is implemented as a reminder in the closing line of every prompt, not as an extra step in the control flow.
+
+**Why.** The fingerprint measures $p(\text{action} \mid \text{rendered history})$. A check step changes what happens after a submission, not what the model reads at any probe, so two harnesses differing only in a check step would have fingerprint distance 0 by construction. A prompt-level reminder is visible to the probes and costs no extra model calls (P5). The limitation that policy fingerprints cannot see control flow is recorded as a question for later in the iteration 04 file.
+
 ---
 
 ## Open (to be decided before the freeze)

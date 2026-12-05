@@ -50,3 +50,31 @@ def test_window_rendering():
     assert "Steps 2-3 (earlier steps are hidden):" in msg
     assert "[2] inspect_schema(customers)" in msg and "[3] inspect_schema(orders)" in msg
     assert "list_tables" not in msg.split("hidden):")[1]
+
+
+DEV04 = ROOT / "harnesses_dev" / "04"
+REMINDER = ("What is the next action? Before you submit, check that your result answers the question: "
+            "each column should mean what the question asks for, and joined columns should refer to the same thing.")
+
+
+@pytest.mark.parametrize("m", [0, 1])
+@pytest.mark.parametrize("i", [0, 1])
+@pytest.mark.parametrize("f", [0, 1])
+def test_dev04_differs_only_in_intended_fields(m, i, f):
+    dev = flatten(load_harness(DEV04 / f"C{m}{i}{f}.yaml").spec)
+    src = flatten(load_harness(ROOT / "harnesses" / f"H{m}{i}0.yaml").spec)
+    assert set(dev) == set(src)
+    changed = {key for key in dev if dev[key] != src[key]}
+    expected = {"name"} | ({"factors.feedback"} if f else set()) \
+        | ({"context.header_window"} if m == 0 else set()) | ({"context.closing"} if f else set())
+    assert changed == expected
+    assert dev["feedback.mode"] == "raw"
+    assert dev["factors.feedback"] == f
+    if m == 0:
+        assert dev["context.header_window"] == NEW_HEADER and dev["context.memory.size"] == 1
+    assert dev["context.closing"] == (REMINDER if f else "What is the next action?")
+
+
+def test_dev04_complete_set():
+    assert sorted(h.name for h in load_harnesses(DEV04)) == [
+        f"C{m}{i}{f}" for m in (0, 1) for i in (0, 1) for f in (0, 1)]
