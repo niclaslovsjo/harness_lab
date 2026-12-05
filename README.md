@@ -4,7 +4,7 @@
 
 > Can we represent an agent harness mathematically so that distances between harnesses predict differences in behavior on unseen tasks?
 
-**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached (see [lab notebook](studies/01_geometry/iterations/)). No empirical results yet.
+**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Development iterations are in progress (see [lab notebook](studies/01_geometry/iterations/)); no confirmatory results yet.
 
 ## 1. Motivation
 
@@ -321,10 +321,11 @@ harness_lab/
 │   ├── configs/
 │   │   ├── model.json           # Pinned checkpoint and decoding settings
 │   │   └── harnesses/H000-H111.yaml   # Complete definition of each harness
-│   ├── iterations/              # Lab notebook: questions, predictions, results (Swedish)
+│   ├── iterations/              # Lab notebook: questions, predictions, results
 │   ├── milestone.py             # First milestone: one probe, two harnesses
 │   ├── run_episodes.py          # Full episodes over harnesses x tasks x repetitions
 │   └── results/                 # Raw measurements, one folder per run
+├── AGENTS.md                    # Working rules for contributors and AI agents
 ├── scripts/ollama_chat.py       # Small utility for chatting with a model served by Ollama
 └── tests/                       # Includes a golden snapshot of every harness prompt
 ```
@@ -347,7 +348,7 @@ Close other programs that hold a model in GPU memory (for example Ollama) before
 
 ### Lab notebook
 
-The study proceeds in small iterations. Each iteration in [`studies/01_geometry/iterations/`](studies/01_geometry/iterations/) states its questions, what each possible outcome would mean and what we would do next, written before anything is run. The notebook is written in Swedish.
+The study proceeds in small iterations. Each iteration in [`studies/01_geometry/iterations/`](studies/01_geometry/iterations/) states its questions, what each possible outcome would mean and what we would do next, written before anything is run.
 
 ## 10. Scope and future work
 
@@ -367,4 +368,4 @@ These are background reading, not a verified novelty claim. A formal literature 
 
 ---
 
-**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Next:** build the eight-harness pilot, one iteration at a time. Establish the geometry before attempting to train the system.
+**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). **Next:** harder task templates, then a bounded memory window, then the eight-harness pilot, one iteration at a time. Establish the geometry before attempting to train the system.

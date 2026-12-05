@@ -1,0 +1,79 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "H000",
+      "sha256": "27dffd33f9933f2d8af622e675d8bed17a890095f3bed7e39e73d08472b210ab",
+      "source": "studies/01_geometry/configs/harnesses/H000.yaml"
+    },
+    {
+      "name": "H001",
+      "sha256": "0da4ed77f02bd3e111089d3e645a4e48f5a56b46844c9981f8c598b3b4139f88",
+      "source": "studies/01_geometry/configs/harnesses/H001.yaml"
+    },
+    {
+      "name": "H010",
+      "sha256": "a9e2e34f1b2303d9510e573b81e4749fe8a0bc52cb55017f2486f4ac3ea04bb3",
+      "source": "studies/01_geometry/configs/harnesses/H010.yaml"
+    },
+    {
+      "name": "H011",
+      "sha256": "dde2e60bb37d481e10fb33825911bcdfbc38cf81a4596504ab457ac890a2505f",
+      "source": "studies/01_geometry/configs/harnesses/H011.yaml"
+    },
+    {
+      "name": "H100",
+      "sha256": "4ccb3b8d772870f18ee85435dedb59b66288151144ebaba30956f9d5d716e510",
+      "source": "studies/01_geometry/configs/harnesses/H100.yaml"
+    },
+    {
+      "name": "H101",
+      "sha256": "5697d147edc5e0dec5a0aef4826cfeac9661f57d86d5fb628636655c0d06e180",
+      "source": "studies/01_geometry/configs/harnesses/H101.yaml"
+    },
+    {
+      "name": "H110",
+      "sha256": "9f0ea2b490da5da9384651166a989fed0faab0683f84f024d6900a26c2928b16",
+      "source": "studies/01_geometry/configs/harnesses/H110.yaml"
+    },
+    {
+      "name": "H111",
+      "sha256": "f5071f361b17c9378965dccc7e2705c0ea22cb8e87c51ff92613488cf58ffbc0",
+      "source": "studies/01_geometry/configs/harnesses/H111.yaml"
+    }
+  ],
+  "code": {
+    "commit": "1f3f7ff230eb511bb51b12998b3c0c62d287e30e",
+    "dirty": false
+  },
+  "template": "revenue_per_customer",
+  "task_seeds": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "reps": 1,
+  "argv": [
+    "studies/01_geometry/run_episodes.py",
+    "--name",
+    "01_memory_and_difficulty",
+    "--template",
+    "revenue_per_customer",
+    "--task-seeds",
+    "1001",
+    "1002",
+    "1003",
+    "1004",
+    "--harnesses",
+    "all",
+    "--reps",
+    "1"
+  ]
+}
