@@ -321,6 +321,7 @@ harness_lab/
 │   ├── configs/
 │   │   ├── model.json           # Pinned checkpoint and decoding settings
 │   │   └── harnesses/H000-H111.yaml   # Complete definition of each harness
+│   ├── progress_report.md       # In-depth report: results, tests, reasoning and theory so far
 │   ├── iterations/              # Lab notebook: questions, predictions, results
 │   ├── milestone.py             # First milestone: one probe, two harnesses
 │   ├── run_episodes.py          # Full episodes over harnesses x tasks x repetitions
@@ -348,7 +349,7 @@ Close other programs that hold a model in GPU memory (for example Ollama) before
 
 ### Lab notebook
 
-The study proceeds in small iterations. Each iteration in [`studies/01_geometry/iterations/`](studies/01_geometry/iterations/) states its questions, what each possible outcome would mean and what we would do next, written before anything is run.
+The study proceeds in small iterations. Each iteration in [`studies/01_geometry/iterations/`](studies/01_geometry/iterations/) states its questions, what each possible outcome would mean and what we would do next, written before anything is run. [`progress_report.md`](studies/01_geometry/progress_report.md) connects the iterations into one in-depth account of the results, the tests, the reasoning and what they mean for the theory.
 
 ## 10. Scope and future work
 
