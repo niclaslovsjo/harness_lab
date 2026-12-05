@@ -321,7 +321,8 @@ harness_lab/
 ├── studies/01_geometry/
 │   ├── configs/
 │   │   ├── model.json           # Pinned checkpoint and decoding settings
-│   │   └── harnesses/H000-H111.yaml   # Complete definition of each harness
+│   │   ├── harnesses/H000-H111.yaml   # Complete definition of each study harness
+│   │   └── harnesses_dev/       # Development-only harness variants (e.g. iteration 03 memory windows)
 │   ├── protocol.md              # Logged protocol decisions (decided and open)
 │   ├── heldout_templates.md     # Design rule and list of the 12 held-out test templates
 │   ├── progress_report.md       # In-depth report: results, tests, reasoning and theory so far

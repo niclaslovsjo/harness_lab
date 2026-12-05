@@ -1,6 +1,8 @@
 # Iteration 03: How much memory does the agent need?
 
-**Status:** Proposed. Not run. Awaiting approval.
+**Status:** Approved 2026-12-05 under a mandate delegated by the project owner ("free rein for a few iterations, following the repository's rules"). Plan, harness files and tests committed before the run.
+
+*Amended before the run* to agree with [protocol decision P4](../protocol.md) (at most two more calibration iterations): the outcome rows that led to an iteration 03b or a redesign now lead to a fixed fallback rule instead. The held-out test templates (P1, P6) were committed before this iteration, as required.
 
 ---
 
@@ -77,7 +79,7 @@ F has not changed a single outcome in 176 episodes (iteration 02b). It will be r
 
 Each file is a copy of `H000` (I = 0) or `H010` (I = 1) with exactly two changes:
 1. `memory: {mode: window, size: k}`
-2. The window header. The old text, *"Most recent step (step 3; earlier steps are not shown):"*, only fits a window of one step. All eight new harnesses use the same new text, *"Steps 2-3 (earlier steps are hidden):"*.
+2. The window header. The old text, *"Most recent step (step 3; earlier steps are not shown):"*, only fits a window of one step. All eight new harnesses use the same new text, *"Steps 2-3 (earlier steps are hidden):"* (template `Steps {first}-{last} (earlier steps are hidden):`). Two consequences of using one template for all sizes, accepted for simplicity: with k = 1 it reads *"Steps 3-3 ..."*, and early in an episode, when fewer than k steps exist, it still says earlier steps are hidden although none are.
 
 **Why also k = 1?** `W1-I0` is identical to `H000` except for the header text. Comparing them checks that the new header alone does not change anything. Without this check, a difference between "latest step only" (iteration 01) and k = 2 could be caused by the new wording instead of the extra memory.
 
@@ -119,9 +121,11 @@ A window size is **usable** if its 24 episodes reach **5 to 13 successes**:
 | We see | It means | Then we |
 |---|---|---|
 | At least one of k = 2, 3, 4 is usable | Memory can be made "worse, but not hopeless". | **Adopt the smallest usable k** as the low memory level of the study harnesses (`H0xx`). That changes four study harness files; we regenerate the golden prompt snapshot in the same commit, as AGENTS.md requires. |
-| All of k = 2, 3, 4 reach 14 or more | A cliff between k = 1 and k = 2: one extra step is almost as good as full memory. The memory factor has no useful middle ground in this range. | Record. Before the pilot, reconsider what the memory factor should vary (e.g. hiding observations but keeping the list of calls). |
-| All of k = 2, 3, 4 reach 4 or fewer | Even 4 steps are too few. | Iteration 03b: try larger windows (5, 6). |
-| Not monotonic (e.g. k = 3 better than k = 4 by 4 or more) | Something other than "more is better" is going on. | Read transcripts before choosing; report. |
+| All of k = 2, 3, 4 reach 14 or more | A cliff between k = 1 and k = 2: one extra step is almost as good as full memory. The memory factor has no useful middle ground in this range. | **Fallback rule** (below). Record the limitation. |
+| All of k = 2, 3, 4 reach 4 or fewer | Even 4 steps are too few. | **Fallback rule** (below). Record the limitation. |
+| Not monotonic (e.g. k = 3 better than k = 4 by 4 or more) | Something other than "more is better" is going on. | Read transcripts and report; then apply the rule above (smallest usable k) or the fallback rule. |
+
+**Fallback rule (P4: no further calibration iteration).** If no k in {2, 3, 4} is usable, adopt the k in {1, 2, 3, 4} whose success count is closest to 9 (the middle of the usable range 5–13); ties go to the smaller k. If that is k = 1, the study harnesses stay unchanged.
 
 Why the smallest usable k: a larger window behaves more like full memory, so the smallest usable k keeps the two memory levels as different as possible while avoiding the on/off problem.
 

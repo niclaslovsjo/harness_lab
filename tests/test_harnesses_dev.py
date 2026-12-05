@@ -1,0 +1,52 @@
+"""Development harnesses (iteration 03): each differs from its study source
+harness in exactly the intended fields."""
+from pathlib import Path
+
+import pytest
+
+from harness_lab.environment import Event
+from harness_lab.harness import load_harness, load_harnesses, render_user_message
+
+ROOT = Path(__file__).resolve().parents[1] / "studies" / "01_geometry" / "configs"
+DEV03 = ROOT / "harnesses_dev" / "03"
+NEW_HEADER = "Steps {first}-{last} (earlier steps are hidden):"
+
+
+def flatten(d, prefix=""):
+    out = {}
+    for k, v in d.items():
+        key = f"{prefix}{k}"
+        if isinstance(v, dict):
+            out.update(flatten(v, key + "."))
+        else:
+            out[key] = v
+    return out
+
+
+@pytest.mark.parametrize("k", [1, 2, 3, 4])
+@pytest.mark.parametrize("i,base", [(0, "H000"), (1, "H010")])
+def test_dev03_differs_only_in_window(k, i, base):
+    dev = flatten(load_harness(DEV03 / f"W{k}-I{i}.yaml").spec)
+    src = flatten(load_harness(ROOT / "harnesses" / f"{base}.yaml").spec)
+    assert set(dev) == set(src)
+    changed = {key for key in dev if dev[key] != src[key]}
+    expected = {"name", "context.header_window"} | ({"context.memory.size"} if k != 1 else set())
+    assert changed == expected
+    assert dev["context.memory.mode"] == "window" and dev["context.memory.size"] == k
+    assert dev["context.header_window"] == NEW_HEADER
+
+
+def test_dev03_complete_set():
+    assert sorted(h.name for h in load_harnesses(DEV03)) == sorted(
+        f"W{k}-I{i}" for k in (1, 2, 3, 4) for i in (0, 1))
+
+
+def test_window_rendering():
+    h = load_harness(DEV03 / "W2-I0.yaml")
+    hist = [Event("list_tables", None, True, "customers\norders"),
+            Event("inspect_schema", "customers", True, "id INTEGER, name TEXT"),
+            Event("inspect_schema", "orders", True, "id INTEGER, customer_id INTEGER")]
+    msg = render_user_message("Q?", hist, h)
+    assert "Steps 2-3 (earlier steps are hidden):" in msg
+    assert "[2] inspect_schema(customers)" in msg and "[3] inspect_schema(orders)" in msg
+    assert "list_tables" not in msg.split("hidden):")[1]

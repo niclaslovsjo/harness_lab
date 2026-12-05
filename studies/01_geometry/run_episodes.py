@@ -1,7 +1,8 @@
 """Run full episodes for a grid of harnesses x task instances x repetitions.
 
     uv run python studies/01_geometry/run_episodes.py --name NAME \
-        --template revenue_per_customer --task-seeds 1001 1002 --harnesses all --reps 1
+        --template revenue_per_customer --task-seeds 1001 1002 --harnesses all --reps 1 \
+        [--harness-dir studies/01_geometry/configs/harnesses_dev/03]
 
 Writes results/<NAME>/<timestamp>/{config.json, episodes.jsonl, summary.txt}.
 """
@@ -62,11 +63,13 @@ def main():
     ap.add_argument("--task-seeds", type=int, nargs="+", required=True)
     ap.add_argument("--harnesses", nargs="+", default=["all"])
     ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--harness-dir", type=Path, default=HARNESS_DIR,
+                    help="directory of harness YAML files (default: the eight study harnesses)")
     args = ap.parse_args()
 
     if min(args.task_seeds) < 1000 or max(args.task_seeds) >= 9000:
         sys.exit("Only development task seeds (1000-8999) may be used before the protocol is frozen.")
-    harnesses = load_harnesses(HARNESS_DIR, None if args.harnesses == ["all"] else args.harnesses)
+    harnesses = load_harnesses(args.harness_dir, None if args.harnesses == ["all"] else args.harnesses)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = HERE / "results" / args.name / stamp
