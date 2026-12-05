@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+.claude/settings.local.json
+
+# Model weights and caches (downloaded on demand, never committed)
+*.safetensors
+*.gguf
+*.bin
+.cache/
+hf_cache/
+
+# Logs and scratch
+*.log
+tmp/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,34 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "H000",
+      "sha256": "27dffd33f9933f2d8af622e675d8bed17a890095f3bed7e39e73d08472b210ab",
+      "source": "studies/01_geometry/configs/harnesses/H000.yaml"
+    },
+    {
+      "name": "H111",
+      "sha256": "f5071f361b17c9378965dccc7e2705c0ea22cb8e87c51ff92613488cf58ffbc0",
+      "source": "studies/01_geometry/configs/harnesses/H111.yaml"
+    }
+  ],
+  "code": {
+    "commit": null,
+    "dirty": true
+  },
+  "task": [
+    "revenue_per_customer",
+    1000
+  ],
+  "argv": [
+    "studies/01_geometry/milestone.py",
+    "--episodes",
+    "1"
+  ]
+}

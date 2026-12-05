@@ -1,0 +1,36 @@
+{
+  "probe_id": "error_recovery/unknown_column/0",
+  "kind": "error_recovery",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+    {
+      "tool": "list_tables",
+      "arg": null,
+      "ok": true,
+      "observation": "customers, orders",
+      "columns": null,
+      "rows": null
+    },
+    {
+      "tool": "inspect_schema",
+      "arg": "orders",
+      "ok": true,
+      "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+      "columns": null,
+      "rows": null
+    },
+    {
+      "tool": "execute_sql",
+      "arg": "SELECT customer_id, SUM(revenue) FROM orders GROUP BY customer_id",
+      "ok": false,
+      "observation": "no such column: revenue",
+      "columns": null,
+      "rows": null
+    }
+  ],
+  "sql_candidates": [
+    "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id",
+    "SELECT customer_id, SUM(revenue) FROM orders GROUP BY customer_id",
+    "SELECT customer_id, COUNT(amount) FROM orders GROUP BY customer_id"
+  ]
+}

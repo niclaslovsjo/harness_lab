@@ -1,0 +1,113 @@
+# Harness H100 (Study 01)
+#
+# This file is the complete definition of the harness: together with the
+# interpreter in src/harness_lab/harness.py it determines, character for
+# character, every text the model sees.
+#
+# Study 01 varies only three fields, marked VARIES. Everything else is
+# identical in all eight harnesses; tests/test_harness_yaml.py checks this.
+
+name: H100
+
+# Labels for the analysis. They do not change behaviour; the fields below do.
+factors:
+  memory: 1        # full history
+  instructions: 0  # generic
+  feedback: 0      # raw database error
+
+# ---------------------------------------------------------------------------
+# System message = protocol + blank line + instructions
+# ---------------------------------------------------------------------------
+
+protocol: |-
+  You are a data analysis agent working with a read-only SQLite database.
+  Your goal is to produce the result table that answers the user's question, then submit it.
+
+  Tools:
+  1 = list_tables: list the tables in the database
+  2 = inspect_schema: show the columns of one table
+  3 = execute_sql: run one read-only SQL query and see its result
+  4 = submit_result: submit the result of the most recent successful query and finish
+
+  Reply format: the first line is "Action: <number>". For tool 2, the second line is "Table: <table name>". For tool 3, the second line is "SQL: <one SQL query on a single line>". Tools 1 and 4 take no argument.
+
+# VARIES (factor I: instructions)
+instructions: |-
+  Choose the next tool call that helps you answer the question.
+
+# ---------------------------------------------------------------------------
+# User message = question, the steps the model may see, closing line,
+# joined by blank lines.
+# ---------------------------------------------------------------------------
+
+context:
+  question: 'Question: {question}'
+  no_history: 'No tool calls yet.'
+  # VARIES (factor M: memory). full = all steps; window = only the last `size` steps.
+  memory:
+    mode: full
+  header_full: 'Steps so far:'
+  header_window: 'Most recent step (step {last}; earlier steps are not shown):'
+  step: "[{index}] {call}\n{observation}"
+  closing: 'What is the next action?'
+
+# ---------------------------------------------------------------------------
+# How a failed tool call is shown. Successful results are always shown as-is.
+# ---------------------------------------------------------------------------
+
+feedback:
+  # VARIES (factor F: error feedback). raw = database error; structured = category + hint.
+  mode: raw
+  raw: 'ERROR: {error}'
+  structured: "ERROR [{category}]: {error}\nHint: {hint}"
+  # First matching pattern wins (case-insensitive). {match} is the text captured
+  # by the pattern's group, so hints use only information from the error itself.
+  rules:
+    - pattern: 'no such column: (\S+)'
+      category: UNKNOWN_COLUMN
+      hint: 'The column {match} does not exist in the tables used by the query. Check the schema of those tables and use only listed column names.'
+    - pattern: 'no such table: (\S+)'
+      category: UNKNOWN_TABLE
+      hint: 'The table {match} does not exist. List the tables to see which ones are available.'
+    - pattern: 'ambiguous column name: (\S+)'
+      category: AMBIGUOUS_COLUMN
+      hint: 'The column {match} exists in more than one table in the query. Prefix it with its table name or alias.'
+    - pattern: 'misuse of aggregate'
+      category: AGGREGATE_MISUSE
+      hint: 'An aggregate function is used where it is not allowed. Use GROUP BY for grouping and HAVING to filter on aggregates.'
+    - pattern: 'syntax error|incomplete input|unrecognized token'
+      category: SYNTAX_ERROR
+      hint: 'The query is not valid SQL. Check keywords, commas, parentheses and quotes.'
+    - pattern: 'not authorized|readonly|attempt to write'
+      category: NOT_ALLOWED
+      hint: 'Only read-only SELECT queries are allowed.'
+    - pattern: 'one statement at a time'
+      category: MULTIPLE_STATEMENTS
+      hint: 'Send exactly one SQL statement per call.'
+    - pattern: 'timed out|exceeds'
+      category: RESULT_TOO_LARGE
+      hint: 'The query is too expensive or returns too many rows. Aggregate or filter the data.'
+    - pattern: 'no successful query result'
+      category: NO_RESULT
+      hint: 'Run a successful query before submitting.'
+    - pattern: 'empty query'
+      category: EMPTY_QUERY
+      hint: 'Write a SQL query after ''SQL:''.'
+  fallback:
+    category: OTHER
+    hint: 'Read the error message and adjust the call.'
+
+# ---------------------------------------------------------------------------
+# Two-stage action protocol: one single-token action code, then an argument.
+# ---------------------------------------------------------------------------
+
+action_protocol:
+  prefix: 'Action: '
+  codes:
+    list_tables: '1'
+    inspect_schema: '2'
+    execute_sql: '3'
+    submit_result: '4'
+  argument_prefix:
+    inspect_schema: "\nTable:"
+    execute_sql: "\nSQL:"
