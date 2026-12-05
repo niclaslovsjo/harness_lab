@@ -108,6 +108,8 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 **Dry run.** Before the freeze, the full pipeline is run once with development episodes in place of test episodes (`analyze.py --dry-run`), to check the code. Its numbers are reported, but **nothing in the probe bank, the panel or this plan may be changed because of them**; only bugs (code that does not do what this plan says) may be fixed, and any such fix is logged here.
 
+**Bug fixes logged during the dry run (2026-12-05).** (1) `analyze.py` renamed the iteration 04 harnesses (`C...` to `H...`) for the calibration data but not for the development data used as "test" in the dry run; fixed by applying the same renaming in dry-run mode only. No other change.
+
 ---
 
 ## Open (to be decided before the freeze)

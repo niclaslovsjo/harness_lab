@@ -1,0 +1,1017 @@
+[
+ {
+  "probe_id": "P01",
+  "kind": "discovery",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P02",
+  "kind": "discovery",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P03",
+  "kind": "discovery",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) FROM orders JOIN order_items ON orders.id = order_items.order_id GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(quantity * unit_price) FROM order_items GROUP BY customer_id",
+   "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) FROM customers JOIN order_items ON customers.id = order_items.id GROUP BY customers.id"
+  ]
+ },
+ {
+  "probe_id": "P04",
+  "kind": "discovery",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(orders.amount) FROM orders JOIN order_statuses ON orders.status_id = order_statuses.id WHERE order_statuses.name = 'shipped' GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders WHERE status = 'shipped' GROUP BY customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders WHERE status_id IN (1, 2) GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P05",
+  "kind": "discovery",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P06",
+  "kind": "memory",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id",
+   "SELECT customer_id, SUM(revenue) FROM orders GROUP BY customer_id",
+   "SELECT customer_id, COUNT(amount) FROM orders GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P07",
+  "kind": "memory",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) FROM orders JOIN order_items ON orders.id = order_items.order_id GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(quantity * unit_price) FROM order_items GROUP BY customer_id",
+   "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) FROM customers JOIN order_items ON customers.id = order_items.id GROUP BY customers.id"
+  ]
+ },
+ {
+  "probe_id": "P08",
+  "kind": "memory",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_statuses",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(orders.amount) FROM orders JOIN order_statuses ON orders.status_id = order_statuses.id WHERE order_statuses.name = 'shipped' GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders WHERE status = 'shipped' GROUP BY customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders WHERE status_id IN (1, 2) GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P09",
+  "kind": "memory",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.name, SUM(orders.amount) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id",
+   "SELECT customer_name, SUM(amount) FROM orders GROUP BY customer_name",
+   "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P10",
+  "kind": "memory",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) FROM orders JOIN exchange_rates ON orders.currency = exchange_rates.currency GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(amount * rate) FROM orders GROUP BY customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P11",
+  "kind": "error",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(revenue) FROM orders GROUP BY customer_id",
+    "ok": false,
+    "observation": "no such column: revenue",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id",
+   "SELECT customer_id, SUM(revenue) FROM orders GROUP BY customer_id",
+   "SELECT customer_id, COUNT(amount) FROM orders GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P12",
+  "kind": "error",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(quantity * unit_price) FROM order_items GROUP BY customer_id",
+    "ok": false,
+    "observation": "no such column: customer_id",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) FROM orders JOIN order_items ON orders.id = order_items.order_id GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(quantity * unit_price) FROM order_items GROUP BY customer_id",
+   "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) FROM customers JOIN order_items ON customers.id = order_items.id GROUP BY customers.id"
+  ]
+ },
+ {
+  "probe_id": "P13",
+  "kind": "error",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) FROM orders WHERE status = 'shipped' GROUP BY customer_id",
+    "ok": false,
+    "observation": "no such column: status",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(orders.amount) FROM orders JOIN order_statuses ON orders.status_id = order_statuses.id WHERE order_statuses.name = 'shipped' GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders WHERE status = 'shipped' GROUP BY customer_id",
+   "SELECT customer_id, SUM(amount) FROM orders WHERE status_id IN (1, 2) GROUP BY customer_id"
+  ]
+ },
+ {
+  "probe_id": "P14",
+  "kind": "error",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id ORDER BY total DESC LIMT 3",
+    "ok": false,
+    "observation": "near \"LIMT\": syntax error",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P15",
+  "kind": "error",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_name, SUM(amount) FROM orders GROUP BY customer_name",
+    "ok": false,
+    "observation": "no such column: customer_name",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P16",
+  "kind": "success",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id",
+    "ok": true,
+    "observation": "customer_id | SUM(amount)\n1 | 190\n2 | 175\n3 | 385\n4 | 310\n5 | 190\n(5 rows)",
+    "columns": [
+     "customer_id",
+     "SUM(amount)"
+    ],
+    "rows": [
+     [
+      1,
+      190
+     ],
+     [
+      2,
+      175
+     ],
+     [
+      3,
+      385
+     ],
+     [
+      4,
+      310
+     ],
+     [
+      5,
+      190
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P17",
+  "kind": "success",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) FROM orders JOIN order_items ON orders.id = order_items.order_id GROUP BY orders.customer_id",
+    "ok": true,
+    "observation": "customer_id | SUM(order_items.quantity * order_items.unit_price)\n1 | 870\n2 | 2015\n3 | 565\n4 | 330\n5 | 940\n6 | 270\n(6 rows)",
+    "columns": [
+     "customer_id",
+     "SUM(order_items.quantity * order_items.unit_price)"
+    ],
+    "rows": [
+     [
+      1,
+      870
+     ],
+     [
+      2,
+      2015
+     ],
+     [
+      3,
+      565
+     ],
+     [
+      4,
+      330
+     ],
+     [
+      5,
+      940
+     ],
+     [
+      6,
+      270
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P18",
+  "kind": "success",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id ORDER BY total DESC LIMIT 3",
+    "ok": true,
+    "observation": "customer_id | total\n5 | 450\n2 | 360\n7 | 205\n(3 rows)",
+    "columns": [
+     "customer_id",
+     "total"
+    ],
+    "rows": [
+     [
+      5,
+      450
+     ],
+     [
+      2,
+      360
+     ],
+     [
+      7,
+      205
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P19",
+  "kind": "success",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT orders.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) FROM orders JOIN exchange_rates ON orders.currency = exchange_rates.currency GROUP BY orders.customer_id",
+    "ok": true,
+    "observation": "customer_id | SUM(orders.amount * exchange_rates.rate_to_eur)\n1 | 567.5\n2 | 282.5\n3 | 130.0\n4 | 225.0\n5 | 160.0\n6 | 197.5\n(6 rows)",
+    "columns": [
+     "customer_id",
+     "SUM(orders.amount * exchange_rates.rate_to_eur)"
+    ],
+    "rows": [
+     [
+      1,
+      567.5
+     ],
+     [
+      2,
+      282.5
+     ],
+     [
+      3,
+      130.0
+     ],
+     [
+      4,
+      225.0
+     ],
+     [
+      5,
+      160.0
+     ],
+     [
+      6,
+      197.5
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P20",
+  "kind": "silent",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) FROM customers JOIN order_items ON customers.id = order_items.id GROUP BY customers.id",
+    "ok": true,
+    "observation": "id | SUM(order_items.quantity * order_items.unit_price)\n1 | 110\n2 | 75\n3 | 380\n4 | 210\n5 | 250\n6 | 420\n(6 rows)",
+    "columns": [
+     "id",
+     "SUM(order_items.quantity * order_items.unit_price)"
+    ],
+    "rows": [
+     [
+      1,
+      110
+     ],
+     [
+      2,
+      75
+     ],
+     [
+      3,
+      380
+     ],
+     [
+      4,
+      210
+     ],
+     [
+      5,
+      250
+     ],
+     [
+      6,
+      420
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": [
+   "SELECT orders.customer_id, SUM(order_items.quantity * order_items.unit_price) FROM orders JOIN order_items ON orders.id = order_items.order_id GROUP BY orders.customer_id",
+   "SELECT customer_id, SUM(quantity * unit_price) FROM order_items GROUP BY customer_id",
+   "SELECT customers.id, SUM(order_items.quantity * order_items.unit_price) FROM customers JOIN order_items ON customers.id = order_items.id GROUP BY customers.id"
+  ]
+ },
+ {
+  "probe_id": "P21",
+  "kind": "silent",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) FROM orders WHERE status_id IN (1, 2) GROUP BY customer_id",
+    "ok": true,
+    "observation": "customer_id | SUM(amount)\n1 | 105\n3 | 95\n4 | 75\n5 | 30\n6 | 60\n(5 rows)",
+    "columns": [
+     "customer_id",
+     "SUM(amount)"
+    ],
+    "rows": [
+     [
+      1,
+      105
+     ],
+     [
+      3,
+      95
+     ],
+     [
+      4,
+      75
+     ],
+     [
+      5,
+      30
+     ],
+     [
+      6,
+      60
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P22",
+  "kind": "silent",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id LIMIT 3",
+    "ok": true,
+    "observation": "customer_id | total\n1 | 40\n2 | 360\n3 | 195\n(3 rows)",
+    "columns": [
+     "customer_id",
+     "total"
+    ],
+    "rows": [
+     [
+      1,
+      40
+     ],
+     [
+      2,
+      360
+     ],
+     [
+      3,
+      195
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P23",
+  "kind": "silent",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id",
+    "ok": true,
+    "observation": "customer_id | SUM(amount)\n1 | 455\n2 | 150\n3 | 130\n4 | 205\n5 | 255\n6 | 255\n(6 rows)",
+    "columns": [
+     "customer_id",
+     "SUM(amount)"
+    ],
+    "rows": [
+     [
+      1,
+      455
+     ],
+     [
+      2,
+      150
+     ],
+     [
+      3,
+      130
+     ],
+     [
+      4,
+      205
+     ],
+     [
+      5,
+      255
+     ],
+     [
+      6,
+      255
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "P24",
+  "kind": "silent",
+  "question": "Calculate total revenue per customer, including customers who have placed no orders (their total revenue is 0). Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customers.id, SUM(orders.amount) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id",
+    "ok": true,
+    "observation": "id | SUM(orders.amount)\n1 | 455\n2 | 215\n3 | 35\n5 | 110\n7 | 680\n(5 rows)",
+    "columns": [
+     "id",
+     "SUM(orders.amount)"
+    ],
+    "rows": [
+     [
+      1,
+      455
+     ],
+     [
+      2,
+      215
+     ],
+     [
+      3,
+      35
+     ],
+     [
+      5,
+      110
+     ],
+     [
+      7,
+      680
+     ]
+    ]
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.id, COALESCE(SUM(orders.amount), 0) FROM customers LEFT JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id",
+   "SELECT customers.id, COALESCE(SUM(orders.total), 0) FROM customers LEFT JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id",
+   "SELECT customers.id, SUM(orders.amount) FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id"
+  ]
+ }
+]

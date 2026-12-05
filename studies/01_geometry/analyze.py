@@ -107,8 +107,9 @@ def main():
         for d in test_dirs:
             if json.loads((d / "config.json").read_text()).get("split") != "test":
                 sys.exit(f"{d} is not a test-split run (use --dry-run for development data)")
-    cal, cal_t, _ = load_outcomes(cal_dirs, names, rename=lambda n: "H" + n[1:] if n.startswith("C") else n)
-    test, test_t, test_seeds = load_outcomes(test_dirs, names)
+    to_panel = lambda n: "H" + n[1:] if n.startswith("C") else n  # noqa: E731 (iteration 04 names)
+    cal, cal_t, _ = load_outcomes(cal_dirs, names, rename=to_panel)
+    test, test_t, test_seeds = load_outcomes(test_dirs, names, rename=to_panel if args.dry_run else None)
 
     w, b2 = g.b2_learned(factors, g.dy2_split_half(cal), B2_LAMBDA)
     reps = {

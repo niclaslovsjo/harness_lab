@@ -442,6 +442,27 @@ Temperature stays at 1.0 (P2): a near-deterministic policy gives a discrete beha
 
 ---
 
+## Addendum (2026-12-05): iterations 03–04 and preparing the freeze
+
+*Added after the sections above were written; those sections describe the state after iteration 02b.*
+
+**Iteration 03 (memory window).** The header text alone was the switch: with only the wording of the short-memory header changed, the latest-step-only agent went from 0 of 16 to 8 of 8 on the easy task. A probe on the same history shows a decision moving from probability 1.0 to 0.0. Window sizes 1–3 gave the same result (9 of 24); full memory 17 of 24. The instruction crossing effect disappears under a short window, and the strategy harness did better with a 4-step window than with full memory. Adopted: window 1 with the new header as the low memory level.
+
+**Iteration 04 (check reminder).** A sentence asking the agent to check its result before submitting changed outcomes in 6 of 24 harness comparisons (3 better, all with short memory; 3 worse, all with full memory), but the agent never once ran a second query after a successful one. The reminder perturbs decisions, it does not verify. It replaced error feedback as factor F, giving **study panel v2**. Across six development templates, all 28 pairs of the candidate panel differ in outcomes, and the outcome geometry is clearly not additive in the factors (a pair differing in all three factors is closer than one differing only in memory).
+
+**What this adds to the theory.** Sections 3.4 and 8 asked for outcome geometries that a weighted count of factor differences cannot represent; panel v2 has one on development data. But iterations 03 and 04 also show *why*: a nearly deterministic model turns small text changes into all-or-nothing decision changes, which then redirect whole episodes (observations O13, O15). That is both the opportunity for a fingerprint (it measures exactly such decision flips) and the main risk (the flips that matter happen at states of the test tasks, not at the probe states).
+
+**Policy fingerprints cannot see control flow** (iteration 04, protocol P7): a harness change that alters what happens after an action, rather than what the model reads, has fingerprint distance 0 by construction. Study 01 therefore varies only prompt-level factors.
+
+**Freeze preparation.** Twelve held-out test templates were designed and committed before iteration 03 (P1, P6) and have never been run. The probe bank (24 probes, 12 with SQL candidates) was frozen before any fingerprint was measured (P8). The analysis plan, including how the primary result will be read, is written down (P9). Fingerprints of panel v2 have been measured (480 forward passes, 18 minutes). Feasibility observations, reported but **not acted on** (the bank is frozen):
+- tool choice is saturated in 94 % of measurements (top probability > 0.99);
+- on 14 of 24 probes all eight harnesses choose the same most likely tool, so these probes contribute (almost) nothing to distances; in particular, after a silent mistake, nearly every harness submits;
+- the argument level does discriminate on the memory probes: with short memory the model prefers the candidate that repeats a known error, with full memory the correct one.
+
+A dry run of the complete analysis on development data worked end to end; its numbers are in-sample and meaningless as evidence.
+
+---
+
 ## 11. Appendix
 
 ### 11.1 Iterations and commits

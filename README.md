@@ -4,7 +4,7 @@
 
 > Can we represent an agent harness mathematically so that distances between harnesses predict differences in behavior on unseen tasks?
 
-**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the protocol freeze is in progress; no geometry or confirmatory results yet.
+**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the probe bank is frozen and the fingerprints of the study panel are measured; the analysis plan awaits final freeze, and no held-out test episode has been run.
 
 ## 1. Motivation
 
