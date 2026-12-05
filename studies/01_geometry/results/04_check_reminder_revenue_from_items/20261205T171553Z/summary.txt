@@ -1,0 +1,12 @@
+harness    success  failure types
+C000        0 / 2    {'budget_exhausted': 2}
+C001        0 / 2    {'budget_exhausted': 2}
+C010        0 / 2    {'budget_exhausted': 2}
+C011        0 / 2    {'budget_exhausted': 2}
+C100        2 / 2    {}
+C101        0 / 2    {'submitted_wrong_table': 2}
+C110        0 / 2    {'submitted_wrong_table': 2}
+C111        0 / 2    {'submitted_wrong_table': 2}
+M=0: 0 / 8 successful; {'budget_exhausted': 8}
+M=1: 2 / 8 successful; {'success': 2, 'submitted_wrong_table': 6}
+episodes: 16, wall time: 9.6 min

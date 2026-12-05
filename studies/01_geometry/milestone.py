@@ -56,7 +56,7 @@ def main():
 
     mcfg = ModelConfig.from_json(HERE / "configs" / "model.json")
     model = LocalModel(mcfg)
-    harnesses = load_harnesses(HERE / "configs" / "harnesses", args.harnesses)
+    harnesses = load_harnesses(HERE / "configs" / "harnesses_v1", args.harnesses)
     probe = build_probe()
     (out / "probe.json").write_text(json.dumps(probe.to_dict(), indent=2))
     (out / "config.json").write_text(json.dumps(

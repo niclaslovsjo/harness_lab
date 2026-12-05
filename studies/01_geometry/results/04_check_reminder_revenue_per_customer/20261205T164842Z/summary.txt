@@ -1,0 +1,12 @@
+harness    success  failure types
+C000        2 / 2    {}
+C001        2 / 2    {}
+C010        2 / 2    {}
+C011        2 / 2    {}
+C100        2 / 2    {}
+C101        2 / 2    {}
+C110        2 / 2    {}
+C111        2 / 2    {}
+M=0: 8 / 8 successful; {'success': 8}
+M=1: 8 / 8 successful; {'success': 8}
+episodes: 16, wall time: 4.3 min

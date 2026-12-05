@@ -4,7 +4,7 @@
 
 > Can we represent an agent harness mathematically so that distances between harnesses predict differences in behavior on unseen tasks?
 
-**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Development iterations are in progress (see [lab notebook](studies/01_geometry/iterations/)); no confirmatory results yet.
+**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the protocol freeze is in progress; no geometry or confirmatory results yet.
 
 ## 1. Motivation
 
@@ -99,11 +99,13 @@ We vary three binary factors in a complete factorial design:
 |---|---|---|
 | M — Memory | Current task and latest event only | Current task and full event history |
 | I — Instructions | Generic task instructions | Explicit inspect, query and check strategy |
-| F — Error feedback | Raw database error | Deterministic structured error category and recovery hint |
+| F — Check reminder | Closing line `What is the next action?` | The same line plus a reminder to check, before submitting, that the result answers the question |
+
+*Protocol change (iterations 03–04):* in panel v1 the low memory level showed only the latest event under a different header, and F was error feedback (raw database error vs. structured category and hint). Error feedback never changed an outcome, and the old short-memory condition never succeeded, so the panel was revised ([iteration 03](studies/01_geometry/iterations/03_memory_window.md), [iteration 04](studies/01_geometry/iterations/04_check_reminder.md)). In panel v2, M = 0 shows the latest step under the header `Steps {first}-{last} (earlier steps are hidden):`, and error messages are raw in all harnesses.
 
 This produces eight executable harnesses: `H000` through `H111`. Each bit corresponds to M, I and F, respectively. `H000` is the structural baseline, not an assumed worst performer.
 
-All other components are fixed: model checkpoint and quantization, tokenizer, tool definitions, action encoding, argument generation protocol, decoding settings, environment and resource limits. Structured feedback may use only the information already available in the observed error; it must not expose ground truth or hidden schema information.
+All other components are fixed: model checkpoint and quantization, tokenizer, tool definitions, action encoding, argument generation protocol, decoding settings, environment and resource limits. The check reminder is the same fixed sentence for every task; it must not expose ground truth or hidden schema information.
 
 ## 5. Behavioral probes
 
@@ -321,7 +323,8 @@ harness_lab/
 ├── studies/01_geometry/
 │   ├── configs/
 │   │   ├── model.json           # Pinned checkpoint and decoding settings
-│   │   ├── harnesses/H000-H111.yaml   # Complete definition of each study harness
+│   │   ├── harnesses/H000-H111.yaml   # Study panel v2: complete definition of each harness
+│   │   ├── harnesses_v1/        # Panel v1 (iterations 00-02b), kept for reproducibility
 │   │   └── harnesses_dev/       # Development-only harness variants (e.g. iteration 03 memory windows)
 │   ├── protocol.md              # Logged protocol decisions (decided and open)
 │   ├── heldout_templates.md     # Design rule and list of the 12 held-out test templates
@@ -373,4 +376,4 @@ These are background reading, not a verified novelty claim. A formal literature 
 
 ---
 
-**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). Of five harder templates, four were also solved every time; one (`revenue_from_items`, three tables) split the full-memory harnesses exactly by their instructions ([iteration 02](studies/01_geometry/iterations/02_harder_tasks.md)). On `shipped_revenue` the effect reverses: strategy instructions win, giving the first crossing effect between harnesses. Error feedback has not changed a single outcome in 176 episodes ([iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md)). Changing only the wording of the short-memory header turned 0 of 16 into 8 of 8 on the easy task; with that header, short memory gives 9 of 24 successes on three templates (full memory 17), and the instruction effect depends on the memory setting ([iteration 03](studies/01_geometry/iterations/03_memory_window.md)). **Next** (the last calibration iteration, [protocol decision P4](studies/01_geometry/protocol.md)): replace error feedback with a reminder to check the result before submitting (iteration 04); then freeze the protocol and run the first geometry experiment. Establish the geometry before attempting to train the system.
+**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). Of five harder templates, four were also solved every time; one (`revenue_from_items`, three tables) split the full-memory harnesses exactly by their instructions ([iteration 02](studies/01_geometry/iterations/02_harder_tasks.md)). On `shipped_revenue` the effect reverses: strategy instructions win, giving the first crossing effect between harnesses. Error feedback has not changed a single outcome in 176 episodes ([iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md)). Changing only the wording of the short-memory header turned 0 of 16 into 8 of 8 on the easy task; with that header, short memory gives 9 of 24 successes on three templates (full memory 17), and the instruction effect depends on the memory setting ([iteration 03](studies/01_geometry/iterations/03_memory_window.md)). A reminder to check the result before submitting changed outcomes in 6 of 24 comparisons (3 better, 3 worse) without ever making the agent check; it replaces error feedback as factor F in study panel v2 ([iteration 04](studies/01_geometry/iterations/04_check_reminder.md)). **Next:** calibration is finished ([protocol decision P4](studies/01_geometry/protocol.md)). Freeze the protocol (probe bank, analysis code), then run the first geometry experiment on the held-out templates. Establish the geometry before attempting to train the system.

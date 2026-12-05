@@ -474,7 +474,7 @@ Make sure no other program holds a model in GPU memory (`ollama ps` must be empt
 | `src/harness_lab/model.py` | Action probabilities, candidate scoring, generation |
 | `src/harness_lab/probes.py` | Probe measurement, fingerprints, Hellinger distance |
 | `src/harness_lab/evaluation.py` | Full episodes |
-| `studies/01_geometry/configs/harnesses/` | The eight study harnesses |
+| `studies/01_geometry/configs/harnesses_v1/` | The eight harnesses used in iterations 00–02b (panel v1; the current panel v2 is described in iteration 04) |
 | `studies/01_geometry/iterations/` | Pre-registered plans and results |
 | `studies/01_geometry/results/` | Raw data of every run |
 | `tests/` | Tests, including the golden prompt snapshot |

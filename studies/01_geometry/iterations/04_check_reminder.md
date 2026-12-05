@@ -1,6 +1,6 @@
 # Iteration 04: Can a reminder to check the result catch silent mistakes?
 
-**Status:** Approved 2026-12-05 under a mandate delegated by the project owner. Drafted while iteration 03 was running; completed after its result and committed before this run.
+**Status:** Done (2026-12-05). Approved under a mandate delegated by the project owner. Drafted while iteration 03 was running; completed after its result and committed before this run.
 
 This is the last calibration iteration ([protocol decision P4](../protocol.md)). After it, the protocol is frozen.
 
@@ -155,8 +155,56 @@ done
 
 ## Result
 
-*(filled in after the run)*
+Run 2026-12-05, 96 episodes, clean working tree (commit `2a851b0`). Raw data: `results/04_check_reminder_<template>/<timestamp>/`.
+
+### Successes (of 2 seeds)
+
+| Harness | `revenue_per_customer` | `revenue_by_name` | `top_customers` | `revenue_in_eur` | `revenue_from_items` | `shipped_revenue` | Total (of 12) |
+|---|---|---|---|---|---|---|---|
+| `C000` | 2 | 0 | 0 | 0 | 0 | 2 | 4 |
+| `C001` | 2 | 0 | 0 | **2** | 0 | 2 | 6 |
+| `C010` | 2 | 2 | 0 | 0 | 0 | 0 | 4 |
+| `C011` | 2 | 2 | **2** | 0 | 0 | **2** | 8 |
+| `C100` | 2 | 2 | 2 | 2 | 2 | 0 | 10 |
+| `C101` | 2 | 2 | 2 | **0** | **0** | 0 | 6 |
+| `C110` | 2 | 2 | 2 | 2 | 0 | 2 | 10 |
+| `C111` | 2 | 2 | 2 | 2 | 0 | **0** | 8 |
+
+Bold: the F = 1 harness differs from its F = 0 partner.
+
+### Q4.1 and Q4.2: the reminder changes outcomes, in both directions
+
+**6 of 24 cells differ** (row 1 of the outcome table). No harness is broken (row 3 does not apply: the F = 1 harnesses succeed in 4, 6, 6 and 8 of their 8 easy-template episodes). The reminder **helps in 3 cells** (`C001` on `revenue_in_eur`, `C011` on `top_customers` and `shipped_revenue`) and **hurts in 3** (`C101` on `revenue_in_eur` and `revenue_from_items`, `C111` on `shipped_revenue`). It helps only with short memory and hurts only with full memory.
+
+### Q4.3: behavior differs, but the agent never checks
+
+Transcripts differ in **14 of 24 cells** (row 2: the model reacts to the reminder). The reaction is not checking, though. After a successful query, the agent submitted immediately **every time**: 32 of 32 with F = 0 and 34 of 34 with F = 1. The reminder never made the agent run a second query to verify a result, so no silent mistake was caught.
+
+Instead the reminder shifts individual decisions somewhere in the episode, and the episode then takes a different path:
+
+| Cell | What changed |
+|---|---|
+| `C101`, `revenue_in_eur` (hurt) | After an early error, the agent wrote a query using a column `orders.order_date` that does not exist, and repeated it until the call limit. |
+| `C111`, `shipped_revenue` (hurt) | After two errors, it submitted without any successful result, where `C110` inspected `order_statuses` and succeeded. |
+| `C011`, `top_customers` (helped) | With short memory, it guessed `inspect_schema(orders)`, where `C010` guessed tables that do not exist (`transactions`, `invoices`) and looped. |
+
+### Q4.4: outcome geometry of the candidate panel (descriptive, not used for any choice)
+
+Over the six development templates, **all 28 pairs have a non-zero outcome distance** $d_Y$ (plug-in, values 0.41–0.91). The distances do not follow the number of differing factors: a pair differing in all three factors (`C010`–`C101`) has $d_Y = 0.41$, while a pair differing only in memory (`C000`–`C100`) has $d_Y = 0.91$. Average effect profiles (success change when switching a factor from 0 to 1, per template, in the table's template order):
+
+| Factor | rpc | rbn | top | eur | items | shipped |
+|---|---|---|---|---|---|---|
+| M | 0 | +0.50 | +0.75 | +0.50 | +0.25 | −0.50 |
+| I | 0 | +0.50 | +0.25 | 0 | −0.25 | 0 |
+| F | 0 | 0 | +0.25 | 0 | −0.25 | 0 |
+
+Each factor's effect has a different pattern across templates, and the effects interact (F helps with short memory and hurts with full memory). In the terms of the progress report (section 3.4), the outcome geometry is far from additive.
+
+---
 
 ## Decision
 
-*(filled in after the run)*
+1. **Adopt the check reminder as factor F** (outcome row 1). The candidate panel becomes **study panel v2**: `configs/harnesses/H000`–`H111` are the `C` harnesses, renamed. A test checks that each is identical, apart from its name, to the file that was run. The old panel is kept as `configs/harnesses_v1/` with its original golden snapshot. The new panel gets a **new** golden snapshot, `tests/golden/prompts_v2.json`, created in this commit.
+2. **The meaning of F changes.** F was meant as a "verification mechanism". It does not verify anything (Q4.3); it is a text change that shifts decisions. It stays in the panel because it changes outcomes and acts through the prompt, so it is a legitimate harness factor for the question "does behavior predict outcome". It is described as **"check reminder in the closing line"**, not as verification.
+3. **This was the last calibration iteration (P4).** Next: freeze the protocol (probe bank, analysis code, open decisions O-A to O-D), then the first geometry experiment on the held-out templates.
+4. **Observation O15 (a question for later, not a conclusion): outcomes are sensitive to small text changes in a chaotic way.** Together with O13 (iteration 03), the evidence is that a near-deterministic model turns small prompt changes into all-or-nothing changes in single decisions, which then change whole trajectories. Outcome differences between harnesses may therefore be hard to predict by *any* method, unless the measurement looks at the same kind of decision points. This is the strongest risk for the hypothesis, and also the reason it is interesting: a fingerprint measures exactly these decision flips, but at probe states, not at the states the test tasks will reach.

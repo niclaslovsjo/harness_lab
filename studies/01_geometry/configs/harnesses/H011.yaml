@@ -1,19 +1,24 @@
-# Harness H011 (Study 01)
+# Harness H011 (Study 01, panel v2)
 #
 # This file is the complete definition of the harness: together with the
 # interpreter in src/harness_lab/harness.py it determines, character for
 # character, every text the model sees.
 #
-# Study 01 varies only three fields, marked VARIES. Everything else is
-# identical in all eight harnesses; tests/test_harness_yaml.py checks this.
+# Identical (apart from the name) to the candidate harness C011 run in
+# iteration 04. Panel v2 differs from panel v1 (configs/harnesses_v1/) in:
+#   M = 0: window header 'Steps {first}-{last} (earlier steps are hidden):' (iteration 03)
+#   F: check reminder in the closing line (iteration 04) instead of error feedback;
+#      error messages are raw in all eight harnesses.
+# M is set by context.memory and context.header_window, I by instructions,
+# F by context.closing; tests/test_study_panel.py checks that nothing else varies.
 
 name: H011
 
 # Labels for the analysis. They do not change behaviour; the fields below do.
 factors:
-  memory: 0        # latest event only
+  memory: 0        # window of 1 step
   instructions: 1  # explicit inspect/query/check strategy
-  feedback: 1      # structured category + hint
+  feedback: 1      # check reminder in closing line (error messages raw)
 
 # ---------------------------------------------------------------------------
 # System message = protocol + blank line + instructions
@@ -46,22 +51,25 @@ instructions: |-
 context:
   question: 'Question: {question}'
   no_history: 'No tool calls yet.'
-  # VARIES (factor M: memory). full = all steps; window = only the last `size` steps.
+  # VARIES (factor M: memory, together with header_window). full = all steps;
+  # window = only the last `size` steps.
   memory:
     mode: window
     size: 1
   header_full: 'Steps so far:'
-  header_window: 'Most recent step (step {last}; earlier steps are not shown):'
+  # VARIES (factor M): the iteration 03 header for M = 0; unused when memory is full.
+  header_window: 'Steps {first}-{last} (earlier steps are hidden):'
   step: "[{index}] {call}\n{observation}"
-  closing: 'What is the next action?'
+  # VARIES (factor F: check reminder). F = 0: plain question; F = 1: with reminder.
+  closing: 'What is the next action? Before you submit, check that your result answers the question: each column should mean what the question asks for, and joined columns should refer to the same thing.'
 
 # ---------------------------------------------------------------------------
 # How a failed tool call is shown. Successful results are always shown as-is.
 # ---------------------------------------------------------------------------
 
 feedback:
-  # VARIES (factor F: error feedback). raw = database error; structured = category + hint.
-  mode: structured
+  # Fixed in panel v2: raw database errors in all harnesses (structured = category + hint).
+  mode: raw
   raw: 'ERROR: {error}'
   structured: "ERROR [{category}]: {error}\nHint: {hint}"
   # First matching pattern wins (case-insensitive). {match} is the text captured

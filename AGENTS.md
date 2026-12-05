@@ -53,7 +53,7 @@ Explain things simply. Assume the reader does not know the jargon (harness, prob
 
 - Each harness is completely defined by a YAML file in `studies/01_geometry/configs/harnesses/` plus the interpreter version (`src/harness_lab/harness.py` at a git commit).
 - Do not change an existing harness file without an iteration that decides to. Changing a harness changes the experiment.
-- `tests/test_harness_yaml.py` checks that rendered prompts match the golden snapshot in `tests/golden/` and that the eight Study 01 harnesses differ only in the three factor fields. If a change is intentional, create a **new** golden file in the same commit and explain why in the iteration file. Never edit a golden file by hand to make a test pass.
+- `tests/test_study_panel.py` checks that the eight study harnesses (panel v2, `configs/harnesses/`) match the golden snapshot `tests/golden/prompts_v2.json` and differ only in the factor fields; `tests/test_harness_yaml.py` does the same for panel v1 (`configs/harnesses_v1/`). If a change is intentional, create a **new** golden file in the same commit and explain why in the iteration file. Never edit a golden file by hand to make a test pass.
 - New harness capabilities go into the interpreter first (with tests), then become available as YAML options.
 
 ## 5. Data and evaluation rules

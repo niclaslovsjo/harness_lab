@@ -27,7 +27,7 @@ def flatten(d, prefix=""):
 @pytest.mark.parametrize("i,base", [(0, "H000"), (1, "H010")])
 def test_dev03_differs_only_in_window(k, i, base):
     dev = flatten(load_harness(DEV03 / f"W{k}-I{i}.yaml").spec)
-    src = flatten(load_harness(ROOT / "harnesses" / f"{base}.yaml").spec)
+    src = flatten(load_harness(ROOT / "harnesses_v1" / f"{base}.yaml").spec)
     assert set(dev) == set(src)
     changed = {key for key in dev if dev[key] != src[key]}
     expected = {"name", "context.header_window"} | ({"context.memory.size"} if k != 1 else set())
@@ -62,7 +62,7 @@ REMINDER = ("What is the next action? Before you submit, check that your result 
 @pytest.mark.parametrize("f", [0, 1])
 def test_dev04_differs_only_in_intended_fields(m, i, f):
     dev = flatten(load_harness(DEV04 / f"C{m}{i}{f}.yaml").spec)
-    src = flatten(load_harness(ROOT / "harnesses" / f"H{m}{i}0.yaml").spec)
+    src = flatten(load_harness(ROOT / "harnesses_v1" / f"H{m}{i}0.yaml").spec)
     assert set(dev) == set(src)
     changed = {key for key in dev if dev[key] != src[key]}
     expected = {"name"} | ({"factors.feedback"} if f else set()) \

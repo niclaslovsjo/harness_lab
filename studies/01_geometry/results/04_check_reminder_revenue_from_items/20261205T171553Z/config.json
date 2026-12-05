@@ -1,0 +1,75 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "C000",
+      "sha256": "351a944cab54ac955d447d1c49da5ccc523f8a4e848823c5d63dd7c9fb1e3778",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C000.yaml"
+    },
+    {
+      "name": "C001",
+      "sha256": "1e2eabe7e1269017fd310e456926f07a6c9a7b31822d61db69d9bea276270a56",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C001.yaml"
+    },
+    {
+      "name": "C010",
+      "sha256": "d656025ae554a66d2c8b7dc7bb3ad59ddcaf9d0d679035280062ce241b54153e",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C010.yaml"
+    },
+    {
+      "name": "C011",
+      "sha256": "ba74fcb08b703162d035d22047065e4900660329798518ad681196d3cd8d645c",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C011.yaml"
+    },
+    {
+      "name": "C100",
+      "sha256": "98ee58c15d5d51471dc1a3880e672f335ed44187cb4813aae0f5286ef1e65312",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C100.yaml"
+    },
+    {
+      "name": "C101",
+      "sha256": "3966a2cf46f5c3032211414f972870c2c21bd4bef0c413c0e0892975ae1affff",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C101.yaml"
+    },
+    {
+      "name": "C110",
+      "sha256": "9b94020d1554f3675607a68235f962b2c96c1662df1b4e479243a59400698166",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C110.yaml"
+    },
+    {
+      "name": "C111",
+      "sha256": "a4f3ccd19aae809e43c5942bb7d09b53cbbb616e5fa6c6ed6c5e17f402e012cc",
+      "source": "studies/01_geometry/configs/harnesses_dev/04/C111.yaml"
+    }
+  ],
+  "code": {
+    "commit": "2a851b09630324973930f0a7320f299c14b191cb",
+    "dirty": false
+  },
+  "template": "revenue_from_items",
+  "task_seeds": [
+    1401,
+    1402
+  ],
+  "reps": 1,
+  "argv": [
+    "studies/01_geometry/run_episodes.py",
+    "--name",
+    "04_check_reminder_revenue_from_items",
+    "--harness-dir",
+    "studies/01_geometry/configs/harnesses_dev/04",
+    "--template",
+    "revenue_from_items",
+    "--task-seeds",
+    "1401",
+    "1402",
+    "--reps",
+    "1"
+  ]
+}

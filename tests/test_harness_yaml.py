@@ -19,7 +19,7 @@ from harness_lab.harness import (HarnessSpecError, _validate, action_prompt, arg
                                  render_user_message)
 
 ROOT = Path(__file__).resolve().parents[1]
-HARNESS_DIR = ROOT / "studies" / "01_geometry" / "configs" / "harnesses"
+HARNESS_DIR = ROOT / "studies" / "01_geometry" / "configs" / "harnesses_v1"
 GOLDEN = json.loads((ROOT / "tests" / "golden" / "prompts_pre_yaml.json").read_text())
 MODEL = json.loads((ROOT / "studies" / "01_geometry" / "configs" / "model.json").read_text())
 
