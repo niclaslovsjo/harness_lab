@@ -1,6 +1,6 @@
 # Iteration 02b: Why did the strategy fail, and can tasks make harnesses differ in more than one way?
 
-**Status:** Approved and running. The plan (parts 1–8), templates and tests were committed before the run.
+**Status:** Done. The plan (parts 1–8), templates and tests were committed before the run (`656de66`); only Result and Decision were written afterwards.
 
 ---
 
@@ -211,8 +211,91 @@ done
 
 ## Result
 
-*(filled in after the run)*
+Raw data: `results/02b_<template>/<timestamp>/` (code commit `656de66`, clean working tree; the plan was committed in that same commit, before the run). 64 episodes, 26 minutes.
+
+### Summary
+
+| Template | Generic (H100+H101) | Strategy (H110+H111) | Total (of 16) | Usable? |
+|---|---|---|---|---|
+| A1 `revenue_from_items` | 8 of 8 | 0 of 8 | 8 | Yes |
+| A2 `revenue_from_items_lineno` | 8 of 8 | 0 of 8 | 8 | Yes (same pattern as A1) |
+| B1 `revenue_in_eur` | 8 of 8 | 8 of 8 | 16 | No, too easy |
+| B2 `shipped_revenue` | 2 of 8 | **8 of 8** | 10 | **Yes** |
+
+Error feedback: H100 = H101 and H110 = H111 on every template and every seed.
+
+### Q2b.1 (U1): Does the T5 split replicate? **Yes.**
+
+Generic 8 of 8, strategy 0 of 8 on four new databases. The transcripts are step-for-step the same as in iteration 02: the generic harness guesses `customer_id` in `order_items`, gets an error, inspects `orders` and succeeds; the strategy harness inspects `order_items` and `customers`, never `orders`, and submits a wrong join.
+
+### Q2b.2 (U2): Does turning the wrong join into an error rescue the strategy? **No. It wrote a different silent join.**
+
+On A2 the strategy harness never got an error. It did not write `order_items.id` (which no longer exists); in all 8 episodes it wrote
+
+```sql
+... FROM customers INNER JOIN order_items ON customers.id = order_items.line_no ...
+```
+
+that is, it joined customers to the *first column* of `order_items`, whatever that column is called. This is valid SQL, so again nothing signalled the mistake.
+
+Outcome-table row: **"Strategy still fails on A2, using a different valid-but-wrong join" → explanation partly supported.** What fails is not one specific column name: the strategy harness decides how the tables relate *before* it has seen the bridging table, and any join it then writes happens to run. Removing one silent wrong join leads to another. Renaming a column is too weak a lever to turn this mistake into a loud one.
+
+The generic harness was not affected by the rename (identical transcripts on A1 and A2), so A1/A2 are a clean twin pair.
+
+### Q2b.3 (U3): Is there a task where the strategy wins? **Yes: B2.**
+
+On `shipped_revenue`, strategy 8 of 8, generic 2 of 8 (difference 6 ≥ 4). **Crossing effect found**: on T5 generic wins by 8, on B2 strategy wins by 6.
+
+What happened on B2:
+
+| | Inspected | Final query |
+|---|---|---|
+| Generic (all 8 episodes) | `orders` only | `... WHERE status_id IN (1, 2) ...` (a guess) |
+| Strategy (all 8 episodes) | `orders`, then `order_statuses` | `... WHERE status_id IN (SELECT id FROM order_statuses WHERE name = 'shipped') ...` |
+
+The generic harness never looked up what the status ids mean. Its 2 successes are **luck**: on seed 1201, "shipped" has id 2 and no order has status 1, so `IN (1, 2)` happens to select exactly the shipped orders. On the other three seeds the same guess is wrong.
+
+B1 (`revenue_in_eur`) was solved by every harness: the question mentions "exchange rates in the database", and every harness found the table.
+
+### Q2b.4 (U4): Does error feedback ever change outcomes? **No.**
+
+No difference between F = 0 and F = 1 on any template. Across iterations 01, 02 and 02b: **176 episodes, 9 templates, never a difference.** Outcome-table row: **plan an iteration to redesign or replace the F factor before the pilot.**
+
+Why F cannot matter here, as far as the transcripts show: the only errors in these runs were "no such column", whose raw message is already clear, and they occurred in harnesses that recovered either way. The harmful mistakes were silent, and F only acts on errors.
+
+### Q2b.5 (U5): Do outcomes differ between seeds? **Yes, in 2 of 16 cells, but only through the data.**
+
+H100 and H101 on B2 had mixed outcomes (1 of 4 each). Outcome-table row: **"2 or more cells mixed: seeds do add variation."** Important nuance: the *agent's behavior* was identical on all four seeds (same inspection, same guess); only the database differed, and on one seed the guess happened to be right. So seeds add variation when a template contains a guessable trap whose correctness depends on the data. In the other 14 cells (and all 28 cells of iterations 01–02), outcomes were all-or-nothing.
+
+### Observations
+
+**O12. The strategy harness commits to a join before it has seen the bridging table**, then fills in whatever column fits (A1: `id`, A2: `line_no`). A natural next lever is not the task but the harness: e.g. a check step that compares the result against the question, which the strategy instructions ask for but the agent does not do.
+
+**O13. Behavior remains near-deterministic.** On every template, all four seeds produced the same transcript per harness (up to the data in the results).
 
 ## Decision
 
-*(filled in after the run)*
+Usable templates over iterations 02 and 02b: **`revenue_from_items`** (replicated) and **`shipped_revenue`**. A2 has the same outcome pattern as A1, so it does not count separately. That is **2 usable templates with a crossing effect**: on `revenue_from_items` generic instructions win, on `shipped_revenue` strategy instructions win.
+
+Outcome-table row: **"≥ 2 usable templates and a crossing effect" → iteration 03: memory window**, on these two templates.
+
+In addition, from Q2b.4: **the F factor must be redesigned before the pilot.** It is now the clearest weakness of the harness design: 176 episodes without a single outcome difference. This becomes its own iteration after the memory window.
+
+From Q2b.5: seeds can add variation, but only through data that makes a guess right or wrong by chance. The pilot-design iteration must decide whether such "lucky" variation is wanted.
+
+### How this connects to the mathematical representation
+
+With both usable templates, the outcome vectors of the four full-memory harnesses are, per template (successes of 4):
+
+| | `revenue_from_items` | `shipped_revenue` |
+|---|---|---|
+| H100, H101 (generic) | 4, 4 | 1, 1 |
+| H110, H111 (strategy) | 0, 0 | 4, 4 |
+
+For the first time the instruction factor produces a **pattern** rather than a ranking: neither setting is better on both. But $d_Y$ is still 0 between harnesses that differ only in F, because F never changes anything. Graded outcome distances therefore need both a working memory factor (iteration 03) and a working third factor (the F redesign).
+
+### What this iteration does not tell us
+
+- Whether strategy instructions are generally better or worse: they win on one template and lose on another, for reasons specific to each.
+- Whether the silent-join explanation applies to other models.
+- Anything about short memory (not run) or about the hypothesis (no fingerprints measured).
