@@ -1,0 +1,11 @@
+harness    success  failure types
+W1-I0       1 / 4    {'submitted_wrong_table': 3}
+W1-I1       0 / 4    {'budget_exhausted': 4}
+W2-I0       0 / 4    {'submitted_wrong_table': 4}
+W2-I1       1 / 4    {'submitted_wrong_table': 3}
+W3-I0       0 / 4    {'submitted_wrong_table': 4}
+W3-I1       1 / 4    {'submitted_wrong_table': 3}
+W4-I0       0 / 4    {'submitted_wrong_table': 4}
+W4-I1       1 / 4    {'submitted_wrong_table': 3}
+M=0: 4 / 32 successful; {'success': 4, 'submitted_wrong_table': 24, 'budget_exhausted': 4}
+episodes: 32, wall time: 8.7 min

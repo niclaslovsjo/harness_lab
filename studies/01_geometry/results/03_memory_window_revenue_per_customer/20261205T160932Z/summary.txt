@@ -1,0 +1,11 @@
+harness    success  failure types
+W1-I0       4 / 4    {}
+W1-I1       4 / 4    {}
+W2-I0       4 / 4    {}
+W2-I1       4 / 4    {}
+W3-I0       4 / 4    {}
+W3-I1       4 / 4    {}
+W4-I0       4 / 4    {}
+W4-I1       4 / 4    {}
+M=0: 32 / 32 successful; {'success': 32}
+episodes: 32, wall time: 8.8 min

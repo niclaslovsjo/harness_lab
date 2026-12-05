@@ -33,4 +33,5 @@ The rule is simple: **we decide what the answers mean before we see them.**
 | 01 | Is the task appropriately difficult, and does short memory make it impossible? | Done: short memory 0/16, full memory 16/16 → harder tasks next, then memory window |
 | 02 | Which harder task templates make full-memory harnesses succeed sometimes, and do the harnesses then differ? | Done: 4 of 5 templates too easy (16/16); `revenue_from_items` usable (8/16), split exactly by instructions → design more templates (02b) |
 | 02b | Why did the strategy fail on `revenue_from_items`, and is there a task where it wins? | Done: split replicates; renaming the join column does not help; strategy wins on `shipped_revenue` (crossing effect); F never matters → memory window next, then redesign F |
-| 03 | How much memory does the agent need? (window sizes 1–4) | **Approved (delegated), running** |
+| 03 | How much memory does the agent need? (window sizes 1–4) | Done. The header text alone changed short memory from 0/16 to 8/8 on the easy task; window sizes 1–3 identical (9/24). Low memory = window 1 + new header (9/24 vs 17/24 full). Memory × instruction interaction found. |
+| 04 | Can a reminder to check the result catch silent mistakes? (replaces error feedback) | Planned |

@@ -1,0 +1,79 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "W1-I0",
+      "sha256": "1c7a1d0a33e5e0dee71309860a770ae55197c0b52c2b695a4ac0583dc3138d58",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W1-I0.yaml"
+    },
+    {
+      "name": "W1-I1",
+      "sha256": "ab7b383f5fd0661620c2dd5eb8ea9eba8f5f30ed07e182bcd0269ff6e43262a6",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W1-I1.yaml"
+    },
+    {
+      "name": "W2-I0",
+      "sha256": "b80cd242c5401d388650a3e67a80b70d09d2115fd83aa29e6202ff5482d2b731",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W2-I0.yaml"
+    },
+    {
+      "name": "W2-I1",
+      "sha256": "fd9d0dd4596a6edd63c5ce4d5a6c6ccd7833f4e609e727c5205d694629a2390a",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W2-I1.yaml"
+    },
+    {
+      "name": "W3-I0",
+      "sha256": "a8ea5b2914154622e08bc965292822eb224ab5bd06a0913e9931459245d6d36d",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W3-I0.yaml"
+    },
+    {
+      "name": "W3-I1",
+      "sha256": "fa2a97c8af95d24873184460e18c7caa277896efef0e561b51637f3cb60179b7",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W3-I1.yaml"
+    },
+    {
+      "name": "W4-I0",
+      "sha256": "3affb0789ab19f7959a8baa99249a00ac7086da9e33bb17aaee594f012d202af",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W4-I0.yaml"
+    },
+    {
+      "name": "W4-I1",
+      "sha256": "d5bf1e97c44e497b6089e31a690638d0e7693cce8d1cc46e653613d27e2b2e01",
+      "source": "studies/01_geometry/configs/harnesses_dev/03/W4-I1.yaml"
+    }
+  ],
+  "code": {
+    "commit": "c6377dbc221f585a3b7920f32c8a7c39812f7cd6",
+    "dirty": false
+  },
+  "template": "shipped_revenue",
+  "task_seeds": [
+    1301,
+    1302,
+    1303,
+    1304
+  ],
+  "reps": 1,
+  "argv": [
+    "studies/01_geometry/run_episodes.py",
+    "--name",
+    "03_memory_window_shipped_revenue",
+    "--harness-dir",
+    "studies/01_geometry/configs/harnesses_dev/03",
+    "--template",
+    "shipped_revenue",
+    "--task-seeds",
+    "1301",
+    "1302",
+    "1303",
+    "1304",
+    "--reps",
+    "1"
+  ]
+}

@@ -1,6 +1,6 @@
 # Iteration 03: How much memory does the agent need?
 
-**Status:** Approved 2026-12-05 under a mandate delegated by the project owner ("free rein for a few iterations, following the repository's rules"). Plan, harness files and tests committed before the run.
+**Status:** Done (2026-12-05). Approved under a mandate delegated by the project owner ("free rein for a few iterations, following the repository's rules"). Plan, harness files and tests committed before the run.
 
 *Amended before the run* to agree with [protocol decision P4](../protocol.md) (at most two more calibration iterations): the outcome rows that led to an iteration 03b or a redesign now lead to a fixed fallback rule instead. The held-out test templates (P1, P6) were committed before this iteration, as required.
 
@@ -166,8 +166,66 @@ Same model and settings as before. Ollama must not be running.
 
 ## Result
 
-*(filled in after the run)*
+Run 2026-12-05, 96 episodes, 36 minutes, clean working tree. Raw data: `results/03_memory_window_<template>/<timestamp>/`.
+
+### Successes (of 4 seeds)
+
+| Harness | `revenue_per_customer` | `revenue_from_items` | `shipped_revenue` | Total (of 12) |
+|---|---|---|---|---|
+| `W1-I0` | 4 | 0 | 1 | 5 |
+| `W1-I1` | 4 | 0 | 0 | 4 |
+| `W2-I0` | 4 | 0 | 0 | 4 |
+| `W2-I1` | 4 | 0 | 1 | 5 |
+| `W3-I0` | 4 | 0 | 0 | 4 |
+| `W3-I1` | 4 | 0 | 1 | 5 |
+| `W4-I0` | 4 | 0 | 0 | 4 |
+| `W4-I1` | 4 | **4** | 1 | 9 |
+
+Per window size (of 24): **k = 1: 9, k = 2: 9, k = 3: 9, k = 4: 13.** Full-memory reference: 17.
+
+### Q3.1 Header check: the header changes behavior on its own
+
+**Outcome row 2 occurred.** `W1-I0` and `W1-I1` succeeded **4 of 4 each** on `revenue_per_customer`. `H000` and `H010` (identical except for the header text) succeeded 0 of 8 in iteration 01.
+
+The transcripts show where it happens. After `list_tables` and `inspect_schema(customers)`, the model sees only step 2:
+
+| Header shown above step 2 | Next action |
+|---|---|
+| `Most recent step (step 2; earlier steps are not shown):` (old) | `list_tables` again, and the loop of iteration 01 begins |
+| `Steps 2-2 (earlier steps are hidden):` (new) | `inspect_schema(orders)`: it *guesses* that a table `orders` exists (the table list is hidden) and is right |
+
+Because the seeds also differed (1001–1004 in iteration 01, 1301–1304 here), we checked the decision directly, *after* the run (a diagnostic, not part of the plan). With the same frozen history and the old vs. the new header, the probability of `list_tables` is 0.998 (H000) and 1.000 (H010) with the old header, and **0.000** with the new one (`inspect_schema` 1.000), on seed 1001 and on seed 1301 alike. The difference is the wording, not the data.
+
+### Q3.2 Dose-response
+
+With the new header, window sizes 1, 2 and 3 give the same total (9 of 24), and k = 4 gives 13. There is no gradual slope; the only change is at k = 4, and only for the strategy instructions on `revenue_from_items`. Because Q3.1 failed, these numbers are **not** a measurement of how much memory helps: they are all measured with a header that itself changes behavior.
+
+### Q3.4 Interaction (descriptive)
+
+The instruction factor behaves differently under a short window than under full memory:
+
+| | `revenue_from_items` generic / strategy | `shipped_revenue` generic / strategy |
+|---|---|---|
+| Full memory (iterations 02, 02b) | 4 / 0 | 1 / 4 |
+| Window 1–3 (this iteration, per k) | 0 / 0 | ≈ 0–1 / ≈ 0–1 |
+| Window 4 | 0 / **4** | 0 / 1 |
+
+The crossing effect of the instructions disappears with a short window. With a window, the strategy harness no longer inspects `order_statuses` before querying `shipped_revenue`: it guesses `status_id IN (1, 2)`, exactly as the generic harness did with full memory. On `revenue_from_items` with k = 4, the strategy harness first makes a *loud* mistake (`no such column: customer_id`), then inspects `orders` and writes the correct join, which is the path that made the *generic* harness succeed with full memory. The strategy harness does better with a 4-step window (4 of 4) than with full memory (0 of 8).
+
+This is a memory × instruction **interaction**: the effect of one factor depends on the level of the other. Section 3.4 of the progress report explains why interactions are what could let a fingerprint beat a structural baseline.
+
+### Q3.3 Choice of window size
+
+By the plan's main rule, the smallest usable k (5–13 successes) is **k = 1** (9 of 24). The amended fallback rule (closest to 9, ties to the smaller k) also gives k = 1. Both readings agree.
+
+---
 
 ## Decision
 
-*(filled in after the run)*
+1. **The low-memory level of the study panel becomes a window of 1 step with the new header** `Steps {first}-{last} (earlier steps are hidden):`. It meets the purpose of this iteration: 9 of 24 successes, compared with 0 of 16 before (an on/off switch) and 17 of 24 with full memory.
+   - **Deviation stated explicitly:** the plan's Q3.1 row says "redesign the comparison before choosing k". Under protocol decision P4 there is no further calibration iteration for that redesign. We therefore choose k without claiming anything about window size. What we adopt is a concrete low-memory *condition* (window 1 + new header), whose outcomes we have measured, and not an estimate of the effect of window size.
+   - It is applied in iteration 04, which runs the full candidate panel. The study harness files change only when iteration 04 records its decision, together with a new golden snapshot.
+2. **New observation O13 (a question for later, not a conclusion): a text that is not a factor can act as a switch.** The header was meant as a neutral description, and it was held fixed across harnesses. Changing it alone moved one decision from probability 1.0 to 0.0 and an outcome from 0 of 8 to 8 of 8. Two consequences for the study:
+   - Factor effects are *conditional on the fixed text*. "The effect of memory" in this study means the effect under these particular wordings.
+   - A configuration-level description (baselines B1, B2) cannot see such a difference: both harnesses are "memory = window 1". A single probe at this point of the episode sees it at full strength (per-probe Hellinger distance 1.0). This is the kind of difference the hypothesis says fingerprints capture. It is anecdotal here (one probe, one task); whether it holds systematically is what the study tests.
+3. **Observation O14: more memory is not always better.** Strategy instructions succeeded on `revenue_from_items` with a 4-step window (4 of 4) and failed with full memory (0 of 8). Recorded for the progress report; not acted on.
