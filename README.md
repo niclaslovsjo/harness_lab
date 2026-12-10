@@ -4,7 +4,7 @@
 
 > Can we represent an agent harness mathematically so that distances between harnesses predict differences in behavior on unseen tasks?
 
-**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the probe bank is frozen and the fingerprints of the study panel are measured; the analysis plan awaits final freeze, and no held-out test episode has been run.
+**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the probe bank is frozen and the fingerprints of the study panel are measured; the protocol was frozen on 2026-12-11 ([FROZEN.md](studies/01_geometry/FROZEN.md)). The one-time final test on the held-out templates is running; no test result exists yet.
 
 ## 1. Motivation
 
@@ -328,7 +328,8 @@ harness_lab/
 │   │   ├── harnesses/H000-H111.yaml   # Study panel v2: complete definition of each harness
 │   │   ├── harnesses_v1/        # Panel v1 (iterations 00-02b), kept for reproducibility
 │   │   └── harnesses_dev/       # Development-only harness variants (e.g. iteration 03 memory windows)
-│   ├── protocol.md              # Logged protocol decisions (decided and open)
+│   ├── protocol.md              # Logged protocol decisions
+│   ├── FROZEN.md                # The protocol freeze: what is fixed before the final test
 │   ├── heldout_templates.md     # Design rule and list of the 12 held-out test templates
 │   ├── progress_report.md       # In-depth report: results, tests, reasoning and theory so far
 │   ├── iterations/              # Lab notebook: questions, predictions, results
@@ -336,6 +337,7 @@ harness_lab/
 │   ├── run_episodes.py          # Full episodes; --split test is locked until FROZEN.md exists
 │   ├── measure_fingerprints.py  # Probe bank x study panel -> tool and SQL-candidate distributions
 │   ├── analyze.py               # Behavioral vs. outcome distances; --dry-run on development data
+│   ├── run_test.sh              # The one-time final test (held-out templates; locked before the freeze)
 │   └── results/                 # Raw measurements, one folder per run
 ├── AGENTS.md                    # Working rules for contributors and AI agents
 ├── scripts/ollama_chat.py       # Small utility for chatting with a model served by Ollama
@@ -380,4 +382,4 @@ These are background reading, not a verified novelty claim. A formal literature 
 
 ---
 
-**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). Of five harder templates, four were also solved every time; one (`revenue_from_items`, three tables) split the full-memory harnesses exactly by their instructions ([iteration 02](studies/01_geometry/iterations/02_harder_tasks.md)). On `shipped_revenue` the effect reverses: strategy instructions win, giving the first crossing effect between harnesses. Error feedback has not changed a single outcome in 176 episodes ([iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md)). Changing only the wording of the short-memory header turned 0 of 16 into 8 of 8 on the easy task; with that header, short memory gives 9 of 24 successes on three templates (full memory 17), and the instruction effect depends on the memory setting ([iteration 03](studies/01_geometry/iterations/03_memory_window.md)). A reminder to check the result before submitting changed outcomes in 6 of 24 comparisons (3 better, 3 worse) without ever making the agent check; it replaces error feedback as factor F in study panel v2 ([iteration 04](studies/01_geometry/iterations/04_check_reminder.md)). **Next:** calibration is finished ([protocol decision P4](studies/01_geometry/protocol.md)). Freeze the protocol (probe bank, analysis code), then run the first geometry experiment on the held-out templates. Establish the geometry before attempting to train the system.
+**First milestone (reached):** run one task with two harness configurations, replay one history, extract two valid action distributions and score the same three SQL candidates under each harness. **Development so far:** on the first task template, the latest-event memory condition never succeeds (0/16) and full memory always succeeds (16/16), with near-deterministic behavior ([iteration 01](studies/01_geometry/iterations/01_memory_and_difficulty.md)). Of five harder templates, four were also solved every time; one (`revenue_from_items`, three tables) split the full-memory harnesses exactly by their instructions ([iteration 02](studies/01_geometry/iterations/02_harder_tasks.md)). On `shipped_revenue` the effect reverses: strategy instructions win, giving the first crossing effect between harnesses. Error feedback has not changed a single outcome in 176 episodes ([iteration 02b](studies/01_geometry/iterations/02b_why_strategy_failed.md)). Changing only the wording of the short-memory header turned 0 of 16 into 8 of 8 on the easy task; with that header, short memory gives 9 of 24 successes on three templates (full memory 17), and the instruction effect depends on the memory setting ([iteration 03](studies/01_geometry/iterations/03_memory_window.md)). A reminder to check the result before submitting changed outcomes in 6 of 24 comparisons (3 better, 3 worse) without ever making the agent check; it replaces error feedback as factor F in study panel v2 ([iteration 04](studies/01_geometry/iterations/04_check_reminder.md)). **Next:** the protocol is frozen ([FROZEN.md](studies/01_geometry/FROZEN.md)); the first geometry experiment on the held-out templates is running (`run_test.sh`), and will be analysed with the frozen plan (protocol P9). Establish the geometry before attempting to train the system.

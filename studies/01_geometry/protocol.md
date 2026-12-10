@@ -80,7 +80,7 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 **Known limitation.** P01 has an empty history, so memory cannot affect it: it renders identically for harnesses that differ only in M.
 
-### P9. Analysis plan (proposed final; becomes binding when FROZEN.md is committed)
+### P9. Analysis plan (binding since the freeze, 2026-12-11)
 
 *Written 2026-12-05.*
 
@@ -110,20 +110,26 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 **Bug fixes logged during the dry run (2026-12-05).** (1) `analyze.py` renamed the iteration 04 harnesses (`C...` to `H...`) for the calibration data but not for the development data used as "test" in the dry run; fixed by applying the same renaming in dry-run mode only. No other change.
 
+### P10. Freeze; the probe bank is kept unchanged
+
+*Decided 2026-12-11, with the project owner's approval.*
+
+The protocol is frozen (`FROZEN.md`). The fingerprint measurement showed that on 14 of 24 probes all eight harnesses choose the same tool, so these probes contribute almost nothing to the distances. The bank could still be revised (no test outcome has been seen), but it is **kept unchanged**: it was frozen before any fingerprint was measured (P8), and revising it after seeing the fingerprints would add a degree of freedom chosen with knowledge of the panel's behavior. The saturation is reported as a finding. Consequence: the behavioral distances rest mainly on the argument probes and a few tool probes; a negative result may partly reflect this.
+
 ---
 
-## Open (to be decided before the freeze)
+## Formerly open items
 
-### O-A. A stronger structural baseline — *proposed in P9 (B2+ as secondary)*
+### O-A. A stronger structural baseline — *decided in P9 (B2+ as secondary)*
 
 The progress report (section 3.4) shows that additive factor effects give non-additive outcome distances when effect profiles are not orthogonal, through cross terms that depend on the signs of factor differences. B2 (one scalar weight per factor) cannot represent these. A natural stronger baseline estimates the Gram matrix of factor effect profiles on calibration tasks and uses $d^2 = \delta^\top G \delta$. Decide whether to add it as B2+, and whether B2 or B2+ is the primary comparison.
 
 ### O-B. Test template design — *decided 2026-12-05, see P6*
 
-### O-C. Calibration tasks — *proposed in P9 (iteration 04 episodes)*
+### O-C. Calibration tasks — *decided in P9 (iteration 04 episodes)*
 
 Which tasks are used to fit B2/B2+ and construct the few-shot baseline B4: a separate group of held-out templates (cleanest), or development templates (cheaper, but they were selected for being informative).
 
-### O-D. Replicates and the split-half estimator — *proposed in P9 (4 seeds, split by seed)*
+### O-D. Replicates and the split-half estimator — *decided in P9 (4 seeds, split by seed)*
 
 With near-deterministic behavior, the split-half estimator of $d_Y^2$ (README section 7) reduces to the plug-in estimate. Decide the number of replicates (P3) and how uncertainty is reported.
