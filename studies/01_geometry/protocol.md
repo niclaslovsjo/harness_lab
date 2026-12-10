@@ -116,6 +116,12 @@ After iteration 04 the protocol is frozen and the first geometry experiment is r
 
 The protocol is frozen (`FROZEN.md`). The fingerprint measurement showed that on 14 of 24 probes all eight harnesses choose the same tool, so these probes contribute almost nothing to the distances. The bank could still be revised (no test outcome has been seen), but it is **kept unchanged**: it was frozen before any fingerprint was measured (P8), and revising it after seeing the fingerprints would add a degree of freedom chosen with knowledge of the panel's behavior. The saturation is reported as a finding. Consequence: the behavioral distances rest mainly on the argument probes and a few tool probes; a negative result may partly reflect this.
 
+### P11. Exploratory addendum: on-policy divergence probes (bank v2)
+
+*Decided 2026-12-11, while the final test was running and before any test outcome was read.*
+
+The fingerprint measurement showed that bank v1 distances mostly encode the memory factor (Spearman 0.86 with "differs in memory"), so the primary comparison with B2 has little room to separate them. To distinguish "the idea fails" from "the probes were in the wrong places", a second bank is built by a fixed rule from the calibration episodes: every state where at least two panel harnesses took different next actions (30 tool probes, 14 with on-policy SQL candidates). Its analysis (`analyze_bank_v2.py`: M3v2 vs. B2, B4 and M3v1, P9 bootstrap and reading table) is fixed in [iteration 05](iterations/05_divergence_probes.md). It is **exploratory**: reported after and separately from the P9 primary result, which it does not replace.
+
 ---
 
 ## Formerly open items
