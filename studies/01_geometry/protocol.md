@@ -128,6 +128,12 @@ The fingerprint measurement showed that bank v1 distances mostly encode the memo
 
 The final test supported the hypothesis at pilot level, with the advantage coming from the order of harness pairs within the memory groups, a subgroup observation. Before anything else is built on it, the same frozen fingerprints and panel are tested on twelve new templates (`heldout2.py`, designed by the P6 rule, [replication_templates.md](replication_templates.md)), with baselines refitted on the final-test outcomes. Questions, reading table and analysis: [iteration 06](iterations/06_replication.md). Locked by `FROZEN_REPLICATION.md`. The final-test templates are no longer held out; they are calibration data from now on.
 
+### P13. A reliable test on Spider
+
+*Decided 2026-12-11, with the project owner's approval (Spider as task source; test everything before the long run).*
+
+Iteration 06 showed that twelve templates give an unreliable outcome geometry. The next comparison uses public Spider questions (one database = one task family, one question = one instance, one episode per harness and question), with fixed eligibility rules and a seeded draw (`src/harness_lab/spider.py`, `spider_tasks.json`), a pilot on Spider training databases that is never evidence, and a **reliability gate** (Spearman–Brown reliability of the outcome geometry ≥ 0.8) that must pass before the comparison is read. Baselines are refitted on all 24 held-out templates run so far. Questions, reading table, analysis and the rule that sets the number of questions per database: [iteration 07](iterations/07_spider.md). The main split is locked by `FROZEN_SPIDER.md`.
+
 ---
 
 ## Formerly open items

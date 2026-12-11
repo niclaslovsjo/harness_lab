@@ -1,0 +1,47 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "H000",
+      "sha256": "03846fd14fbc9ab7ff2ee694e3655092bd78182d312b8f8c4cbe13de6266bb4e",
+      "source": "studies/01_geometry/configs/harnesses/H000.yaml"
+    },
+    {
+      "name": "H111",
+      "sha256": "43bc3753b1589fa47af2838806d9a17cd46c81c26bcfbefcda25ae9c71d0fe29",
+      "source": "studies/01_geometry/configs/harnesses/H111.yaml"
+    }
+  ],
+  "harness_names": [
+    "H000",
+    "H111"
+  ],
+  "code": {
+    "commit": "d8c6469a6febd78db4f9ead2dc5d44d5cd371744",
+    "dirty": true
+  },
+  "split": "pilot",
+  "limit": 2,
+  "spider_question_file": "train_spider.json",
+  "spider_zip_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "n_tasks": 2,
+  "episode_seed": 0,
+  "argv": [
+    "studies/01_geometry/run_spider.py",
+    "--split",
+    "pilot",
+    "--name",
+    "spider_smoke",
+    "--limit",
+    "2",
+    "--harnesses",
+    "H000",
+    "H111"
+  ]
+}

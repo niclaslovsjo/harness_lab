@@ -1,0 +1,57 @@
+{
+ "pilot": {
+  "question_file": "train_spider.json",
+  "zip_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "k": 2,
+  "n_dbs": 12,
+  "seed": 0,
+  "eligibility": {
+   "duplicate_gold_query": 3023,
+   "gold_depends_on_row_order": 139,
+   "gold_fails_in_environment": 22,
+   "gold_result_all_null": 6,
+   "gold_result_empty": 132,
+   "ok": 3678
+  },
+  "databases": {
+   "activity_1": 2,
+   "book_2": 2,
+   "county_public_safety": 2,
+   "customers_card_transactions": 2,
+   "department_management": 2,
+   "driving_school": 2,
+   "e_learning": 2,
+   "entrepreneur": 2,
+   "insurance_and_eClaims": 2,
+   "insurance_policies": 2,
+   "news_report": 2,
+   "station_weather": 2
+  },
+  "indices": [
+   6721,
+   228,
+   2546,
+   689,
+   5,
+   6626,
+   3768,
+   2271,
+   1521,
+   3862,
+   2806,
+   3162,
+   6801,
+   233,
+   2568,
+   693,
+   13,
+   6680,
+   3834,
+   2275,
+   1539,
+   3894,
+   2813,
+   3163
+  ]
+ }
+}

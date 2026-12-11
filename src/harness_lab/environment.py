@@ -480,4 +480,7 @@ def evaluate(env: Environment) -> bool:
     if env.submitted is None:
         return False
     _, ref_rows = env.reference_result()
+    if getattr(env.task, "any_column_order", False):   # Spider tasks (spider.py)
+        from .spider import match_any_column_order
+        return match_any_column_order(env.submitted[1], ref_rows, env.task.ordered)
     return tables_match(env.submitted[1], ref_rows, env.task.ordered)

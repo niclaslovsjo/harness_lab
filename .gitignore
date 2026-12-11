@@ -31,3 +31,6 @@ tmp/
 .idea/
 .vscode/
 *.swp
+
+# Downloaded datasets (fetched by scripts, never committed)
+data/

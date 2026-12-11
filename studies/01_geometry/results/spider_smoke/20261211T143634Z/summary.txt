@@ -1,0 +1,7 @@
+harness    success  failure types
+H000        2 / 2    {}
+H111        1 / 2    {'submitted_wrong_table': 1}
+M=0: 2 / 2 successful; {'success': 2}
+M=1: 1 / 2 successful; {'success': 1, 'submitted_wrong_table': 1}
+episodes: 4, wall time: 0.9 min
+errors: 0
