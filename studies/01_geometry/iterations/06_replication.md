@@ -1,6 +1,6 @@
 # Iteration 06: Does the result replicate on twelve fresh templates?
 
-**Status:** Planned (2026-12-11). Approved under the mandate delegated by the project owner on 2026-12-11 ("keep going ... stay close to answering the research question"). Committed before any harness is run on the replication templates ([protocol P12](../protocol.md)).
+**Status:** Done (2026-12-11). Approved under the mandate delegated by the project owner on 2026-12-11 ("keep going ... stay close to answering the research question"). Committed before any harness is run on the replication templates ([protocol P12](../protocol.md)).
 
 ---
 
@@ -85,8 +85,40 @@ The episode runner refuses the replication split unless `FROZEN_REPLICATION.md` 
 
 ## Result
 
-*(to be filled in after the run)*
+384 episodes, all complete, clean tree at `0e27d31` (`results/test2_*/`). Analysis: `results/analysis_replication/20261211T050038Z/`.
+
+Successes out of 4 seeds:
+
+| template | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|---|---|---|---|---|---|---|---|---|
+| above_department_average | 2 | 2 | 2 | 2 | 2 | 4 | 2 | 4 |
+| all_people_names | 4 | 4 | 0 | 4 | 4 | 4 | 4 | 4 |
+| average_order_total | 0 | 4 | 0 | 0 | 3 | 0 | 0 | 0 |
+| guest_countries | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| guests_from_country | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| highest_room_price | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| loans_per_member | 0 | 4 | 0 | 4 | 4 | 4 | 4 | 4 |
+| nights_per_guest | 4 | 0 | 0 | 0 | 4 | 4 | 4 | 0 |
+| prolific_authors | 4 | 4 | 0 | 4 | 4 | 4 | 4 | 4 |
+| salary_per_office_city | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| second_highest_salary | 0 | 0 | 0 | 0 | 2 | 3 | 1 | 2 |
+| top_student_in_course | 0 | 0 | 0 | 0 | 2 | 3 | 2 | 2 |
+| **total (of 48)** | 26 | 30 | 14 | 26 | 37 | 38 | 33 | 32 |
+
+Spearman with replication $d_Y^2$ (all 28 pairs | 16 cross-memory pairs): M3 +0.300 | +0.194; M3v2 +0.212 | −0.097; B1 +0.239 | +0.173; B2r +0.310 | +0.183 (B2 from development data: identical ranks); B2+r +0.308 | +0.175; B3 +0.110 | +0.174; B4r +0.230 | −0.197. B2r weights (M, I, F): 0.319, 0.067, 0.055.
+
+- Q6.1: M3 − B2r = −0.010, 95 % CI [−0.278, +0.129].
+- Q6.2: M3 within cross-memory pairs +0.194 (B2r +0.183).
+- Q6.3: M3 − B4r = +0.070, 95 % CI [−0.049, +0.171].
+- Q6.4: M3v2 − M3 = −0.088, 95 % CI [−0.134, +0.105].
+
+**Exploratory diagnostic (chosen after seeing the data): the target itself is unstable.** Memory explains far less of the replication outcomes (Spearman of $d_Y^2$ with "differs in memory" 0.31, against 0.87 in the final test). Splitting the 12 templates at random into two halves of 6, the two halves' outcome geometries agree with Spearman 0.58 on average in the final test and only **0.18** in the replication. The final-test and replication geometries agree with each other at 0.22. Pooling all 24 templates (post hoc, not a planned test): M3 +0.834, B2r +0.765, M3 − B2r = +0.069, 95 % CI [−0.079, +0.184].
 
 ## Decision
 
-*(to be filled in after the run)*
+- Q6.1: row "CI includes 0": **not replicated at this size.** The first result may have been chance, or specific to a template set where memory dominated; both results are reported.
+- Q6.2: row "between 0 and +0.4": the within-group signal (+0.71 in the final test) is **not established**.
+- Q6.3: row "CI includes 0": comparable to the few-shot baseline at about a tenth of its cost, but both are weak here.
+- Q6.4: row "otherwise": the bank v2 result is not established.
+
+**What this means for the study.** The outcome distance between two harnesses is defined over a distribution of tasks. With a near-deterministic agent, each template contributes an almost all-or-nothing pattern, so twelve templates estimate that distance poorly: two random halves of the replication templates barely agree with each other (0.18). No predictor can track a target that changes this much with the choice of tasks, which is why every representation lands near 0.3. Before the next comparison of representations, the study needs an outcome geometry that is reliable, i.e. many more task templates (the number to be chosen by a reliability analysis, e.g. two independent template halves agreeing at Spearman ≥ 0.8), at fewer seeds per template (P3). That is a decision for the project owner.

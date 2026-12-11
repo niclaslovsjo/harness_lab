@@ -1,0 +1,12 @@
+harness    success  failure types
+H000        4 / 4    {}
+H001        4 / 4    {}
+H010        4 / 4    {}
+H011        4 / 4    {}
+H100        4 / 4    {}
+H101        4 / 4    {}
+H110        4 / 4    {}
+H111        4 / 4    {}
+M=0: 16 / 16 successful; {'success': 16}
+M=1: 16 / 16 successful; {'success': 16}
+episodes: 32, wall time: 6.2 min

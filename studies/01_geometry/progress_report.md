@@ -473,6 +473,15 @@ Full results: [final_test.md](final_test.md).
 - **What this changes in section 8.** Section 8.3 warned that behavior is richer than outcome "which cuts both ways": the richness that transfers is in generic situations (bank v1), not in task-specific decisions (bank v2, B4).
 - **Open.** Whether the within-group signal replicates on fresh templates (iteration 06).
 
+## Addendum (2026-12-11, morning): the replication did not replicate
+
+Full results: [iteration 06](iterations/06_replication.md).
+
+- On twelve fresh templates, with the same frozen fingerprints and panel, every representation correlates about +0.3 with the outcome distances (M3 +0.300, B2r +0.310, B4r +0.230). M3 − B2r = −0.010, 95 % CI [−0.278, +0.129]: not replicated. The within-memory-group signal of the final test (+0.71) shrank to +0.19.
+- **The bottleneck is the target, not (only) the fingerprint.** The outcome distance between two harnesses depends strongly on which templates are drawn: the final-test and replication geometries agree at only 0.22, and two random halves of the replication templates at 0.18. Section 8.1 predicted that near-determinism turns outcome distances into counting of all-or-nothing flips; this shows the consequence: with 12 templates the count is dominated by which few templates happen to flip.
+- **Revised reading of the final test.** It remains a pre-registered pilot-level support, but one that did not replicate; it was obtained on a template set where one factor (memory) dominated the outcomes, which made the outcome geometry unusually stable (two halves agreed at 0.58).
+- **Consequence for the research question.** "Does a fingerprint predict outcome distances on unseen tasks?" can only be answered once the outcome distances are themselves reliable. The next step is a reliability analysis of $d_Y$: how many templates are needed for two independent halves to agree well, followed by a comparison of representations on that many templates.
+
 ## 11. Appendix
 
 ### 11.1 Iterations and commits

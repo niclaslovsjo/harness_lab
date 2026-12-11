@@ -1,0 +1,12 @@
+harness    success  failure types
+H000        0 / 4    {'budget_exhausted': 4}
+H001        0 / 4    {'budget_exhausted': 2, 'submitted_wrong_table': 2}
+H010        0 / 4    {'budget_exhausted': 4}
+H011        0 / 4    {'budget_exhausted': 4}
+H100        2 / 4    {'submitted_wrong_table': 2}
+H101        3 / 4    {'submitted_without_result': 1}
+H110        2 / 4    {'submitted_wrong_table': 2}
+H111        2 / 4    {'submitted_wrong_table': 2}
+M=0: 0 / 16 successful; {'budget_exhausted': 14, 'submitted_wrong_table': 2}
+M=1: 9 / 16 successful; {'submitted_wrong_table': 6, 'success': 9, 'submitted_without_result': 1}
+episodes: 32, wall time: 16.0 min
