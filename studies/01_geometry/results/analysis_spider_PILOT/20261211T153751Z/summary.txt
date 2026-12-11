@@ -1,0 +1,18 @@
+Spider: 12 databases x 2 questions x 8 harnesses = 192 episodes (0 errors)
+Success rate per harness: H000 0.42, H001 0.42, H010 0.42, H011 0.42, H100 0.46, H101 0.42, H110 0.50, H111 0.46
+Tasks where the harnesses disagree: 25%
+GATE: half agreement +0.051, reliability 0.097 -> FAILS (threshold 0.8)
+B2c weights (M, I, F): [0.225, 0.073, 0.072]
+Spearman with split-half Spider d_Y^2 (all 28 pairs | 16 cross-memory pairs):
+  M3_combined      +0.587 | +0.483
+  M3v2_combined    +0.555 | +0.307
+  B1_hamming       +0.077 | -0.191
+  B2c_learned      +0.362 | -0.181
+  B2plus_c_gram    +0.219 | -0.488
+  B3_textual       -0.101 | -0.249
+  B4c_fewshot      +0.474 | +0.132
+M3 alone: +0.587  95% CI [-0.098, +0.727]
+PRIMARY_M3_minus_B2c   +0.225  95% CI [-0.005, +0.240]  (defined 1784/2000)
+M3_minus_B4c           +0.113  95% CI [-0.139, +0.235]  (defined 1784/2000)
+M3_minus_B1            +0.510  95% CI [+0.103, +0.511]  (defined 1784/2000)
+M3v2_minus_M3          -0.031  95% CI [-0.046, -0.010]  (defined 1784/2000)

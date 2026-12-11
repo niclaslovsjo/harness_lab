@@ -1,6 +1,6 @@
 # Iteration 07: A reliable test on real-world tasks (Spider)
 
-**Status:** Plan. Approved by the project owner on 2026-12-11 ("we can run the long one", with Spider as the task source), on the condition that everything is tested before the long run. Written and committed before any harness is run on the main split ([protocol P13](../protocol.md)).
+**Status:** Pilot done; main run in progress. Approved by the project owner on 2026-12-11 ("we can run the long one", with Spider as the task source), on the condition that everything is tested before the long run. Written and committed before any harness is run on the main split ([protocol P13](../protocol.md)).
 
 ---
 
@@ -124,6 +124,21 @@ What has been checked before the pilot: unit tests for the adapter and grading (
 - The fingerprints were measured in our own databases; a negative Q7.2 could mean "the idea fails" or "probes must come from the same kind of tasks". The design cannot tell these apart.
 
 ---
+
+## Pilot result (shakedown, not evidence)
+
+192 episodes, `results/spider_pilot/20261211T143933Z/`, analysis `results/analysis_spider_PILOT/`.
+
+| Check | Result |
+|---|---|
+| P-a Errors | 0 errors: **pass** |
+| P-b Not trivial | 6 of 24 questions split the harnesses (25 %): **pass** |
+| P-c Pipeline | `analyze_spider.py --pilot` ran end to end: **pass** (gate 0.10 on 12 × 2 questions, as expected for so few) |
+| P-d Speed | mean 18.1 s per episode (max 71 s) → 1.15 × 18.1 × 8 × 40 × k ≤ 20 h gives **k = 10** (18.5 h) |
+
+Grading audit of the 10 questions that every harness failed: 8 are genuine agent mistakes (wrong table, an extra column, a missing join), 2 have wrong Spider gold queries (`activity_1-6801`, `insurance_policies-3894`, both noted before the pilot). No grading defect was found; nothing was changed.
+
+Observation (not used for any decision): memory matters much less on Spider than on our own templates (short memory 40/96, full 44/96; Spider questions take about four steps). If the harnesses differ little on Spider, the gate may fail even with 400 questions; that outcome has its own row in the table.
 
 ## Result
 
