@@ -1,0 +1,15 @@
+Replication families: 12, instances per family: 4
+B2r weights (M, I, F), fitted on the final test: [0.319, 0.067, 0.055]
+Spearman with split-half replication d_Y^2 (all 28 pairs | 16 cross-memory pairs):
+  M3_combined              +0.891 | +0.710
+  M3v2_combined            +0.801 | +0.269
+  B1_hamming               +0.435 | +0.010
+  B2r_learned_on_test      +0.771 | +0.019
+  B2_learned_on_dev        +0.771 | +0.019
+  B2plus_r_gram_on_test    +0.784 | +0.114
+  B3_textual               +0.050 | -0.101
+  B4r_fewshot_on_test      +0.977 | +0.888
+PRIMARY_M3_minus_B2r   +0.121  95% CI [+0.033, +0.178]  (defined 2000/2000)
+M3_minus_B4r           -0.086  95% CI [-0.220, +0.065]  (defined 2000/2000)
+M3_minus_B2_dev        +0.121  95% CI [+0.033, +0.178]  (defined 2000/2000)
+M3v2_minus_M3          -0.090  95% CI [-0.140, -0.027]  (defined 2000/2000)

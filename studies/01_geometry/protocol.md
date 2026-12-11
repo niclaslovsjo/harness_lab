@@ -122,6 +122,12 @@ The protocol is frozen (`FROZEN.md`). The fingerprint measurement showed that on
 
 The fingerprint measurement showed that bank v1 distances mostly encode the memory factor (Spearman 0.86 with "differs in memory"), so the primary comparison with B2 has little room to separate them. To distinguish "the idea fails" from "the probes were in the wrong places", a second bank is built by a fixed rule from the calibration episodes: every state where at least two panel harnesses took different next actions (30 tool probes, 14 with on-policy SQL candidates). Its analysis (`analyze_bank_v2.py`: M3v2 vs. B2, B4 and M3v1, P9 bootstrap and reading table) is fixed in [iteration 05](iterations/05_divergence_probes.md). It is **exploratory**: reported after and separately from the P9 primary result, which it does not replace.
 
+### P12. Replication on twelve fresh templates
+
+*Decided 2026-12-11, after the final test, under the mandate delegated by the project owner.*
+
+The final test supported the hypothesis at pilot level, with the advantage coming from the order of harness pairs within the memory groups, a subgroup observation. Before anything else is built on it, the same frozen fingerprints and panel are tested on twelve new templates (`heldout2.py`, designed by the P6 rule, [replication_templates.md](replication_templates.md)), with baselines refitted on the final-test outcomes. Questions, reading table and analysis: [iteration 06](iterations/06_replication.md). Locked by `FROZEN_REPLICATION.md`. The final-test templates are no longer held out; they are calibration data from now on.
+
 ---
 
 ## Formerly open items

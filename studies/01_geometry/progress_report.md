@@ -468,10 +468,10 @@ A dry run of the complete analysis on development data worked end to end; its nu
 Full results: [final_test.md](final_test.md).
 
 - **Pre-registered primary result.** On the 12 held-out templates (384 episodes), the bank v1 fingerprint ranks harness pairs by outcome distance with Spearman +0.891; the learned structural baseline B2 reaches +0.771. M3 − B2 = +0.121, 95 % CI [+0.033, +0.178]: the "support" row of the reading table (pilot level, this panel only). The few-shot baseline B4, built from 96 calibration episodes at more than twice the fingerprint's compute, reaches only +0.241.
-- **Why, mostly.** Held-out outcomes split by memory (Spearman 0.87 with "differs in memory"), and so do the fingerprints (0.86). B2's weights, fitted on calibration templates where instructions and the reminder mattered more, under-weighted memory. A post-hoc memory indicator alone reaches +0.868. Within the 16 cross-memory pairs, the fingerprint still orders outcome distances (+0.71) where B2 (+0.02) and B4 (−0.65) do not.
+- **Where the advantage comes from.** Held-out outcomes split by memory (Spearman 0.87 with "differs in memory"). Both the fingerprint and B2 put every memory-differing pair above every same-memory pair, so the memory split does not separate them. The difference is the order within the groups: among the 16 cross-memory pairs the fingerprint orders outcome distances (+0.71) where B2 (+0.02) and B4 (−0.65) do not. (Corrected the same night: a first version said the fingerprint won by weighting memory more; in rank terms that is wrong.)
 - **Bank v2 (iteration 05, fixed before reading test outcomes).** Probes placed where the panel diverged on calibration templates separate the panel far better (4/30 saturated) but predict worse than bank v1 (−0.090, CI [−0.140, −0.027]). Discriminating a panel on particular tasks is not the same as predicting it on new ones.
 - **What this changes in section 8.** Section 8.3 warned that behavior is richer than outcome "which cuts both ways": the richness that transfers is in generic situations (bank v1), not in task-specific decisions (bank v2, B4).
-- **Open.** Whether the fingerprint's advantage is more than getting the dominant factor's weight right. The next test must use a structural baseline that has learned its weights from many templates, on fresh templates.
+- **Open.** Whether the within-group signal replicates on fresh templates (iteration 06).
 
 ## 11. Appendix
 

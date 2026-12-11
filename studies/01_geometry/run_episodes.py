@@ -17,6 +17,7 @@ from pathlib import Path
 
 from harness_lab.environment import make_task
 from harness_lab.heldout import HELDOUT_TEMPLATES, TEST_SEEDS
+from harness_lab.heldout2 import REPLICATION_TEMPLATES
 from harness_lab.evaluation import run_episode
 from harness_lab.harness import load_harnesses
 from harness_lab.model import LocalModel, ModelConfig
@@ -25,6 +26,7 @@ from harness_lab.provenance import code_version
 HERE = Path(__file__).parent
 HARNESS_DIR = HERE / "configs" / "harnesses"
 FREEZE_FILE = HERE / "FROZEN.md"
+REPLICATION_FREEZE_FILE = HERE / "FROZEN_REPLICATION.md"
 
 
 def check_test_split_allowed(seeds: list[int]) -> None:
@@ -77,9 +79,10 @@ def main():
     ap.add_argument("--task-seeds", type=int, nargs="+", required=True)
     ap.add_argument("--harnesses", nargs="+", default=["all"])
     ap.add_argument("--reps", type=int, default=1)
-    ap.add_argument("--split", choices=["dev", "test"], default="dev",
+    ap.add_argument("--split", choices=["dev", "test", "test2"], default="dev",
                     help="dev: development templates (default); test: held-out templates, "
-                         "only after the protocol freeze")
+                         "only after the protocol freeze; test2: replication templates, "
+                         "only after the replication freeze (FROZEN_REPLICATION.md)")
     ap.add_argument("--harness-dir", type=Path, default=HARNESS_DIR,
                     help="directory of harness YAML files (default: the eight study harnesses)")
     args = ap.parse_args()
@@ -89,6 +92,13 @@ def main():
         if args.template not in HELDOUT_TEMPLATES:
             sys.exit(f"unknown held-out template {args.template!r}")
         make = HELDOUT_TEMPLATES[args.template]
+    elif args.split == "test2":
+        if not REPLICATION_FREEZE_FILE.exists():
+            sys.exit("The replication split is locked: no FROZEN_REPLICATION.md.")
+        check_test_split_allowed(args.task_seeds)
+        if args.template not in REPLICATION_TEMPLATES:
+            sys.exit(f"unknown replication template {args.template!r}")
+        make = REPLICATION_TEMPLATES[args.template]
     else:
         if min(args.task_seeds) < 1000 or max(args.task_seeds) >= 9000:
             sys.exit("Only development task seeds (1000-8999) may be used with --split dev.")
