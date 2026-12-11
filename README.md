@@ -4,7 +4,7 @@
 
 > Can we represent an agent harness mathematically so that distances between harnesses predict differences in behavior on unseen tasks?
 
-**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the probe bank is frozen and the fingerprints of the study panel are measured; the protocol was frozen on 2026-12-11 ([FROZEN.md](studies/01_geometry/FROZEN.md)) and the one-time final test on the 12 held-out templates has been run and analysed ([results](studies/01_geometry/final_test.md)): pilot-level support within this panel, which **did not replicate** on twelve fresh templates ([iteration 06](studies/01_geometry/iterations/06_replication.md)).
+**Status:** Research proposal and experimental protocol. The Study 01 infrastructure is implemented and the first milestone has been reached. Calibration iterations 00–04 are finished (see [lab notebook](studies/01_geometry/iterations/)) and the probe bank is frozen and the fingerprints of the study panel are measured; the protocol was frozen on 2026-12-11 ([FROZEN.md](studies/01_geometry/FROZEN.md)) and the one-time final test on the 12 held-out templates has been run and analysed ([results](studies/01_geometry/final_test.md)): pilot-level support within this panel, which **did not replicate** on twelve fresh templates ([iteration 06](studies/01_geometry/iterations/06_replication.md)). **New here? Start with the [plain-language overview](studies/01_geometry/explainer.md).**
 
 ## 1. Motivation
 
@@ -332,6 +332,8 @@ harness_lab/
 │   ├── protocol.md              # Logged protocol decisions
 │   ├── FROZEN.md                # The protocol freeze: what is fixed before the final test
 │   ├── heldout_templates.md     # Design rule and list of the 12 held-out test templates
+│   ├── explainer.md             # Plain-language overview of the study, with figures
+│   ├── figures/                 # SVG figures of explainer.md and the script that draws them
 │   ├── progress_report.md       # In-depth report: results, tests, reasoning and theory so far
 │   ├── iterations/              # Lab notebook: questions, predictions, results
 │   ├── milestone.py             # First milestone: one probe, two harnesses
