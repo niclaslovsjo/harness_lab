@@ -1,0 +1,12 @@
+harness    success  failure types
+H000        0 / 4    {'submitted_wrong_table': 4}
+H001        0 / 4    {'submitted_wrong_table': 4}
+H010        0 / 4    {'submitted_wrong_table': 4}
+H011        4 / 4    {}
+H100        0 / 4    {'submitted_wrong_table': 4}
+H101        0 / 4    {'submitted_wrong_table': 4}
+H110        0 / 4    {'submitted_wrong_table': 4}
+H111        0 / 4    {'submitted_wrong_table': 4}
+M=0: 4 / 16 successful; {'submitted_wrong_table': 12, 'success': 4}
+M=1: 0 / 16 successful; {'submitted_wrong_table': 16}
+episodes: 32, wall time: 8.9 min

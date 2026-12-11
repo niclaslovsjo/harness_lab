@@ -1,0 +1,82 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "H000",
+      "sha256": "03846fd14fbc9ab7ff2ee694e3655092bd78182d312b8f8c4cbe13de6266bb4e",
+      "source": "studies/01_geometry/configs/harnesses/H000.yaml"
+    },
+    {
+      "name": "H001",
+      "sha256": "b1b2ccf8a539c18c70a8cda078703902c16cae8a4a8be10b6435ea3334b8e6eb",
+      "source": "studies/01_geometry/configs/harnesses/H001.yaml"
+    },
+    {
+      "name": "H010",
+      "sha256": "e6acb1f4b8e164748012d3e3c8da4dc56f542d638ac7894a6b68c04351410042",
+      "source": "studies/01_geometry/configs/harnesses/H010.yaml"
+    },
+    {
+      "name": "H011",
+      "sha256": "0304c671bacde13aef64eeb97aa081e01623038625034e9442fb0a2cec72d6ad",
+      "source": "studies/01_geometry/configs/harnesses/H011.yaml"
+    },
+    {
+      "name": "H100",
+      "sha256": "4ccb3b8d772870f18ee85435dedb59b66288151144ebaba30956f9d5d716e510",
+      "source": "studies/01_geometry/configs/harnesses/H100.yaml"
+    },
+    {
+      "name": "H101",
+      "sha256": "484086d7423e6235671f500af7001f4f2b26cd4c6e8797c9b8466181e1fadfa1",
+      "source": "studies/01_geometry/configs/harnesses/H101.yaml"
+    },
+    {
+      "name": "H110",
+      "sha256": "9f0ea2b490da5da9384651166a989fed0faab0683f84f024d6900a26c2928b16",
+      "source": "studies/01_geometry/configs/harnesses/H110.yaml"
+    },
+    {
+      "name": "H111",
+      "sha256": "43bc3753b1589fa47af2838806d9a17cd46c81c26bcfbefcda25ae9c71d0fe29",
+      "source": "studies/01_geometry/configs/harnesses/H111.yaml"
+    }
+  ],
+  "code": {
+    "commit": "28d2899ae10c6b3b09c2bb88bd54224f2130faec",
+    "dirty": false
+  },
+  "split": "test",
+  "template": "students_per_course",
+  "task_seeds": [
+    9001,
+    9002,
+    9003,
+    9004
+  ],
+  "reps": 1,
+  "argv": [
+    "studies/01_geometry/run_episodes.py",
+    "--split",
+    "test",
+    "--name",
+    "test_students_per_course",
+    "--template",
+    "students_per_course",
+    "--task-seeds",
+    "9001",
+    "9002",
+    "9003",
+    "9004",
+    "--harnesses",
+    "all",
+    "--reps",
+    "1"
+  ]
+}

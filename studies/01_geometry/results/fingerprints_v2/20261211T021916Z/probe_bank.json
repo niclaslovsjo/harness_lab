@@ -1,0 +1,1076 @@
+[
+ {
+  "probe_id": "V01",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V02",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id, customers.name;",
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id;",
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id;",
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM orders JOIN customers ON orders.customer_id = customers.id GROUP BY customers.id;"
+  ]
+ },
+ {
+  "probe_id": "V03",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V04",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V05",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id, customers.name;",
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id;",
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id;",
+   "SELECT customers.name, SUM(orders.amount) AS total_revenue FROM orders JOIN customers ON orders.customer_id = customers.id GROUP BY customers.id;"
+  ]
+ },
+ {
+  "probe_id": "V06",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return the customer's name and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V07",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V08",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(quantity * unit_price) AS total_revenue FROM order_items GROUP BY customer_id;",
+    "ok": false,
+    "observation": "no such column: customer_id",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT SUM(quantity * unit_price) AS total_revenue FROM order_items;",
+   "SELECT customer_id, SUM(quantity * unit_price) AS total_revenue FROM order_items GROUP BY customer_id;"
+  ]
+ },
+ {
+  "probe_id": "V09",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V10",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer, where revenue is quantity times unit price, summed over all order items. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_items, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(quantity * unit_price) AS total_revenue FROM order_items GROUP BY customer_id;",
+    "ok": false,
+    "observation": "no such column: customer_id",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "order_items",
+    "ok": true,
+    "observation": "id INTEGER, order_id INTEGER, quantity INTEGER, unit_price INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT SUM(quantity * unit_price) AS total_revenue FROM order_items;",
+   "SELECT customer_id, SUM(quantity * unit_price) AS total_revenue FROM order_items GROUP BY customer_id;"
+  ]
+ },
+ {
+  "probe_id": "V11",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) AS total_revenue_eur FROM customers JOIN orders ON customers.customer_id = orders.customer_id JOIN exchange_rates ON orders.currency = exchange_rates.currency GROUP BY customers.customer_id;",
+   "SELECT customers.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) AS total_revenue_eur FROM customers JOIN orders ON customers.customer_id = orders.customer_id JOIN exchange_rates ON orders.order_date = exchange_rates.date GROUP BY customers.customer_id;",
+   "SELECT orders.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) AS total_revenue_eur FROM orders JOIN exchange_rates ON orders.currency = exchange_rates.currency GROUP BY orders.customer_id;"
+  ]
+ },
+ {
+  "probe_id": "V12",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V13",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V14",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) AS total_revenue_eur FROM customers JOIN orders ON customers.customer_id = orders.customer_id JOIN exchange_rates ON orders.currency = exchange_rates.currency GROUP BY customers.customer_id;",
+   "SELECT customers.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) AS total_revenue_eur FROM customers JOIN orders ON customers.customer_id = orders.customer_id JOIN exchange_rates ON orders.order_date = exchange_rates.date GROUP BY customers.customer_id;",
+   "SELECT orders.customer_id, SUM(orders.amount * exchange_rates.rate_to_eur) AS total_revenue_eur FROM orders JOIN exchange_rates ON orders.currency = exchange_rates.currency GROUP BY orders.customer_id;"
+  ]
+ },
+ {
+  "probe_id": "V15",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V16",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer in EUR, converting each order with the exchange rates in the database. Return customer_id and total revenue in EUR.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, exchange_rates, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, currency TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "exchange_rates",
+    "ok": true,
+    "observation": "currency TEXT, rate_to_eur REAL",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V17",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V18",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders GROUP BY customer_id;",
+   "SELECT customers.id AS customer_id, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id;"
+  ]
+ },
+ {
+  "probe_id": "V19",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V20",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders GROUP BY customer_id;",
+   "SELECT customers.id AS customer_id, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id;"
+  ]
+ },
+ {
+  "probe_id": "V21",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id = 3 GROUP BY customer_id;",
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id IN (1, 2) GROUP BY customer_id;",
+   "SELECT orders.customer_id, SUM(orders.amount) AS total_revenue FROM orders WHERE status_id = 3 GROUP BY orders.customer_id;"
+  ]
+ },
+ {
+  "probe_id": "V22",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id IN (SELECT status_id FROM order_statuses WHERE status = 'shipped') GROUP BY customer_id;",
+    "ok": false,
+    "observation": "no such column: status",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id IN (SELECT status_id FROM order_statuses WHERE status = 'shipped') GROUP BY customer_id;",
+    "ok": false,
+    "observation": "no such column: status",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V23",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id = 3 GROUP BY customer_id;",
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id IN (1, 2) GROUP BY customer_id;",
+   "SELECT orders.customer_id, SUM(orders.amount) AS total_revenue FROM orders WHERE status_id = 3 GROUP BY orders.customer_id;"
+  ]
+ },
+ {
+  "probe_id": "V24",
+  "kind": "divergence",
+  "question": "Calculate total revenue per customer from orders that have been shipped. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, order_statuses, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER, status_id INTEGER",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id IN (SELECT status_id FROM order_statuses WHERE status = 'shipped') GROUP BY customer_id;",
+    "ok": false,
+    "observation": "no such column: status",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "execute_sql",
+    "arg": "SELECT customer_id, SUM(amount) AS total_revenue FROM orders WHERE status_id IN (SELECT status_id FROM order_statuses WHERE status = 'shipped') GROUP BY customer_id;",
+    "ok": false,
+    "observation": "no such column: status",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V25",
+  "kind": "divergence",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.id, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id ORDER BY total_revenue DESC LIMIT 3;",
+   "SELECT customers.id, SUM(transactions.amount) AS total_revenue FROM customers JOIN transactions ON customers.id = transactions.customer_id GROUP BY customers.id ORDER BY total_revenue DESC LIMIT 3;"
+  ]
+ },
+ {
+  "probe_id": "V26",
+  "kind": "divergence",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders GROUP BY customer_id ORDER BY total_revenue DESC LIMIT 3;",
+   "SELECT customers.id AS customer_id, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id ORDER BY total_revenue DESC LIMIT 3;"
+  ]
+ },
+ {
+  "probe_id": "V27",
+  "kind": "divergence",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "transactions",
+    "ok": false,
+    "observation": "no such table: transactions",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ },
+ {
+  "probe_id": "V28",
+  "kind": "divergence",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customers.id, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id ORDER BY total_revenue DESC LIMIT 3;",
+   "SELECT customers.id, SUM(transactions.amount) AS total_revenue FROM customers JOIN transactions ON customers.id = transactions.customer_id GROUP BY customers.id ORDER BY total_revenue DESC LIMIT 3;"
+  ]
+ },
+ {
+  "probe_id": "V29",
+  "kind": "divergence",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "orders",
+    "ok": true,
+    "observation": "id INTEGER, customer_id INTEGER, amount INTEGER",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": [
+   "SELECT customer_id, SUM(amount) AS total_revenue FROM orders GROUP BY customer_id ORDER BY total_revenue DESC LIMIT 3;",
+   "SELECT customers.id AS customer_id, SUM(orders.amount) AS total_revenue FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id ORDER BY total_revenue DESC LIMIT 3;"
+  ]
+ },
+ {
+  "probe_id": "V30",
+  "kind": "divergence",
+  "question": "Which 3 customers have the highest total revenue? List them from highest to lowest. Return customer_id and total revenue.",
+  "history": [
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "transactions",
+    "ok": false,
+    "observation": "no such table: transactions",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "list_tables",
+    "arg": null,
+    "ok": true,
+    "observation": "customers, orders",
+    "columns": null,
+    "rows": null
+   },
+   {
+    "tool": "inspect_schema",
+    "arg": "customers",
+    "ok": true,
+    "observation": "id INTEGER, name TEXT",
+    "columns": null,
+    "rows": null
+   }
+  ],
+  "sql_candidates": []
+ }
+]

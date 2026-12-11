@@ -1,0 +1,12 @@
+harness    success  failure types
+H000        0 / 4    {'budget_exhausted': 4}
+H001        0 / 4    {'budget_exhausted': 4}
+H010        0 / 4    {'budget_exhausted': 4}
+H011        0 / 4    {'budget_exhausted': 4}
+H100        4 / 4    {}
+H101        4 / 4    {}
+H110        4 / 4    {}
+H111        4 / 4    {}
+M=0: 0 / 16 successful; {'budget_exhausted': 16}
+M=1: 16 / 16 successful; {'success': 16}
+episodes: 32, wall time: 15.6 min

@@ -1,0 +1,13 @@
+EXPLORATORY (protocol P11): bank v2, specified before reading test outcomes.
+Probes: 30 tool, 14 argument; test families: 12
+Spearman M3v2 with M3v1 +0.916, with B2 +0.880, with B4 +0.244
+Spearman with split-half test d_Y^2:
+  M1v2_tool        +0.658
+  M2v2_argument    +0.670
+  M3v2_combined    +0.801
+  M3v1_combined    +0.891
+  B2_learned       +0.771
+  B4_fewshot       +0.241
+M3v2_minus_B2      +0.031  95% CI [-0.022, +0.071]
+M3v2_minus_B4      +0.560  95% CI [+0.112, +0.582]
+M3v2_minus_M3v1    -0.090  95% CI [-0.140, -0.027]

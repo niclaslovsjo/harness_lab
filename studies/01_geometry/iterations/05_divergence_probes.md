@@ -1,6 +1,6 @@
 # Iteration 05: Do probes taken where the panel actually splits see more?
 
-**Status:** Planned (2026-12-11). Approved under a mandate delegated by the project owner. Written and committed while the one-time final test was running, **before any test outcome was read**. Its test-data part is an exploratory addendum ([protocol P11](../protocol.md)); the pre-registered primary analysis (P9) is unchanged and is reported first.
+**Status:** Done (2026-12-11). Approved under a mandate delegated by the project owner. Written and committed while the one-time final test was running, **before any test outcome was read**. Its test-data part is an exploratory addendum ([protocol P11](../protocol.md)); the pre-registered primary analysis (P9) is unchanged and is reported first.
 
 ---
 
@@ -75,8 +75,19 @@ About 30 × 8 tool passes plus 14 × 8 argument scorings: roughly 15 minutes.
 
 ## Result
 
-*(to be filled in after the run)*
+Measured after the final test: `results/fingerprints_v2/20261211T021916Z` (528 forward passes, 177k input tokens, 19 minutes); analysis `results/analysis_bank_v2/20261211T023820Z`.
+
+- **Q5.1:** 4 of 30 tool probes (13 %) have the same most likely action for all eight harnesses (bank v1: 14 of 24). The top action has probability > 0.99 in 79 % of measurements (bank v1: 94 %).
+- **Q5.2:** Spearman(M3v2, "differs in memory") = 0.86 (I: 0.11, F: −0.09). Bank v2 rank-correlates 0.92 with bank v1, 0.88 with B2 and 0.24 with B4.
+- **Q5.3:** Spearman with held-out $d_Y^2$: M3v2 +0.801 (M1v2 +0.658, M2v2 +0.670), M3v1 +0.891, B2 +0.771, B4 +0.241.
+  - M3v2 − B2 = +0.031, 95 % CI [−0.022, +0.071]
+  - M3v2 − B4 = +0.560, 95 % CI [+0.112, +0.582]
+  - M3v2 − M3v1 = −0.090, 95 % CI [−0.140, −0.027]
 
 ## Decision
 
-*(to be filled in after the run)*
+- Q5.1: row "≤ 30 % saturated": on-policy probes separate the panel.
+- Q5.2: row "> 0.6": bank v2 also mostly sees memory.
+- Q5.3: against B2, "CI includes 0" (inconclusive); against B4, "> 0, CI excludes 0"; against bank v1, "< 0, CI excludes 0": bank v2 predicts worse.
+
+The "bank design matters" decision of Q5.1 holds, but in the opposite direction from the one we expected: selecting probes for how well they separate the panel on the calibration templates made prediction *worse*. The extra separation comes from decisions specific to those six templates, which do not transfer, just as the calibration outcomes themselves (B4) did not. For the next study, probes should be chosen for generic situations, not for panel divergence on particular tasks; and "separates the panel" must not be used as a quality criterion for a probe bank.

@@ -1,0 +1,14 @@
+
+Test families: 12, instances per family: 4
+B2 weights (M, I, F): [0.309, 0.161, 0.124]
+Spearman with split-half test d_Y^2:
+  M1_tool        +0.815
+  M2_argument    +0.832
+  M3_combined    +0.891
+  B1_hamming     +0.435
+  B2_learned     +0.771
+  B2plus_gram    +0.691
+  B3_textual     +0.050
+  B4_fewshot     +0.241
+PRIMARY  M3 - B2 = +0.121  95% CI [+0.033, +0.178]  (bootstrap defined 2000/2000)
+SECOND.  M3 - B4 = +0.650  95% CI [+0.190, +0.650]
