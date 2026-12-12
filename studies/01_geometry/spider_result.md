@@ -57,7 +57,17 @@ Here is what that looks like, one dot per harness pair:
 
 ![Scatter of predicted vs actual distance for the fingerprint and the configuration](figures/spider_scatter.svg)
 
-Both predictors separate the big groups (pairs that differ in memory, purple, are far apart in outcomes). Inside the groups, the configuration has only a few possible answers; the fingerprint gives each pair its own prediction.
+Both predictors separate the big groups (pairs that differ in memory, purple, are far apart in outcomes). Inside the groups, the configuration has only a few possible answers; the fingerprint gives each pair its own prediction. The dashed trend line is the prediction rule in its simplest form: the further apart two harnesses are in behavior, the more differently they perform.
+
+### The same thing as a space
+
+Distances between eight harnesses can be drawn as a map: each harness is a dot, and dots that are close are similar. We draw three maps of the same eight harnesses, one from each kind of information, and turn them to face the same way:
+
+![Three maps of the eight harnesses: settings, behavior, outcome](figures/spider_maps.svg)
+
+- **Map 3 (outcome)** is the truth. Short-memory harnesses (grey) are bunched together on the right: on Spider they all perform about the same. Full-memory harnesses (blue) are far away on the left and split into two pairs: with strategy instructions (H110, H111) and without (H100, H101).
+- **Map 2 (behavior)**, measured weeks earlier on different databases, has the same layout: the same left–right split, the same two blue pairs. That is what "the fingerprint predicts" means.
+- **Map 1 (settings)** has the same coarse layout too, because the switches that matter (memory first, then instructions) are the ones the configuration knows about. That is why the fingerprint cannot clearly win in this panel: all three maps share one dominant direction, memory.
 
 ## Step 4: The answers, with their uncertainty
 

@@ -92,8 +92,8 @@ def scatter():
     ylo, yhi = min(y) - 0.002, max(y) + 0.002
     b = [text(24, 34, "Predicted distance against actual outcome distance, one dot per harness pair", 17,
               weight="bold"),
-         text(24, 56, "Upward-sloping cloud = good prediction. Purple: the pair differs in memory; "
-              "grey: same memory.", 12, MUTED)]
+         text(24, 56, "Dashed line = trend. Upward-sloping cloud = good prediction. Purple: the pair differs in "
+              "memory; grey: same memory.", 12, MUTED)]
     for p, (title, x, rho) in enumerate(panels):
         x0 = 80 + p * (pw + 90)
         xlo, xhi = min(x) * 0.9, max(x) * 1.05
@@ -106,6 +106,12 @@ def scatter():
         if p == 0:
             b.append(f"<text x='{x0 - 18}' y='{top + ph / 2}' font-size='12' fill='{MUTED}' text-anchor='middle' "
                      f"transform='rotate(-90 {x0 - 18} {top + ph / 2})'>actual outcome distance →</text>")
+        n = len(x)
+        mx, my = sum(x) / n, sum(y) / n
+        slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+        x1, x2 = min(x), max(x)
+        b.append(f"<line x1='{X(x1):.1f}' y1='{Y(my + slope * (x1 - mx)):.1f}' x2='{X(x2):.1f}' "
+                 f"y2='{Y(my + slope * (x2 - mx)):.1f}' stroke='{BLUE}' stroke-width='2' stroke-dasharray='6 4'/>")
         for xi, yi, c in zip(x, y, cross):
             col = PURPLE if c else GREY
             b.append(f"<circle cx='{X(xi):.1f}' cy='{Y(yi):.1f}' r='6' fill='{col}' fill-opacity='0.8' "
@@ -173,8 +179,86 @@ def success():
     return svg(W, H, "".join(b))
 
 
+# ---------------------------------------------------------------- three maps: settings, behavior, outcome
+def _mds(d, names):
+    """Classical multidimensional scaling: 2-D positions whose distances match d as well as possible."""
+    import numpy as np
+    n = len(names)
+    m = np.zeros((n, n))
+    for (a, b_), v in zip(ANALYSIS["pairs"], d):
+        i, j = names.index(a), names.index(b_)
+        m[i, j] = m[j, i] = v
+    j_ = np.eye(n) - 1 / n
+    bm = -0.5 * j_ @ (m ** 2) @ j_
+    w, v = np.linalg.eigh(bm)
+    idx = np.argsort(w)[::-1][:2]
+    return v[:, idx] * np.sqrt(np.maximum(w[idx], 0)), w
+
+
+def _align(x, ref):
+    """Rotate/reflect and scale x onto ref (Procrustes), so the three maps can be compared by eye."""
+    import numpy as np
+    xc, rc = x - x.mean(0), ref - ref.mean(0)
+    u, s_, vt = np.linalg.svd(xc.T @ rc)
+    r = u @ vt
+    scale = s_.sum() / (xc ** 2).sum()
+    return scale * xc @ r
+
+
+def maps():
+    import numpy as np
+    names = ANALYSIS["harnesses"]
+    out, _ = _mds(ANALYSIS["spider_dy_plugin"], names)
+    out = out - out.mean(0)
+    panels = [("1. Settings", "the configuration (B2, learned weights)",
+               _align(_mds(ANALYSIS["distances"]["B2c_learned"], names)[0], out)),
+              ("2. Behavior", "the fingerprint (24 probes, our own databases)",
+               _align(_mds(ANALYSIS["distances"]["M3_combined"], names)[0], out)),
+              ("3. Outcome", "success on 400 Spider questions", out)]
+    allp = np.vstack([p_[2] for p_ in panels])
+    lim = np.abs(allp).max() * 1.25
+    W, H, pw, top = 1000, 470, 290, 110
+    b = [text(24, 34, "Three maps of the same eight harnesses", 17, weight="bold"),
+         text(24, 56, "Close together = similar. Each map is drawn from that panel's distances only "
+              "(multidimensional scaling), then turned to face the same way as the outcome map.", 12, MUTED),
+         text(24, 74, "The question of the study: which of maps 1 and 2 looks more like map 3?", 12, INK, weight="bold")]
+    for k, (title, sub, pos) in enumerate(panels):
+        x0 = 30 + k * (pw + 25)
+        cx, cy = x0 + pw / 2, top + pw / 2
+        b.append(f"<rect x='{x0}' y='{top}' width='{pw}' height='{pw}' rx='10' fill='#f9fafb' stroke='{GRID}'/>")
+        b.append(text(x0 + 10, top + 22, title, 14, INK, weight="bold"))
+        b.append(text(x0 + 10, top + 40, sub, 11, MUTED))
+        pts = [(cx + px / lim * pw / 2, cy - py / lim * pw / 2 + 12, nm) for (px, py), nm in zip(pos, names)]
+        for sx, sy, nm in pts:
+            col = BLUE if nm[1] == "1" else GREY
+            b.append(f"<circle cx='{sx:.1f}' cy='{sy:.1f}' r='7' fill='{col}' stroke='#ffffff'/>")
+        clusters = []                    # nearby harnesses share one label
+        for sx, sy, nm in sorted(pts, key=lambda t: t[1]):
+            for c_ in clusters:
+                if any(abs(sx - a) < 45 and abs(sy - b_) < 20 for a, b_, _ in c_):
+                    c_.append((sx, sy, nm))
+                    break
+            else:
+                clusters.append([(sx, sy, nm)])
+        for c_ in clusters:
+            xs, ys = [t[0] for t in c_], [t[1] for t in c_]
+            same = max(xs) - min(xs) < 4 and max(ys) - min(ys) < 4
+            label = (" = " if same else ", ").join(sorted(t[2] for t in c_))
+            right_side = sum(xs) / len(xs) > cx
+            lx = (min(xs) - 12) if right_side else (max(xs) + 12)
+            b.append(text(lx, sum(ys) / len(ys) + 4, label, 11, INK, "end" if right_side else "start"))
+    b.append(f"<circle cx='34' cy='{top + pw + 30}' r='6' fill='{BLUE}'/>")
+    b.append(text(46, top + pw + 34, "full memory", 12))
+    b.append(f"<circle cx='146' cy='{top + pw + 30}' r='6' fill='{GREY}'/>")
+    b.append(text(158, top + pw + 34, "short memory", 12))
+    b.append(text(24, H - 20, "Map 1 knows only the three switches (in two dimensions the weakest one drops out, so pairs "
+             "coincide). Map 2 places each harness by how it actually behaves.", 12, MUTED))
+    return svg(W, H, "".join(b))
+
+
 if __name__ == "__main__":
     for name, fn in (("spider_yardstick", yardstick), ("spider_predictors", predictors), ("spider_scatter", scatter),
-                     ("spider_contrasts", contrasts), ("spider_success", success)):
+                     ("spider_contrasts", contrasts), ("spider_success", success),
+                     ("spider_maps", maps)):
         (HERE / f"{name}.svg").write_text(fn())
         print(f"wrote figures/{name}.svg")
