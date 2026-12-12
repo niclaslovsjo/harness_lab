@@ -483,6 +483,14 @@ Full results: [iteration 06](iterations/06_replication.md).
 - **How many templates are needed (exploratory, from the 24 templates now run).** Drawing two disjoint sets of k templates and comparing their outcome geometries: k = 2 agree at 0.15, k = 6 at 0.35, k = 12 at 0.53. Extrapolating with the Spearman–Brown formula, every k gives the same answer: about **45 templates** per set for agreement 0.8 and about **100** for 0.9. Seeds add little: 88 % of harness × template cells are all-or-nothing over four seeds, so one seed per template is nearly as informative as four (P3). At one seed, 45 templates × 8 harnesses = 360 episodes, about the cost of the final test.
 - **Consequence for the research question.** "Does a fingerprint predict outcome distances on unseen tasks?" can only be answered once the outcome distances are themselves reliable. The next step is a reliability analysis of $d_Y$: how many templates are needed for two independent halves to agree well, followed by a comparison of representations on that many templates.
 
+## Addendum (2026-12-12): a reliable test on real-world tasks
+
+Iteration 07 replaced the short template sets with 400 public Spider questions over 40 real-world databases that our harnesses and probes had never seen (one database = one task family, ten questions each, one episode per harness and question: 3,200 episodes, 0 errors). The reliability gate passed: two random halves of 20 databases agree at 0.87 on the outcome distances, 0.93 when stepped up to all 40 (threshold 0.8).
+
+On this target the fingerprint ranks the 28 harness pairs at Spearman +0.85 (95 % CI [+0.31, +0.91]), the learned configuration baseline B2c at +0.76, and the few-shot baseline (outcomes on the 24 earlier templates) at +0.87. The primary contrast M3 − B2c is +0.09, CI [−0.09, +0.24]: no detectable advantage. Bank v2 is worse than bank v1 again (−0.09, CI [−0.16, −0.02]). Memory still dominates the outcomes (+14 points), less than on our own templates (+38 final test, +23 replication).
+
+Reading: the fingerprint transfers to unseen real-world domains, and the final test's numbers (+0.89 vs +0.77) return once the target is reliable, which supports the explanation of iteration 06. But in a panel where one setting explains most outcome differences, the configuration already captures most of what there is to predict. Separating behavior from configuration needs a more varied panel. Details: [iteration 07](iterations/07_spider.md).
+
 ## 11. Appendix
 
 ### 11.1 Iterations and commits

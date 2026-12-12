@@ -1,6 +1,6 @@
 # Iteration 07: A reliable test on real-world tasks (Spider)
 
-**Status:** Pilot done; main run in progress. Approved by the project owner on 2026-12-11 ("we can run the long one", with Spider as the task source), on the condition that everything is tested before the long run. Written and committed before any harness is run on the main split ([protocol P13](../protocol.md)).
+**Status:** Done (2026-12-12). Gate passed (0.93); fingerprint predicts (+0.85) but not detectably better than the configuration (+0.09, CI [−0.09, +0.24]). Approved by the project owner on 2026-12-11 ("we can run the long one", with Spider as the task source), on the condition that everything is tested before the long run. Written and committed before any harness is run on the main split ([protocol P13](../protocol.md)).
 
 ---
 
@@ -142,8 +142,37 @@ Observation (not used for any decision): memory matters much less on Spider than
 
 ## Result
 
-*(to be filled in after the run)*
+Main run: 40 databases × 10 questions × 8 harnesses = 3,200 episodes, 0 errors, no restarts (`results/spider_main/20261211T154104Z/`, 18.5 h). Analysis: `results/analysis_spider/20261212T101334Z/` (command in Part 6).
+
+**Outcomes.** Success per harness: H000 0.44, H001 0.43, H010 0.42, H011 0.42, H100 0.56, H101 0.54, H110 0.59, H111 0.56. 34 % of questions split the harnesses. Memory is again the largest factor, but smaller than before: full minus short memory is +14 points on Spider, against +38 in the final test and +23 in the replication. Short memory fails mostly by running out of steps (422 of its 918 failures); full memory almost never does (6).
+
+| Question | Measured | Row of the outcome table |
+|---|---|---|
+| Q7.0 gate | half agreement +0.866 → reliability **0.928** (1,000 of 1,000 splits defined) | **≥ 0.8: the yardstick is reliable; Q7.1–7.5 are readable** |
+| Q7.1 M3 − B2c | +0.849 − 0.763 = **+0.086**, 95 % CI [−0.093, +0.238] | **CI includes 0: no detectable advantage over the configuration** |
+| Q7.2 M3 alone | **+0.849**, 95 % CI [+0.310, +0.908] | **> 0, CI excludes 0: the fingerprint carries over to real-world tasks in new domains** |
+| Q7.3 M3 − B4c | +0.849 − 0.871 = **−0.021**, CI [−0.207, +0.152] | **CI includes 0: comparable** |
+| Q7.4 M3v2 − M3 | **−0.089**, CI [−0.158, −0.020] | **< 0, CI excludes 0: bank v2 worse again** |
+| Q7.5 (descriptive) | within the 16 cross-memory pairs: M3 +0.53, B4c +0.66, B2c −0.06, B1 −0.03, M3v2 +0.04 | no decision |
+
+All representations (Spearman with split-half Spider $d_Y^2$, all 28 pairs): B4c +0.871, **M3 +0.849**, B2c +0.763, M3v2 +0.760, B2+c +0.739, B1 +0.430, B3 +0.073. Also reported: M3 − B1 = +0.419, CI [+0.075, +0.550]. B2c weights (memory, instructions, feedback), fitted on the 24 earlier held-out templates: 0.225, 0.073, 0.072.
+
+**Interim look (for transparency):** at the project owner's request, one descriptive look was taken during the run, on the first 2 questions of every database (640 episodes): gate 0.49, all correlations negative (M3 −0.56, B2c −0.59), as expected from a split-half target with one question per half. It changed nothing in the plan or the run.
+
+**Prediction check (stated in advance):** gate passes ✓; memory dominates less than in the final test ✓; Q7.1 inconclusive ✓; Q7.2 positive ✓.
+
+**What this means, in plain words.**
+- With a reliable target, the picture of the final test came back (fingerprint +0.85 vs configuration +0.76 here; +0.89 vs +0.77 then), and the replication's +0.3 is explained: that target was too short to measure (iteration 06).
+- The fingerprint, measured only on our own small shop and staff databases, predicts how differently the harnesses succeed on 40 unrelated real-world databases. That is the first readable, positive answer to the transfer question in this study.
+- It is not detectably better than knowing the configuration: in this panel one factor (memory) explains most outcome differences, and a learned weighting of the three factors captures that. The fingerprint's lead (+0.09) is within noise.
+- It is as accurate as running all eight harnesses on 24 other templates (768 episodes), which needs task episodes the fingerprint does not.
+- A probe bank built to separate the harnesses as sharply as possible predicts worse, for the third time: discriminating is not predicting.
+- Descriptive only (Q7.5): among the pairs that differ in memory, the configuration has no opinion about which differ most (B2c −0.06), while the fingerprint does (+0.53). This echoes the final test and is a question for a panel where memory does not dominate, not a finding.
 
 ## Decision
 
-*(to be filled in after the run)*
+Rows that occurred: **Q7.0 passes; Q7.1 "CI includes 0" with Q7.2 positive, i.e. both predict: behavior adds nothing detectable beyond the configuration in this panel; Q7.3 comparable (practical value); Q7.4 replicates.**
+
+Conclusion for study 01: within this panel and model, the behavioral fingerprint is informative and transfers to unseen real-world tasks in new domains, but the panel cannot show that it beats the configuration, because one configuration factor dominates the outcomes.
+
+Proposed next step (the choice is the project owner's): a second, more varied panel in which no single setting decides most outcomes, evaluated with the same reliable Spider yardstick; this is the test the outcome table points to and the only design in which Q7.1 can separate behavior from configuration. Separately, ideas for a second study (how harness size and model size combine) are collected in [`studies/02_scaling/IDEAS.md`](../../02_scaling/IDEAS.md).

@@ -103,16 +103,39 @@ From the 24 templates we now have, we can measure how well two independent sets 
 
 Good news: because outcomes are all-or-nothing, **one attempt per template is almost as informative as four**. 45 templates × 8 harnesses = 360 runs, about the same compute as the final test. The real cost is writing and checking 45 new templates.
 
-## 8. Where we stand
+## 8. The long yardstick: 400 real-world questions
+
+So we built one. Spider is a public collection of database questions written by other people, over real-world databases we had never used (concerts, pets, flights, ...). We took 40 databases × 10 questions and ran all eight harnesses once on each: 3,200 attempts, about 18 hours on the laptop.
+
+**First, check the yardstick.** Split the 40 databases into two random halves of 20 and compare the outcome distances: they agree at 0.87, which corresponds to **0.93 for all 40**. Far above the 0.8 we required, and far above the 0.18 of the replication. The target now stands still.
+
+**Then, the comparison.**
+
+| Predictor | How well it ranks the 28 pairs |
+|---|---|
+| Running the harnesses on 24 other templates (expensive) | +0.87 |
+| **The fingerprint** (measured only on our own small databases) | **+0.85** |
+| The configuration, with learned weights | +0.76 |
+| Sharper, task-specific probes (bank v2) | +0.76 |
+| Counting differing settings | +0.43 |
+| Text similarity of the prompts | +0.07 |
+
+- **The fingerprint works on tasks it has never seen, in domains it has never seen.** That is the first firm "yes" of the study.
+- **It is not clearly better than the configuration.** Its lead of +0.09 is within the uncertainty (−0.09 to +0.24). In this panel memory decides most outcomes, and knowing which harnesses have full memory already gets you most of the way.
+- **Sharper questions predicted worse, for the third time.** Telling harnesses apart is still not the same as predicting them.
+
+## 9. Where we stand
 
 | | |
 |---|---|
-| **Is the research question answered?** | No. One pre-registered success, one failed replication. |
-| **Do we know why?** | Yes: the outcome distance was measured on too few tasks to be stable. |
-| **Is the idea dead?** | No. Neither test could have given a firm answer with a target this noisy. |
-| **What did we learn for sure?** | Configuration-only and text-only predictors are weak; probes from specific tasks transfer badly; one attempt per task is enough; we need about 45 or more tasks per measurement. |
+| **Does behavior predict outcome differences on unseen tasks?** | Yes, on a reliable yardstick and in new domains. |
+| **Better than the configuration?** | Not detectably, in this panel. One setting dominates, so there is little left for behavior to add. |
+| **Was the failed replication a real failure?** | Mostly no: with a reliable target the numbers of the first test came back. |
+| **What would settle the remaining question?** | A more varied panel in which no single setting decides most outcomes. |
 
-## 9. Ideas for the next study
+## 10. Ideas for the next study
+
+Steps 1–3 below are now done (section 8); step 4 is the open one.
 
 ```mermaid
 flowchart TD
