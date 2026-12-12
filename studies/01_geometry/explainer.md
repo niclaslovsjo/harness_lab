@@ -124,6 +124,8 @@ So we built one. Spider is a public collection of database questions written by 
 - **It is not clearly better than the configuration.** Its lead of +0.09 is within the uncertainty (−0.09 to +0.24). In this panel memory decides most outcomes, and knowing which harnesses have full memory already gets you most of the way.
 - **Sharper questions predicted worse, for the third time.** Telling harnesses apart is still not the same as predicting them.
 
+The full story of this test, with figures: [spider_result.md](spider_result.md).
+
 ## 9. Where we stand
 
 | | |
