@@ -134,6 +134,10 @@ The final test supported the hypothesis at pilot level, with the advantage comin
 
 Iteration 06 showed that twelve templates give an unreliable outcome geometry. The next comparison uses public Spider questions (one database = one task family, one question = one instance, one episode per harness and question), with fixed eligibility rules and a seeded draw (`src/harness_lab/spider.py`, `spider_tasks.json`), a pilot on Spider training databases that is never evidence, and a **reliability gate** (Spearman–Brown reliability of the outcome geometry ≥ 0.8) that must pass before the comparison is read. Baselines are refitted on all 24 held-out templates run so far. Questions, reading table, analysis and the rule that sets the number of questions per database: [iteration 07](iterations/07_spider.md). The main split is locked by `FROZEN_SPIDER.md`.
 
+
+### P14. A decisive panel with memory held constant (2026-12-12)
+
+Iteration 07 left the main question open because one factor (memory) dominated panel v2, so the fingerprint and the configuration made almost the same predictions. Panel v3 holds memory constant (full) and varies five other switches (instructions, check reminder, structured error messages, a worked example, protocol wording): 32 candidates (`make_panel_v3.py`). The 8 harnesses are chosen **from probes only**, as the set on which the fingerprint is least explainable by any weighting of the switches (`select_panel_v3.py`), and then run on the iteration 07 Spider yardstick. Because there are no earlier outcomes for these switches, the primary configuration baseline is cross-fitted on two folds of Spider databases. Questions, reading table and rules: [iteration 08](iterations/08_decisive_panel.md). The main split for panel v3 is locked by `FROZEN_PANEL_V3.md`. The harness schema now accepts any 0/1 factor labels (memory required); panels v1 and v2 are unchanged.
 ---
 
 ## Formerly open items

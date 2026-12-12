@@ -29,7 +29,7 @@ from .environment import TOOLS, Event
 # typo in a YAML file can never silently fall back to some default behaviour.
 SCHEMA = {
     "name": str,
-    "factors": {"memory": int, "instructions": int, "feedback": int},
+    "factors": dict,   # analysis labels, name -> 0/1; must include memory (checked below)
     "protocol": str,
     "instructions": str,
     "context": {
@@ -60,6 +60,10 @@ def _check(obj: Any, schema: Any, path: str) -> None:
 
 def _validate(spec: dict) -> None:
     _check(spec, SCHEMA, "harness")
+    fac = spec["factors"]
+    if "memory" not in fac or not all(isinstance(k, str) and v in (0, 1) and isinstance(v, int)
+                                      for k, v in fac.items()):
+        raise HarnessSpecError("factors: needs 'memory' and only 0/1 integer values")
     mem = spec["context"]["memory"]
     if mem.get("mode") == "full":
         if set(mem) != {"mode"}:

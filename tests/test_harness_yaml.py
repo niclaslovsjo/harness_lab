@@ -137,3 +137,19 @@ def test_window_size_is_configurable():
     h = Harness(spec, "test", "inline")
     text = render_user_message("Q", EVENTS[:5], h)
     assert "steps 4-5" in text and "[4]" in text and "[5]" in text and "[3]" not in text
+
+
+# --- Factor labels (panel v3 adds more switches) -------------------------------------
+def test_factor_labels_are_validated(tmp_path):
+    import yaml as _yaml
+    from harness_lab.harness import HarnessSpecError, load_harness
+    src = Path(__file__).parents[1] / "studies/01_geometry/configs/harnesses/H111.yaml"
+    spec = _yaml.safe_load(src.read_text())
+    spec["factors"]["example"] = 1                     # extra switches are allowed
+    (tmp_path / "H111.yaml").write_text(_yaml.safe_dump(spec))
+    assert load_harness(tmp_path / "H111.yaml").factors["example"] == 1
+    for bad in ({"instructions": 1}, {"memory": 2}, {"memory": "1"}):
+        spec["factors"] = bad
+        (tmp_path / "H111.yaml").write_text(_yaml.safe_dump(spec))
+        with pytest.raises(HarnessSpecError):
+            load_harness(tmp_path / "H111.yaml")
