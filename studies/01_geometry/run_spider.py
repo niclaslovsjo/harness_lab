@@ -3,6 +3,7 @@
     uv run python studies/01_geometry/run_spider.py --split pilot --name spider_pilot
     uv run python studies/01_geometry/run_spider.py --split main --name spider_main
     uv run python studies/01_geometry/run_spider.py --resume results/spider_main/<timestamp>
+    uv run python studies/01_geometry/run_spider.py --panel v3 --split main --k 10 --name spider_v3_main
 
 Tasks come from spider_tasks.json, in its round-robin order over databases; for
 each task all harnesses run before the next task starts, so a run stopped early
@@ -12,7 +13,9 @@ still has balanced data. Every episode is appended to episodes.jsonl at once.
 
 An exception inside one episode is recorded as a failed episode with
 failure_type "error" and the run continues; three errors in a row stop the run.
-The main split requires FROZEN_SPIDER.md and a clean working tree.
+The main split requires the panel's freeze file (v2: FROZEN_SPIDER.md, iteration 07;
+v3: FROZEN_PANEL_V3.md, iteration 08) and a clean working tree. --k runs the
+first k questions of every database of the frozen main selection.
 """
 from __future__ import annotations
 
@@ -35,7 +38,8 @@ from run_episodes import failure_type, summarize  # noqa: E402
 
 HERE = Path(__file__).parent
 SELECTION = HERE / "spider_tasks.json"
-FREEZE_FILE = HERE / "FROZEN_SPIDER.md"
+PANELS = {"v2": ("configs/harnesses", "FROZEN_SPIDER.md"),          # iteration 07
+          "v3": ("configs/harnesses_v3", "FROZEN_PANEL_V3.md")}     # iteration 08
 EPISODE_SEED = 0          # one episode per (task, harness); same sampling seed as earlier runs (rep 0)
 MAX_CONSECUTIVE_ERRORS = 3
 
@@ -47,6 +51,8 @@ def main():
     ap.add_argument("--resume", type=Path, help="results directory of a stopped run")
     ap.add_argument("--limit", type=int, help="run only the first N tasks (smoke test; pilot split only)")
     ap.add_argument("--harnesses", nargs="+", default=["all"])
+    ap.add_argument("--panel", choices=sorted(PANELS), default="v2")
+    ap.add_argument("--k", type=int, help="first k questions of every database (main split)")
     args = ap.parse_args()
 
     cv = code_version()
@@ -56,21 +62,28 @@ def main():
         if cv != cfg["code"]:
             sys.exit(f"code version differs from the stopped run: {cv} vs {cfg['code']}")
         split, limit, hnames = cfg["split"], cfg["limit"], cfg["harness_names"]
+        panel, k = cfg.get("panel", "v2"), cfg.get("k")
     else:
         if not (args.split and args.name):
             sys.exit("--split and --name are required (or --resume)")
         split, limit, hnames = args.split, args.limit, args.harnesses
+        panel, k = args.panel, args.k
         if split == "main":
-            if not FREEZE_FILE.exists():
-                sys.exit("The Spider main split is locked: no FROZEN_SPIDER.md.")
+            if not (HERE / PANELS[panel][1]).exists():
+                sys.exit(f"The Spider main split is locked for panel {panel}: no {PANELS[panel][1]}.")
             if limit is not None or hnames != ["all"]:
                 sys.exit("The main split always runs every task with every harness.")
         if cv.get("dirty", True) and split == "main":
             sys.exit("The main split requires a clean working tree.")
 
     sel = json.loads(SELECTION.read_text())[split]
-    indices = sel["indices"][:limit] if limit else sel["indices"]
-    harnesses = load_harnesses(HERE / "configs" / "harnesses", None if hnames == ["all"] else hnames)
+    indices = sel["indices"]
+    if k is not None:              # selection is in round-robin order: slot 0 of every database, slot 1, ...
+        if not 1 <= k <= sel["k"]:
+            sys.exit(f"--k must be between 1 and {sel['k']}")
+        indices = indices[: k * len(indices) // sel["k"]]
+    indices = indices[:limit] if limit else indices
+    harnesses = load_harnesses(HERE / PANELS[panel][0], None if hnames == ["all"] else hnames)
     mcfg = ModelConfig.from_json(HERE / "configs" / "model.json")
 
     if not args.resume:
@@ -79,7 +92,7 @@ def main():
         out.mkdir(parents=True)
         (out / "config.json").write_text(json.dumps(
             {"model": mcfg.__dict__, "harnesses": [h.provenance() for h in harnesses],
-             "harness_names": hnames, "code": cv, "split": split, "limit": limit,
+             "harness_names": hnames, "code": cv, "split": split, "limit": limit, "panel": panel, "k": k,
              "spider_question_file": sel["question_file"], "spider_zip_sha256": sel["zip_sha256"],
              "n_tasks": len(indices), "episode_seed": EPISODE_SEED, "argv": sys.argv}, indent=2))
     log = out / "episodes.jsonl"

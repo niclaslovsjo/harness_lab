@@ -353,11 +353,12 @@ harness_lab/
 │   ├── analyze_replication.py   # Replication analysis with refitted baselines
 │   ├── fetch_spider.sh          # Downloads Spider into data/ (git-ignored) and checks its checksum
 │   ├── select_spider.py         # Frozen Spider task selection -> spider_tasks.json (indices only)
-│   ├── run_spider.py            # Spider episodes: round-robin, resumable; main split locked until FROZEN_SPIDER.md
+│   ├── run_spider.py            # Spider episodes: round-robin, resumable; main split locked per panel (FROZEN_SPIDER.md, FROZEN_PANEL_V3.md)
 │   ├── run_spider_main.sh       # The long iteration 07 run (keeps the Mac awake)
 │   ├── analyze_spider.py        # Reliability gate, then the comparison on Spider
 │   ├── make_panel_v3.py         # Generates the 32 panel v3 candidates (iteration 08)
 │   ├── select_panel_v3.py       # Chooses panel v3 from candidate fingerprints only (iteration 08)
+│   ├── analyze_panel_v3.py      # Iteration 08 analysis: gate, cross-fitted fingerprint vs configuration
 │   └── results/                 # Raw measurements, one folder per run
 ├── studies/02_scaling/IDEAS.md  # Ideas for a second study (harness size x model size); nothing run
 ├── AGENTS.md                    # Working rules for contributors and AI agents
