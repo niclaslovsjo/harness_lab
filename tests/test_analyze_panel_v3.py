@@ -38,3 +38,19 @@ def test_switch_driven_outcomes_favour_the_configuration():
 def test_folds_alternate_and_cover_all_databases():
     f0, f1 = ap.folds(40)
     assert len(f0) == len(f1) == 20 and set(f0) | set(f1) == set(range(40)) and not set(f0) & set(f1)
+
+
+def test_load_fingerprints_ignores_harnesses_outside_the_panel(tmp_path):
+    import json
+    import analyze as a
+    recs = [{"harness": h, "probe_id": p, "tool": {"probs": [0.5, 0.5]}}
+            for h in ("A", "B", "C") for p in ("P1", "P2")]
+    (tmp_path / "measurements.jsonl").write_text("\n".join(map(json.dumps, recs)))
+    T, A, probes, _ = a.load_fingerprints(tmp_path, ["C", "A"])
+    assert len(T) == 2 and probes == ["P1", "P2"] and T[0].shape == (2, 2)
+
+
+def test_constant_configuration_baseline_counts_as_no_information():
+    y = np.arange(28, dtype=float)
+    assert ap.rho_config(np.zeros(28), y) == 0.0
+    assert abs(ap.rho_config(y, y) - 1.0) < 1e-12

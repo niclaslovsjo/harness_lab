@@ -1,0 +1,75 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "V00010",
+      "sha256": "95b5514c1dfce83049b8e5cd2bbe1e42de53e972038ad43317895487a0396408",
+      "source": "studies/01_geometry/configs/harnesses_v3/V00010.yaml"
+    },
+    {
+      "name": "V00100",
+      "sha256": "d349c469b4b52986571bb30477ac38f6a04139ec82e64f124cf1d7053af4265a",
+      "source": "studies/01_geometry/configs/harnesses_v3/V00100.yaml"
+    },
+    {
+      "name": "V00111",
+      "sha256": "b7690912c1f39ea87809f7bef78f69f23c26905f0602dd3fa602934b1755a325",
+      "source": "studies/01_geometry/configs/harnesses_v3/V00111.yaml"
+    },
+    {
+      "name": "V01001",
+      "sha256": "9fefbe32a4c8bf452a7546a4018b8c316642eaa5c9aefda0a7a9f587356dbb9e",
+      "source": "studies/01_geometry/configs/harnesses_v3/V01001.yaml"
+    },
+    {
+      "name": "V01011",
+      "sha256": "a77021558a0d1e26e84f472e7277a55672b522a9887fb157fdc94acf4c4e362c",
+      "source": "studies/01_geometry/configs/harnesses_v3/V01011.yaml"
+    },
+    {
+      "name": "V10011",
+      "sha256": "4a98c5e655b162d7ff44484280672117270a721cf9cd5d2788957ee21c163b32",
+      "source": "studies/01_geometry/configs/harnesses_v3/V10011.yaml"
+    },
+    {
+      "name": "V11000",
+      "sha256": "3030eb5bfe0be7e5efbf73f910b94ac900f6e3a67fe7e0b3278d371dbcd080e6",
+      "source": "studies/01_geometry/configs/harnesses_v3/V11000.yaml"
+    },
+    {
+      "name": "V11010",
+      "sha256": "d64031d70db0bf6a86568d34a924772870fd2e080f011259dcb33cdcd1958b49",
+      "source": "studies/01_geometry/configs/harnesses_v3/V11010.yaml"
+    }
+  ],
+  "harness_names": [
+    "all"
+  ],
+  "code": {
+    "commit": "4931f9274e7ca2861f2dfac02f32aaf0d8aae13c",
+    "dirty": false
+  },
+  "split": "pilot",
+  "limit": null,
+  "panel": "v3",
+  "k": null,
+  "spider_question_file": "train_spider.json",
+  "spider_zip_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+  "n_tasks": 24,
+  "episode_seed": 0,
+  "argv": [
+    "studies/01_geometry/run_spider.py",
+    "--panel",
+    "v3",
+    "--split",
+    "pilot",
+    "--name",
+    "spider_v3_pilot"
+  ]
+}

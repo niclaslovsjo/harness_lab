@@ -39,6 +39,8 @@ def load_fingerprints(d: Path, names: list[str]):
     for line in open(d / "measurements.jsonl"):
         r = json.loads(line)
         n = r["harness"]
+        if n not in tool:          # e.g. candidates that were not selected for the panel
+            continue
         tool[n][r["probe_id"]] = r["tool"]["probs"]
         if "args" in r:
             arg[n][r["probe_id"]] = r["args"]["probs"]

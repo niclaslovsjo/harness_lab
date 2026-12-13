@@ -1,0 +1,11 @@
+Panel v3 on Spider: 12 databases x 2 questions x 8 harnesses = 192 episodes (0 errors)
+Success per harness: V00010 0.50, V00100 0.46, V00111 0.50, V01001 0.46, V01011 0.42, V10011 0.46, V11000 0.46, V11010 0.38
+Switch effects on success: instructions -0.036, feedback -0.052, errors +0.035, example -0.008, wording +0.010
+Tasks where the harnesses disagree: 29%
+GATE: half agreement -0.061, reliability -0.131 -> FAILS (threshold 0.8)
+PRIMARY (cross-fitted) M3 - B2: +nan  95% CI [+nan, +nan]  (folds: M3 [nan, 0.086], B2 [nan, nan]; defined 0/2000)
+M3 alone: +0.086  95% CI [-0.248, +0.279]
+Spearman with split-half Spider d_Y^2: M3 +0.086, B1 -0.140, B3 -0.212, B2_in_sample +nan
+M3_minus_B1              +0.226  95% CI [-0.426, +0.591]
+M3_minus_B3              +0.297  95% CI [-0.254, +0.530]
+M3_minus_B2_in_sample    +nan  95% CI [+nan, +nan]

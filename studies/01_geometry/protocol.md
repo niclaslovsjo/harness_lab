@@ -138,6 +138,8 @@ Iteration 06 showed that twelve templates give an unreliable outcome geometry. T
 ### P14. A decisive panel with memory held constant (2026-12-12)
 
 Iteration 07 left the main question open because one factor (memory) dominated panel v2, so the fingerprint and the configuration made almost the same predictions. Panel v3 holds memory constant (full) and varies five other switches (instructions, check reminder, structured error messages, a worked example, protocol wording): 32 candidates (`make_panel_v3.py`). The 8 harnesses are chosen **from probes only**, as the set on which the fingerprint is least explainable by any weighting of the switches (`select_panel_v3.py`), and then run on the iteration 07 Spider yardstick. Because there are no earlier outcomes for these switches, the primary configuration baseline is cross-fitted on two folds of Spider databases. Questions, reading table and rules: [iteration 08](iterations/08_decisive_panel.md). The main split for panel v3 is locked by `FROZEN_PANEL_V3.md`. The harness schema now accepts any 0/1 factor labels (memory required); panels v1 and v2 are unchanged.
+
+*Addendum 2026-12-13 (from the pilot, before any main-run episode):* if the cross-fitted B2 has all weights zero (it predicts the same distance for every pair), its Spearman correlation is taken as 0 (no ranking information) instead of undefined, for the point estimate and every bootstrap replicate. Reason: on the pilot this made Q8.1 undefined. From the pilot's speed, k = 8 questions per database (2,560 episodes). See [iteration 08](iterations/08_decisive_panel.md), "Checks before the main run".
 ---
 
 ## Formerly open items

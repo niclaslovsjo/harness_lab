@@ -124,6 +124,29 @@ Safeguards as in iteration 07 (round-robin order, each episode written at once, 
 
 ---
 
+## Checks before the main run (filled in 2026-12-13, before any main-run episode)
+
+These sections record the pre-run checks of Part 3. The plan above is unchanged.
+
+| Check | Observed | Row |
+|---|---|---|
+| P-e Leverage | Chosen panel `V00010, V00100, V00111, V01001, V01011, V10011, V11000, V11010`: agreement a(S) = **−0.05** (random admissible panels: median 0.71, 5–95 % range 0.44–0.88). Each switch is on in 2–5 of the 8 | **Passes** (≤ 0.8) |
+| P-a Errors | 192 pilot episodes, 0 runner errors | **Passes** |
+| P-b Not trivial | 29 % of pilot questions split the 8 harnesses; success 9–12 of 24 per harness | **Passes** (≥ 10 %) |
+| P-c Pipeline | `analyze_panel_v3.py --pilot` runs end to end after two fixes (below) | **Passes** |
+| P-d Speed | 23.1 s per episode → 1.15 × 23.1 × 8 × 40 × k: k = 8 gives 18.9 h, k = 10 gives 23.6 h | **k = 8** (2,560 episodes) |
+
+Data: candidate fingerprints `results/fingerprints_v3_candidates/20261213T100847Z`, pilot `results/spider_v3_pilot/20261213T113526Z`, pilot analysis `results/analysis_panel_v3_PILOT/20261213T125039Z` (never evidence).
+
+**Fixes found by the pilot (P-c).**
+
+1. `analyze.load_fingerprints` failed on a file that also holds harnesses outside the panel (the 24 unselected candidates). It now skips them. No earlier analysis is affected: their files held exactly the panel.
+2. On the pilot data every learned B2 weight was zero in both folds, so B2 predicted the same distance for every pair and its rank correlation was undefined (NaN), which would make Q8.1 undefined. **Convention fixed now, before the main run** ([protocol P14](../protocol.md)): a B2 whose weights are all zero carries no ranking information and counts as Spearman 0 (`analyze_panel_v3.rho_config`). This applies to the point estimate and to every bootstrap replicate. In the pilot this was caused by noise: with 2 questions per database the outcome distances in one fold were all exactly 0 and the gate's reliability was −0.13.
+
+Before the candidates were measured, the measurement run had been killed three times for lack of memory. Cause: MLX's free-buffer cache grew to ~9.8 GB. Fix: a 1 GB cache limit (commit `faa328d`). Records were byte-identical with and without the fix.
+
+---
+
 ## Result
 
 *(to be filled in after the run)*

@@ -37,13 +37,24 @@ def folds(n_db: int) -> list[np.ndarray]:
     return [np.arange(0, n_db, 2), np.arange(1, n_db, 2)]
 
 
+def rho_config(b2: np.ndarray, y: np.ndarray) -> float:
+    """Spearman of the configuration baseline; 0 if all its weights are zero.
+
+    Fixed before the main run (protocol P14, 2026-12-13): when NNLS finds no positive
+    switch weight, B2 predicts the same distance for every pair, which carries no
+    ranking information, so its rank correlation is taken as 0 instead of undefined."""
+    if np.ptp(b2) == 0:
+        return 0.0
+    return g.spearman(b2, y)
+
+
 def crossfit_once(rep: np.ndarray, F: np.ndarray, parts: list[np.ndarray]) -> dict:
     """parts = outcome arrays (N, T_f, S) of the two folds."""
     out = {"diff_per_fold": [], "rho_rep": [], "rho_b2": [], "weights": []}
     for f in (0, 1):
         w, b2 = g.b2_learned(F, g.dy2_split_half(parts[1 - f]), a.B2_LAMBDA)
         y = g.dy2_split_half(parts[f])
-        r_rep, r_b2 = g.spearman(rep, y), g.spearman(b2, y)
+        r_rep, r_b2 = g.spearman(rep, y), rho_config(b2, y)
         out["rho_rep"].append(r_rep)
         out["rho_b2"].append(r_b2)
         out["diff_per_fold"].append(r_rep - r_b2)
