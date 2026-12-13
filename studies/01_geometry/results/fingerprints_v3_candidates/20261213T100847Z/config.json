@@ -1,0 +1,182 @@
+{
+  "model": {
+    "repo": "mlx-community/Qwen3-4B-4bit",
+    "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+    "action_temperature": 1.0,
+    "argument_temperature": 1.0,
+    "max_argument_tokens": 128
+  },
+  "harnesses": [
+    {
+      "name": "V00000",
+      "sha256": "df5da96d6d9b4bae9662614ac65f817577311d32b8e01837e787365599ac4b64",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00000.yaml"
+    },
+    {
+      "name": "V00001",
+      "sha256": "92cc55d40ae0097773342cdc2a4830763891a70adab6ba04442cd9a52f84e72d",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00001.yaml"
+    },
+    {
+      "name": "V00010",
+      "sha256": "95b5514c1dfce83049b8e5cd2bbe1e42de53e972038ad43317895487a0396408",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00010.yaml"
+    },
+    {
+      "name": "V00011",
+      "sha256": "fcf20a22dd22663c385a9d6a5686395aec40159ebc86710f6e56d92e63c40b7b",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00011.yaml"
+    },
+    {
+      "name": "V00100",
+      "sha256": "d349c469b4b52986571bb30477ac38f6a04139ec82e64f124cf1d7053af4265a",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00100.yaml"
+    },
+    {
+      "name": "V00101",
+      "sha256": "97e376237195ea7ab82cfaa87b137300521d142866e545ed6a90df5e5de47d44",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00101.yaml"
+    },
+    {
+      "name": "V00110",
+      "sha256": "c970e831cb548c801aa48bdef04cc90a01c254b8954ee24285bb77cefd9ccb5f",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00110.yaml"
+    },
+    {
+      "name": "V00111",
+      "sha256": "b7690912c1f39ea87809f7bef78f69f23c26905f0602dd3fa602934b1755a325",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V00111.yaml"
+    },
+    {
+      "name": "V01000",
+      "sha256": "71c0f8a1c990a9bdfcf2e16de8272b153ff336911917fcf87ab23d38015dffbb",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01000.yaml"
+    },
+    {
+      "name": "V01001",
+      "sha256": "9fefbe32a4c8bf452a7546a4018b8c316642eaa5c9aefda0a7a9f587356dbb9e",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01001.yaml"
+    },
+    {
+      "name": "V01010",
+      "sha256": "a2ce55f261867c44342221b3393b002219c4e31cecc202b4cf098a9f3b15da6f",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01010.yaml"
+    },
+    {
+      "name": "V01011",
+      "sha256": "a77021558a0d1e26e84f472e7277a55672b522a9887fb157fdc94acf4c4e362c",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01011.yaml"
+    },
+    {
+      "name": "V01100",
+      "sha256": "464f8cc9c941eb758f65ee6be00f2d4141003a22eb55c1c98c61e96618f539a3",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01100.yaml"
+    },
+    {
+      "name": "V01101",
+      "sha256": "fd9f2d2d82bc96eb51bdbda26ca1bd4b1328553b8629184a27c25a9308736ad6",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01101.yaml"
+    },
+    {
+      "name": "V01110",
+      "sha256": "9666a9c41f15f4b33fb46379fb9f2a11ccd2e3f70a0a83937f431e6d4ee3712f",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01110.yaml"
+    },
+    {
+      "name": "V01111",
+      "sha256": "430d1ad88300cd55983442ae6f937a5fa1276c45ef2f4fea89f015cf58403c6b",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V01111.yaml"
+    },
+    {
+      "name": "V10000",
+      "sha256": "27b58655f3827f9ad6eb786bfbb9c8596f2117b8538314b1faf49a19e4dcf7dd",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10000.yaml"
+    },
+    {
+      "name": "V10001",
+      "sha256": "fc2ba9358a65edfe53b4dea6f6bf7de3feca8a379263fdc218e62189382fdeca",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10001.yaml"
+    },
+    {
+      "name": "V10010",
+      "sha256": "75baa649ab983658fa96a378e9f19c8f5da51c87c67987e5246a9c5805cc4601",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10010.yaml"
+    },
+    {
+      "name": "V10011",
+      "sha256": "4a98c5e655b162d7ff44484280672117270a721cf9cd5d2788957ee21c163b32",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10011.yaml"
+    },
+    {
+      "name": "V10100",
+      "sha256": "8b205478e52f30fd7c59887a83da41cb0a4a64ab71d8dcf25e993863c4fedd5d",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10100.yaml"
+    },
+    {
+      "name": "V10101",
+      "sha256": "18b00184b174d4ef30ccc6e5449314982a2a7ed93a8ce7d258f5242067b38fe5",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10101.yaml"
+    },
+    {
+      "name": "V10110",
+      "sha256": "2eb5db49a530937077cd31b0c6ca3815f8349a6f1caab57d0d870c19a020d194",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10110.yaml"
+    },
+    {
+      "name": "V10111",
+      "sha256": "c845fc56f3c0843f128556fb867967b768ff7c7e5ea9bed607e25cb748dee49f",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V10111.yaml"
+    },
+    {
+      "name": "V11000",
+      "sha256": "3030eb5bfe0be7e5efbf73f910b94ac900f6e3a67fe7e0b3278d371dbcd080e6",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11000.yaml"
+    },
+    {
+      "name": "V11001",
+      "sha256": "331935262cea9fb455379735b9643ef1a4f8ad4922333a2a71c550a095263a66",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11001.yaml"
+    },
+    {
+      "name": "V11010",
+      "sha256": "d64031d70db0bf6a86568d34a924772870fd2e080f011259dcb33cdcd1958b49",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11010.yaml"
+    },
+    {
+      "name": "V11011",
+      "sha256": "82d7b29883ded90c5ef3fc234030eeda511da29227f2149c5e86b2ac3a56645d",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11011.yaml"
+    },
+    {
+      "name": "V11100",
+      "sha256": "5c88471c76025abe73eb19f719aa79c05e2637ed5a9af78699165cea4cdc5375",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11100.yaml"
+    },
+    {
+      "name": "V11101",
+      "sha256": "6a3b79843d80444e6c6814dcdee5c6f4ed8528308e862762e17e85bf487b168d",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11101.yaml"
+    },
+    {
+      "name": "V11110",
+      "sha256": "d0f605301c5946e1e1c391b58d3b5911ee29443abcee900356bd988b0d7f883b",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11110.yaml"
+    },
+    {
+      "name": "V11111",
+      "sha256": "d9cfeb7dd2ae37a664b606741886f1cb4811cbb98322754370f32c622c7167a1",
+      "source": "studies/01_geometry/configs/harnesses_v3_candidates/V11111.yaml"
+    }
+  ],
+  "code": {
+    "commit": "faa328db8a43d266c620cf3009eec3a289657c8f",
+    "dirty": false
+  },
+  "argv": [
+    "studies/01_geometry/measure_fingerprints.py",
+    "--name",
+    "fingerprints_v3_candidates",
+    "--harness-dir",
+    "studies/01_geometry/configs/harnesses_v3_candidates"
+  ]
+}

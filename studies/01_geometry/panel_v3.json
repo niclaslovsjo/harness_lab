@@ -1,0 +1,37 @@
+{
+ "fingerprints": "results/fingerprints_v3_candidates/20261213T100847Z",
+ "rule": "iterations/08_decisive_panel.md",
+ "n_random": 100000,
+ "seed": 0,
+ "panel": [
+  "V00010",
+  "V00100",
+  "V00111",
+  "V01001",
+  "V01011",
+  "V10011",
+  "V11000",
+  "V11010"
+ ],
+ "agreement": -0.04878053359892623,
+ "leverage_check_passes": true,
+ "agreement_of_random_admissible_panels": {
+  "median": 0.7135033906932143,
+  "p05": 0.43901109999325766,
+  "p95": 0.8838769500518528
+ },
+ "switches": [
+  "instructions",
+  "feedback",
+  "errors",
+  "example",
+  "wording"
+ ],
+ "switch_counts_on": {
+  "instructions": 3,
+  "feedback": 4,
+  "errors": 2,
+  "example": 5,
+  "wording": 4
+ }
+}
