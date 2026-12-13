@@ -49,7 +49,8 @@ def main():
                 rec = measure(model, h, p)
                 rec.pop("prompt")  # reconstructible from probe_bank.json + harness file
                 f.write(json.dumps(rec) + "\n")
-            print(f"{h.name}: {len(bank)} probes", flush=True)
+            mem = {k: round(v / 1e9, 2) for k, v in model.memory_stats().items()}
+            print(f"{h.name}: {len(bank)} probes; MLX GB {mem}", flush=True)
     usage1 = model.usage.as_dict()
     (out / "usage.json").write_text(json.dumps(
         {"wall_s": time.monotonic() - t0, **{k: usage1[k] - usage0[k] for k in usage1}}, indent=2))

@@ -300,7 +300,7 @@ Use a shared limit of 12 tool calls per episode and a fixed argument-token limit
 ## 9. Implementation
 
 - **Language:** Python
-- **Local inference:** Apple MLX / `mlx-lm` on Apple Silicon
+- **Local inference:** Apple MLX / `mlx-lm` on Apple Silicon; the MLX buffer cache is capped at 1 GB and cleared after each model call (memory reuse only, outputs unchanged), so long runs fit on a 16 GB machine
 - **Model:** Qwen3 4B, 4-bit ([`mlx-community/Qwen3-4B-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-4bit)); the checkpoint revision is pinned in `studies/01_geometry/configs/model.json`
 - **Environment:** SQLite with read-only, resource-bounded queries
 - **Analysis:** NumPy, SciPy, scikit-learn

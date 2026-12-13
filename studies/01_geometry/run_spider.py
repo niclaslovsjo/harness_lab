@@ -137,7 +137,8 @@ def main():
                 n_new += 1
                 rate = (time.monotonic() - t_start) / n_new
                 print(f"[{len(done)}/{total}] {h.name} {task.task_id} -> {ep['failure_type']} "
-                      f"({ep['n_steps']} steps, {ep['wall_s']:.0f}s; eta {(total - len(done)) * rate / 3600:.1f} h)",
+                      f"({ep['n_steps']} steps, {ep['wall_s']:.0f}s; eta {(total - len(done)) * rate / 3600:.1f} h; "
+                      f"MLX cache {model.memory_stats()['cache'] / 1e9:.2f} GB)",
                       flush=True)
                 if errors_in_row >= MAX_CONSECUTIVE_ERRORS:
                     sys.exit(f"{MAX_CONSECUTIVE_ERRORS} errors in a row; stopped. Fix, then --resume {out}")

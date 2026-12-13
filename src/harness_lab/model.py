@@ -35,6 +35,12 @@ class Usage:
         return dict(self.__dict__)
 
 
+# MLX keeps freed GPU buffers in a cache for reuse. Without a limit that cache grew to
+# ~9.8 GB while probing (active memory ~3.2 GB), enough to exhaust a 16 GB machine.
+# The limit and the per-call clear only change memory reuse, never the computed values.
+CACHE_LIMIT_BYTES = 1 << 30
+
+
 class TokenBoundaryError(RuntimeError):
     pass
 
@@ -46,6 +52,13 @@ class LocalModel:
         self.eos_text = self.tokenizer.eos_token          # "<|im_end|>" for Qwen3
         self.eos_id = self.tokenizer.eos_token_id
         self.usage = Usage()
+        mx.set_cache_limit(CACHE_LIMIT_BYTES)
+
+    @staticmethod
+    def memory_stats() -> dict:
+        """Current MLX memory use in bytes (for logging during long runs)."""
+        return {"active": mx.get_active_memory(), "cache": mx.get_cache_memory(),
+                "peak": mx.get_peak_memory()}
 
     def encode(self, text: str) -> list[int]:
         return self.tokenizer.encode(text, add_special_tokens=False)
@@ -62,7 +75,9 @@ class LocalModel:
         logits = self.model(mx.array([ids]))[0, -1].astype(mx.float32)
         self.usage.forward_passes += 1
         self.usage.input_tokens += len(ids)
-        return np.array(logits, dtype=np.float64)
+        out = np.array(logits, dtype=np.float64)
+        mx.clear_cache()
+        return out
 
     # Stage 1: tool choice ----------------------------------------------------------
     def action_distribution(self, prompt: str, codes: list[str]) -> dict:
@@ -102,6 +117,7 @@ class LocalModel:
         lp = logits[len(pre) - 1 : len(ids) - 1] / t
         lp = lp - mx.logsumexp(lp, axis=-1, keepdims=True)
         token_lp = np.array(mx.take_along_axis(lp, mx.array(cont)[:, None], axis=-1)[:, 0])
+        mx.clear_cache()
         return {"logprob": float(token_lp.sum()), "token_logprobs": token_lp.tolist(),
                 "tokens": cont, "n_tokens": len(cont)}
 
@@ -120,4 +136,5 @@ class LocalModel:
         self.usage.forward_passes += len(tokens) + 1
         self.usage.input_tokens += len(ids)
         self.usage.generated_tokens += len(tokens) + (finish == "stop")
+        mx.clear_cache()
         return {"text": self.tokenizer.decode(tokens), "n_tokens": len(tokens), "finish": finish}
