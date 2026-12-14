@@ -1,0 +1,12 @@
+harness    success  failure types
+V00010    175 / 320  {'submitted_wrong_table': 112, 'submitted_without_result': 26, 'budget_exhausted': 7}
+V00100    187 / 320  {'submitted_wrong_table': 111, 'submitted_without_result': 18, 'budget_exhausted': 4}
+V00111    177 / 320  {'submitted_wrong_table': 116, 'submitted_without_result': 14, 'budget_exhausted': 13}
+V01001    182 / 320  {'submitted_wrong_table': 107, 'submitted_without_result': 28, 'budget_exhausted': 3}
+V01011    167 / 320  {'submitted_wrong_table': 114, 'submitted_without_result': 24, 'budget_exhausted': 15}
+V10011    184 / 320  {'submitted_wrong_table': 116, 'budget_exhausted': 15, 'submitted_without_result': 5}
+V11000    184 / 320  {'submitted_wrong_table': 111, 'submitted_without_result': 23, 'budget_exhausted': 2}
+V11010    172 / 320  {'submitted_wrong_table': 129, 'submitted_without_result': 13, 'budget_exhausted': 6}
+M=1: 1428 / 2560 successful; {'success': 1428, 'submitted_wrong_table': 916, 'submitted_without_result': 151, 'budget_exhausted': 65}
+episodes: 2560, wall time: 986.9 min
+errors: 0

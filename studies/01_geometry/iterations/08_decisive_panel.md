@@ -1,6 +1,6 @@
 # Iteration 08: A decisive test of the main question (memory held constant)
 
-**Status:** Planned 2026-12-12. Approved by the project owner on 2026-12-12: memory is not the interesting factor, so hold it constant and vary other settings; "we must close the main question"; plan it and then run it without waiting for further approval. Written and committed before any candidate harness is measured or run ([protocol P14](../protocol.md)).
+**Status:** Done 2026-12-14: gate failed (reliability 0.565), comparison not readable. Planned 2026-12-12. Approved by the project owner on 2026-12-12: memory is not the interesting factor, so hold it constant and vary other settings; "we must close the main question"; plan it and then run it without waiting for further approval. Written and committed before any candidate harness is measured or run ([protocol P14](../protocol.md)).
 
 ---
 
@@ -149,8 +149,29 @@ Before the candidates were measured, the measurement run had been killed three t
 
 ## Result
 
-*(to be filled in after the run)*
+Run: `results/spider_v3_main/20261213T125159Z` (2,560 episodes, 40 databases × 8 questions × 8 harnesses, 0 errors, 16.4 h). Analysis: `results/analysis_panel_v3/20261214T052102Z` (frozen `analyze_panel_v3.py`).
+
+| Question | Observed | Row |
+|---|---|---|
+| Q8.0 gate | half agreement +0.394 → reliability **0.565** (1,000 of 1,000 splits defined) | **< 0.8: the outcome differences are too small to measure reliably with 40 × 8 questions; Q8.1–8.5 are descriptive only** |
+| Q8.1 M3 − B2 (cross-fitted) | **+0.325**, 95 % CI [−0.046, +0.555]; per fold +0.13 and +0.52 (M3 +0.02 / +0.52, B2 −0.11 / 0.00) | not read (gate failed) |
+| Q8.2 M3 alone | **+0.433**, 95 % CI [+0.068, +0.606] | not read (gate failed) |
+| Q8.3 | M3 − B1 +0.394, CI [−0.073, +0.715]; M3 − B3 +0.373, CI [−0.079, +0.740] | not read |
+| Q8.4 (descriptive) | success 0.52–0.58 per harness (all 1,428 / 2,560 = 0.56); switch effects on success: instructions +0.007, reminder −0.014, errors +0.015, example −0.029, wording −0.006; 31 % of questions split the harnesses | — |
+| Q8.5 (descriptive) | B2 in-sample +0.284; M3 − B2 in-sample +0.149, CI [−0.321, +0.613] | — |
+
+B2 weights (instructions, reminder, errors, example, wording): fold 1 (0.0009, 0, 0, 0.0044, 0); fold 2 all zero, so the zero-weight convention fixed before the run (B2 counts as Spearman 0) was used there; in-sample (0.00005, 0, 0, 0.0013, 0). Only the worked example gets a visible weight.
+
+**Prediction check (stated in advance):** P-e passes ✓; the gate was named as the main risk and failed ✓; Q8.1 positive: not readable.
+
+**What this means, in plain words.**
+- Without the memory factor, the eight harnesses differ very little in how often they succeed (52–58 %), and no single switch moves success by more than 3 points. On a given question they often disagree (31 %), but which pairs disagree most is not stable: two random halves of the 40 databases agree only at +0.39. The yardstick is therefore not reliable enough to judge the predictors, and by the rule fixed before the run the comparison is not read.
+- In the same direction as the hypothesis, but not evidence: the fingerprint's correlation with the outcome distances (+0.43) is clearly above that of every configuration baseline (B2 cross-fitted ≈ −0.05 on average, B1 +0.04, B3 +0.06, B2 in-sample +0.28). With a noisy target every correlation is pulled towards 0, so this says nothing about how large the gap would be on a reliable target.
+- The configuration baseline has almost nothing to learn from: the switches barely change success, so its weights are near zero (all zero in one fold). This is itself a finding about these switches, not about the fingerprint.
+- By Spearman–Brown, reaching reliability 0.8 would need about 3.1 times as many questions per harness pair, about 25 per database over 40 databases (about 8,000 episodes, roughly 50 h at this speed), or more databases. The frozen Spider selection holds at most 10 questions per database.
 
 ## Decision
 
-*(to be filled in after the run)*
+Rows that occurred: **P-e passes; Q8.0 reliability < 0.8 → Q8.1–8.5 descriptive only; next: more questions per database** (as fixed in the outcome table).
+
+The main question is **not answered** by this iteration. The panel did what it was designed to do (fingerprint and configuration disagree, a(S) = −0.05), but the outcome differences between these harnesses are too small to measure with 320 questions. The next iteration has to make the yardstick longer: more questions per database and/or more databases, with the size set by the Spearman–Brown estimate above. It needs a new task selection and a new freeze, so it is planned in its own iteration file and approved by the project owner before anything runs. The descriptive lead of the fingerprint (+0.43 vs ≤ +0.28) is a reason to make that run, not a result.
